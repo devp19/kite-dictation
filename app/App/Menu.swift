@@ -4,6 +4,8 @@ import ServiceManagement
 /// The menu bar item: status, keys, permissions, quit.
 @MainActor final class Menu: NSObject, NSMenuDelegate {
     var status = "Starting…", onHelp: ((Permissions) -> Void)?
+    /// The newer version there is, and what to do when they want it.
+    var update: String?, onUpdate: (() -> Void)?
     /// The last thing she typed, in case it went to the wrong place. Kept in memory only.
     var last = ""
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -34,6 +36,7 @@ import ServiceManagement
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
         menu.addItem(withTitle: status, action: nil, keyEquivalent: "")
+        if let update { add("Update Kite to \(update)", to: menu) { [weak self] in self?.onUpdate?() } }
         for permission in Permissions.allCases where !permission.granted {
             add("Allow \(permission.title)…", to: menu) { [weak self] in self?.onHelp?(permission) }
         }
@@ -50,6 +53,7 @@ import ServiceManagement
         }
         let login = SMAppService.mainApp, on = login.status == .enabled
         add("Open at login", to: menu) { try? on ? login.unregister() : login.register() }.state = on ? .on : .off
+        add("Look for updates", to: menu) { Update.wanted.toggle() }.state = Update.wanted ? .on : .off
         menu.addItem(.separator())
         menu.addItem(withTitle: "Quit Kite", action: #selector(NSApplication.terminate), keyEquivalent: "q")
     }

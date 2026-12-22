@@ -34,7 +34,7 @@ import AppKit
                 removexattr(copy.appending(path: path).path, "com.apple.quarantine", XATTR_NOFOLLOW)
             }
             if files.fileExists(atPath: home.path) {
-                for old in NSRunningApplication.runningApplications(withBundleIdentifier: mine.id) where old.bundleURL?.path == home.path { old.terminate() }
+                for old in NSRunningApplication.runningApplications(withBundleIdentifier: mine.id) where old.bundleURL?.path == home.path && old != .current { old.terminate() }
                 _ = try files.replaceItemAt(home, withItemAt: copy)
             } else {
                 try files.moveItem(at: copy, to: home)
@@ -45,6 +45,10 @@ import AppKit
         }
         return home
     }
+}
+
+extension Home {
+    static func build(_ app: URL) -> String { Bundle.info(app).build }
 }
 
 private extension Bundle {

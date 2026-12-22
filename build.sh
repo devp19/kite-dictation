@@ -25,6 +25,6 @@ xcrun actool app/Resources/Kite.icon --compile "$app/Resources" --app-icon Kite 
 
 # macOS ties permissions to the signature. A stable identity keeps them across rebuilds.
 identity=${SIGN_IDENTITY:-$(security find-identity -v -p codesigning | awk '/Apple Development/ { print $2; exit }')}
-codesign --force --options runtime --entitlements app/Resources/Kite.entitlements --sign "${identity:--}" build/Kite.app
+HOME=${SIGN_HOME:-$HOME} codesign --force --options runtime --entitlements app/Resources/Kite.entitlements --sign "${identity:--}" build/Kite.app
 codesign -dv build/Kite.app 2>&1 | grep -q "^Identifier=io.github.devp19.kite$"
 du -sh build/Kite.app

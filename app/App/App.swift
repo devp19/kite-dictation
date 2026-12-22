@@ -3,7 +3,7 @@ import AppKit
 /// Hold the key, talk, let go: what you meant is typed where your cursor is.
 @MainActor final class App: NSObject, NSApplicationDelegate {
     let stage = Stage()
-    private let keys = Keys(), ears = Ears(source: App.source), menu = Menu()
+    private let keys = Keys(), ears = Ears(source: App.source), menu = Menu(), update = Update()
     private lazy var backend = Backend(models: Self.models)
 
     private var hold = 0                 // increments on every key press; stale async work checks it
@@ -29,6 +29,9 @@ import AppKit
 
     func applicationDidFinishLaunching(_: Notification) {
         menu.onHelp = { [weak self] in self?.help($0) }
+        menu.onUpdate = { [weak self] in self?.renew() }
+        update.onFound = { [weak self] in self?.found($0) }
+        Task { await update.watch() }
         if Welcome.needed { help() } else {
             stage.start()
             Task {
@@ -62,6 +65,29 @@ import AppKit
             welcome?.ready = ready
         }
         welcome?.show(permission)
+    }
+
+    /// Said once for each version, after that it waits in the menu.
+    private func found(_ version: String) {
+        menu.update = version
+        guard welcome == nil, stage.mode == .idle, UserDefaults.standard.string(forKey: "toldOf") != version else { return }
+        UserDefaults.standard.set(version, forKey: "toldOf")
+        tell("There’s a newer me. Click the cloud in the menu bar to update.")
+    }
+
+    private func renew() {
+        menu.update = nil
+        tell("Getting the new me…")
+        Task {
+            do {
+                try await update.install()
+                Welcome.relaunch()
+            } catch {
+                Diary.note("no update", "\(error)")
+                menu.update = update.version
+                fail("The update didn’t work. Try again, or get me from heykite.vercel.app.")
+            }
+        }
     }
 
     func applicationShouldHandleReopen(_: NSApplication, hasVisibleWindows _: Bool) -> Bool {

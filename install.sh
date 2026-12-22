@@ -20,6 +20,11 @@ codesign --verify --strict "$new/Kite.app"
 
 osascript -e 'if application id "io.github.devp19.kite" is running then tell application id "io.github.devp19.kite" to quit' > /dev/null 2>&1 || true
 sleep 1
+# macOS ties permissions to the signature. Next to one signed differently they would look switched on and do nothing: start afresh.
+signature=$(codesign -d -r- "$new/Kite.app" 2> /dev/null | sed 's/^.*designated => //')
+if [ -e /Applications/Kite.app ] && ! codesign --verify "-R=$signature" /Applications/Kite.app 2> /dev/null; then
+  tccutil reset All io.github.devp19.kite > /dev/null || true
+fi
 rm -rf /Applications/Kite.app
 ditto "$new/Kite.app" /Applications/Kite.app
 open /Applications/Kite.app

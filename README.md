@@ -21,9 +21,10 @@ Needs macOS 26 and Apple silicon.
 
     curl -fsSL https://github.com/devp19/kite-dictation/releases/latest/download/install.sh | sh
 
-This fetches the [latest release](https://github.com/devp19/kite-dictation/releases/latest) and puts Kite in your Applications folder. Run it again to update.
+This fetches the [latest release](https://github.com/devp19/kite-dictation/releases/latest) and puts Kite in your Applications folder.
+When there is a newer one, Kite says so and updates herself from her menu. Your settings and permissions stay.
 There is also a disk image at [heykite.vercel.app](https://heykite.vercel.app). Kite is not signed with an Apple developer certificate, so macOS stops a copy
-from a browser the first time: press Done, then Open Anyway in System Settings, under Privacy & Security. The site shows each click. For the same reason macOS asks for the permissions again after an update.
+from a browser the first time: press Done, then Open Anyway in System Settings, under Privacy & Security. The site shows each click.
 
 On first launch she fetches her language model (1 GB, once) and asks for **Microphone** and **Accessibility**. **Screen Recording** is optional and
 only helps with names in apps that tell Accessibility nothing.
@@ -57,7 +58,8 @@ It has not been measured on an 8 GB Mac yet. If you have one, please [open an is
 
 ## What stays on your Mac
 
-Everything. Kite uses the network once, to fetch the model from Hugging Face; macOS may fetch its own speech files for your language. She keeps the model in `~/Library/Application Support/Kite` and your settings,
+Everything. Kite uses the network for two things: once to fetch the model from Hugging Face, and when she starts and once a day to ask GitHub
+which version is the newest. That sends nothing but the request itself, and "Look for updates" in the menu switches it off. macOS may fetch its own speech files for your language. She keeps the model in `~/Library/Application Support/Kite` and your settings,
 and no recordings, no transcripts and no screen contents. She skips password fields and the well-known password managers (the list is in `app/Screen/Context.swift`).
 
 If something goes wrong, `defaults write io.github.devp19.kite log -bool true` and reopen her: `~/Library/Logs/Kite.log` then says what she heard and typed.

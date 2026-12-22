@@ -271,7 +271,10 @@ import AppKit
 
     /// The new Kite starts once this one is gone, and goes on at the same step.
     private func restart() {
-        guard !Self.offScreen else { return }
+        if !Self.offScreen { Self.relaunch() }
+    }
+
+    static func relaunch() {
         let p = Process()
         p.executableURL = URL(filePath: "/bin/sh")
         p.arguments = ["-c", "while kill -0 $0 2>/dev/null; do sleep 0.1; done; exec open \"$1\"", "\(getpid())", Bundle.main.bundlePath]
