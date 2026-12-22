@@ -27,6 +27,15 @@ import AppKit
         exit(failures == 0 ? 0 : 1)
     }
 
+    /// Whether macOS has a key watcher of ours, even one that is switched off.
+    static func watching() -> Bool {
+        var count: UInt32 = 0
+        CGGetEventTapList(0, nil, &count)
+        var taps = [CGEventTapInformation](repeating: CGEventTapInformation(), count: Int(count))
+        CGGetEventTapList(count, &taps, &count)
+        return taps.prefix(Int(count)).contains { $0.tappingProcess == getpid() }
+    }
+
     static func ears(_ file: URL) async throws {
         print("Ears")
         for (name, speed, warm) in [("cold, real time", 1.0, false), ("warm, real time", 1.0, true), ("warm, 20x", 20.0, true)] {
@@ -72,6 +81,8 @@ import AppKit
     static func keys() {
         print("Keys")
         let keys = Keys()
+        Keys.trusted = { false }
+        expect(!keys.start() && !watching(), "macOS isn’t asked for the keys before Accessibility is on")
         var log: [String] = []
         keys.onDown = { log.append("down") }
         keys.onUp = { log.append("up") }

@@ -2,7 +2,7 @@ import AppKit
 
 /// Walks through every step of the welcome with pretended permissions, checks the way it goes, and takes pictures.
 @main @MainActor enum Demo {
-    static var allowed: Set<Permissions> = [], titles = false, opened: [Permissions] = [], asked: [Permissions] = []
+    static var allowed: Set<Permissions> = [], titles = false, refused = false, cleared = 0, opened: [Permissions] = [], asked: [Permissions] = []
     static var settings: CGRect?, room = CGRect.zero, away = false, bad = 0
     static let folder = CommandLine.arguments[1]
     static let far = CGPoint(x: -9000, y: -9000)            // nobody sees this
@@ -19,6 +19,8 @@ import AppKit
         Welcome.has = { allowed.contains($0) }
         Welcome.seesTitles = { titles }
         Welcome.request = { p in asked.append(p); try? await Task.sleep(for: .seconds(0.3)); allowed.insert(p) }
+        Welcome.refused = { refused }
+        Welcome.clearEntry = { cleared += 1; refused = false }
         Welcome.canAsk = { !asked.contains(.microphone) }
         Welcome.openSettings = { opened.append($0) }
         Guide.settingsFrame = { settings }
@@ -159,6 +161,29 @@ import AppKit
         allowed.insert(.accessibility)
         await wait(2.2)
         check(done, "and then it is done")
+
+        // Everything is on, but macOS hides the key.
+        refused = true
+        check(Welcome.needed, "a hidden key brings it back")
+        w = make()
+        w.show()
+        await wait(0.8)
+        check(w.step == .accessibility, "to the page that clears it")
+        await save(w.window, "\(look)-8-hidden-key")
+        press(w)
+        await wait(0.3)
+        check(cleared == 1, "one press clears it")
+        check(!Welcome.needed, "and nothing is missing any more")
+        w.window.close()
+        store.removeObject(forKey: "welcomed")
+        w = make()
+        w.show()
+        w.go(to: .key)
+        refused = true
+        await wait(0.8)
+        check(w.step == .accessibility, "noticed later on, the setup goes back to it instead of finishing")
+        w.window.close()
+        (refused, cleared) = (false, 0)
     }
 
     /// The other kinds of guide, and Settings in awkward places.

@@ -41,7 +41,16 @@ import AppKit
             backend.warm()
             ears.warm()
             // Accessibility is granted in Settings while we run; pick it up without a relaunch.
-            while !keys.start() { try? await Task.sleep(for: .seconds(1)) }
+            var tries = 0
+            while !keys.start() {
+                tries += Keys.trusted() ? 1 : 0
+                if tries == 3 {
+                    Keys.refused = true
+                    if welcome == nil { help() }    // an open one notices by itself
+                }
+                try? await Task.sleep(for: .seconds(1))
+            }
+            Keys.refused = false
             Diary.note("started", Permissions.allCases.map { "\($0.rawValue): \($0.granted ? "yes" : "NO")" }.joined(separator: ", "))
         }
     }

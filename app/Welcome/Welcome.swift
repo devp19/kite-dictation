@@ -19,10 +19,17 @@ import AppKit
     /// macOS puts its question about the microphone only once.
     static var canAsk: () -> Bool = { AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined }
     static var openSettings: (Permissions) -> Void = { $0.openSettings() }
+    /// An entry an older Kite left under Input Monitoring hides the keys, even with Accessibility on.
+    static var refused: () -> Bool = { Keys.refused }
+    static var clearEntry: () -> Void = {
+        let reset = try? Process.run(URL(filePath: "/usr/bin/tccutil"), arguments: ["reset", "ListenEvent", Bundle.main.bundleIdentifier!])
+        reset?.waitUntilExit()
+    }
     static var store = UserDefaults.standard
     static var offScreen = false
 
-    static var needed: Bool { !finished || !has(.microphone) || !has(.accessibility) }
+    static var needed: Bool { !finished || lacks(.microphone) || lacks(.accessibility) }
+    private static func lacks(_ p: Permissions) -> Bool { !has(p) || p == .accessibility && refused() }
 
     /// How far the model's download is, 0...1. Nil before it starts.
     var progress: Double? { didSet { refreshDownload() } }
@@ -74,7 +81,7 @@ import AppKit
         single = permission != nil || Self.finished
         let first = Step.allCases.first { step in
             if let permission { return step.permission == permission }
-            if let p = step.permission, p != .screen { return !Self.has(p) }
+            if let p = step.permission, p != .screen { return Self.lacks(p) }
             return !Self.finished && wants(step) && step.index >= (Self.saved?.index ?? 0)
         }
         guard let first else { return finish() }
@@ -95,13 +102,13 @@ import AppKit
         if !Self.offScreen { NSApp.activate(); window.makeKeyAndOrderFront(nil) }
     }
 
-    private func wants(_ step: Step) -> Bool { step.permission.map { !Self.has($0) } ?? true }
+    private func wants(_ step: Step) -> Bool { step.permission.map(Self.lacks) ?? true }
 
     private func next() {
         moving = false
         if step == .trial { return finish() }
         let rest = Step.allCases.dropFirst(step.index + 1)
-        let missing = [Step.microphone, .accessibility].first { !Self.has($0.permission!) }
+        let missing = [Step.microphone, .accessibility].first { Self.lacks($0.permission!) }
         guard let to = missing ?? (single ? nil : rest.first(where: wants)) else { return finish() }
         go(to: to)
     }
@@ -147,6 +154,7 @@ import AppKit
     func go(to step: Step, sliding: Bool = true) {
         self.step = step
         (moving, restarting) = (false, false)
+        clearing = step == .accessibility && Self.has(.accessibility) && Self.refused()
         if !single { Self.saved = step }
         let place = step.permission?.pane ?? ""
         page = switch step {
@@ -156,6 +164,8 @@ import AppKit
             Page("Hi, I’m Kite", "Hold a key, talk, let go.\nYour words land where your cursor is, neat and tidy.", action: "Let’s go")
         case .microphone:
             Page("May I hear you?", "I listen only while you hold the key.\nWhat you say never leaves this Mac.", Figure(.voice), action: "Turn on the microphone")
+        case .accessibility where clearing:
+            Page("One thing in the way", "An older Kite left an entry in macOS that hides your key from me.\nI’ll clear it, restart and come right back.", Figure(.typing), action: "Clear it and restart")
         case .accessibility:
             Page("Let me type for you", "This lets me notice your key and put words at your cursor.\nmacOS calls it \(place).", Figure(.typing), action: "Show me where")
         case .screen:
@@ -184,6 +194,10 @@ import AppKit
             NSWorkspace.shared.open(URL(filePath: "/Applications"))
             return NSApp.terminate(nil)
         }
+        if clearing {
+            Self.clearEntry()
+            return restart()
+        }
         guard !moving, let permission = step.permission else { return next() }
         guard permission == .microphone, Self.canAsk() else { return restarting ? restart() : lead(to: permission) }
         page.text.stringValue = "macOS asks now.\nClick Allow, and I’m all ears."
@@ -196,6 +210,7 @@ import AppKit
     }
     /// They may have switched on Screen Recording without us noticing: offer the restart instead.
     private var restarting = false
+    private var clearing = false
 
     /// Settings opens and a small Kite floats beside it.
     private func lead(to permission: Permissions) {
@@ -217,7 +232,16 @@ import AppKit
 
     /// Looks quietly whether something was switched on.
     private func check() {
-        guard !moving, let permission = step.permission else { return }
+        if !clearing, !moving, step.index >= Step.accessibility.index, Self.has(.accessibility), Self.refused() {
+            if guide != nil {
+                guide?.close()
+                guide = nil
+                if !Self.offScreen { Guide.settingsApp?.hide() }
+                front()
+            }
+            return go(to: .accessibility)
+        }
+        guard !clearing, !moving, let permission = step.permission else { return }
         if Self.has(permission) {
             moving = true
             let wait = guide?.celebrate() ?? 0
