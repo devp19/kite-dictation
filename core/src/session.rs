@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
-use std::sync::atomic::{AtomicU64, Ordering::SeqCst};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::SeqCst};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::time::{Duration, Instant};
 
@@ -65,6 +65,7 @@ pub struct Session {
     requests: Sender<Request>,
     current: Arc<AtomicU64>,
     heard: Arc<AtomicU64>,
+    quit: Arc<AtomicBool>,
     worker: Option<std::thread::JoinHandle<()>>,
 }
 
@@ -72,9 +73,10 @@ impl Session {
     pub fn new(dir: PathBuf, emit: Emit) -> Self {
         let (requests, inbox) = channel();
         let (current, heard) = (Arc::new(AtomicU64::new(0)), Arc::new(AtomicU64::new(0)));
-        let worker = Worker { dir, inbox, current: current.clone(), heard: heard.clone(), emit };
+        let quit = Arc::new(AtomicBool::new(false));
+        let worker = Worker { dir, inbox, current: current.clone(), heard: heard.clone(), quit: quit.clone(), emit };
         let worker = std::thread::Builder::new().name("kite".into()).spawn(move || worker.run());
-        Self { requests, current, heard, worker: worker.ok() }
+        Self { requests, current, heard, quit, worker: worker.ok() }
     }
 
     pub fn warm(&self) {
@@ -112,6 +114,7 @@ impl Session {
 
 impl Drop for Session {
     fn drop(&mut self) {
+        self.quit.store(true, SeqCst);
         self.cancel();
         self.send(Request::Quit);
         self.worker.take().map(|w| w.join());
@@ -127,6 +130,7 @@ struct Worker {
     inbox: Receiver<Request>,
     current: Arc<AtomicU64>,
     heard: Arc<AtomicU64>,
+    quit: Arc<AtomicBool>,
     emit: Emit,
 }
 
@@ -137,6 +141,7 @@ impl Worker {
             match self.serve(next) {
                 Ok(true) => return,
                 Ok(false) => {}
+                Err(_) if self.quit.load(SeqCst) => return,
                 Err(e) => (self.emit)(self.current.load(SeqCst), Event::Error(&e.to_string())),
             }
             // Unloaded: sleep until someone needs us.
@@ -156,7 +161,7 @@ impl Worker {
         // The first launch ever compiles the GPU library for ~10 s. Hide that behind the download.
         let weights = std::thread::scope(|s| {
             s.spawn(|| backend.supports_gpu_offload());
-            model::fetch(&self.dir, |p| (self.emit)(0, Event::Progress(p)))
+            model::fetch(&self.dir, |p| (self.emit)(0, Event::Progress(p)), || self.quit.load(SeqCst))
         })?;
         let weights = engine::load(&backend, &weights)?;
         let mut engine = Engine::new(&backend, &weights)?;

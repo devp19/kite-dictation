@@ -18,7 +18,9 @@ curl -fsSL -o "$new/Kite.zip" "https://github.com/$repo/releases/latest/download
 ditto -x -k "$new/Kite.zip" "$new"
 codesign --verify --strict "$new/Kite.app"
 
-osascript -e 'if application id "io.github.devp19.kite" is running then tell application id "io.github.devp19.kite" to quit' > /dev/null 2>&1 || true
+# Not by asking: until 0.1.6 a Kite that was fetching her model quit only when she had all of it, and her curl lived on.
+pkill -f '^/Applications/Kite\.app/Contents/MacOS/Kite' || true
+pkill -f '^/usr/bin/curl .*LFM3-VL-2B-QAD-Q4_0\.gguf\.part' || true
 sleep 1
 # macOS ties permissions to the signature. Next to one signed differently they would look switched on and do nothing: start afresh.
 signature=$(codesign -d -r- "$new/Kite.app" 2> /dev/null | sed 's/^.*designated => //')
