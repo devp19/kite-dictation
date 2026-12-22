@@ -1,0 +1,41 @@
+# sentence|names and jargon in it. Read by `say`, so spelling hints must not be needed.
+Ask Grok Bot whether the deploy finished before lunch.|Grok Bot
+I opened a pull request with Claude Code this morning.|Claude Code
+We moved the staging cluster to Kubernetes last week.|Kubernetes
+The user table lives in Supabase, not in the old database.|Supabase
+Can you share the Figma file with the new onboarding screens?|Figma
+Wispr Flow and Superwhisper both cost money every month.|Wispr Flow, Superwhisper
+Please send the notes to Saoirse Ní Bhriain before Friday.|Saoirse
+Nguyen Thi Hoa will review the contract with Siobhan.|Nguyen, Siobhan
+Our Postgres replica is lagging, so check the ClickHouse dashboard.|Postgres, ClickHouse
+The Vercel preview is broken but the Cloudflare worker is fine.|Vercel, Cloudflare
+Run the Terraform plan again and paste the output in Slack.|Terraform, Slack
+She rewrote the parser in Rust and removed the Webpack config.|Rust, Webpack
+Tell Kowalczyk that the Grafana alert was a false alarm.|Kowalczyk, Grafana
+We should compare LangChain with a plain Anthropic client.|LangChain, Anthropic
+The Tailwind classes clash with the shadcn components.|Tailwind, shadcn
+Hugging Face hosts the weights and Ollama runs them locally.|Hugging Face, Ollama
+Book a room for Xiomara and Joaquin at three.|Xiomara, Joaquin
+Is the OAuth token stored in Redis or in the cookie?|OAuth, Redis
+Retool introduced me to a founder called Oyelaran.|Retool, Oyelaran
+The LiveKit agent drops audio when Deepgram times out.|LiveKit, Deepgram
+Zbigniew asked for the Jira ticket and the Confluence page.|Zbigniew, Jira, Confluence
+Use pnpm instead of npm in this repository.|pnpm, npm
+The Qualtrics survey goes out after Katarzyna signs off.|Qualtrics, Katarzyna
+Our Datadog bill doubled because of the Kafka logs.|Datadog, Kafka
+Have a look at Raycast and Obsidian for quick notes.|Raycast, Obsidian
+Matthijs wants the GraphQL schema to stay as it is.|Matthijs, GraphQL
+The Playwright tests fail on WebKit but pass on Chromium.|Playwright, WebKit, Chromium
+Thibault and Aoife are presenting the Q3 numbers.|Thibault, Aoife
+We ship the Tauri app with SQLite built in.|Tauri, SQLite
+Could you add Venkataraghavan to the Zendesk group?|Venkataraghavan, Zendesk
+Cursor and Copilot both suggested the same fix.|Cursor, Copilot
+The nginx proxy sits in front of the FastAPI service.|nginx, FastAPI
+Dr. Achterberg moved the appointment to Tuesday.|Achterberg
+Export it from Airtable and import it into HubSpot.|Airtable, HubSpot
+Ask Wojciech if the Sentry issue is still open.|Wojciech, Sentry
+The Parakeet model runs on the Neural Engine.|Parakeet, Neural Engine
+Mbappé scored twice, according to Oluwaseun.|Mbappé, Oluwaseun
+Put the Mermaid diagram in the README and tag Eilidh.|Mermaid, README, Eilidh
+Our Kotlin client talks to Firebase through gRPC.|Kotlin, Firebase, gRPC
+Paste the Loom link under the Asana task for Bjarne.|Loom, Asana, Bjarne

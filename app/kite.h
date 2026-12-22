@@ -1,0 +1,39 @@
+// The whole surface between the Swift shell and the Rust backend.
+#pragma once
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
+typedef struct Kite Kite;
+
+enum {
+  KITE_PROGRESS = 0, // value: 0..1 model download
+  KITE_READY    = 1, // model loaded and warm
+  KITE_DONE     = 2, // text: what to type, value: ms since the request
+  KITE_ERROR    = 3, // text: message
+};
+
+// Called on the backend's threads. `text` is UTF-8, not NUL-terminated, valid only during the call.
+typedef void (*KiteCallback)(void *ctx, uint64_t turn, int32_t kind,
+                              const char *text, size_t len, double value);
+
+// Starts the backend; it downloads (first run) and loads the model in the background.
+Kite *kite_new(const char *model_dir, KiteCallback cb, void *ctx);
+void kite_free(Kite *);
+
+// Key went down: reload the model now if it was released while idle.
+void kite_warm(Kite *);
+
+// Everything said so far, as often as it changes: long dictations are cleaned up while they are still spoken.
+// `terms`: names on their screen, one a line, to be spelled as they are there. `unsure`: words that were hard to hear, one a line.
+void kite_hear(Kite *, const char *spoken, const char *terms, const char *unsure);
+
+// Key went up. Cleans up `spoken`, or, when it starts with her name and something is selected, applies it to `selected`.
+// Replies with DONE or ERROR. Returns the turn id.
+uint64_t kite_write(Kite *, const char *spoken, const char *selected, const char *terms, const char *unsure);
+
+// Drop what is under way. No more events for earlier turns.
+void kite_cancel(Kite *);
+
+// Is it an everyday English word? Callable from any thread.
+bool kite_ordinary(const char *word);

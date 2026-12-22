@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>io.github.devp19.kite</string>
+  <key>CFBundleName</key><string>Kite</string>
+  <key>CFBundleExecutable</key><string>Kite</string>
+  <key>CFBundleIconFile</key><string>Kite</string>
+  <key>CFBundleIconName</key><string>Kite</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.1.3</string>
+  <key>CFBundleVersion</key><string>4</string>
+  <key>LSMinimumSystemVersion</key><string>26.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSMicrophoneUsageDescription</key><string>Kite listens only when you use her key. What you say stays on this Mac.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>Kite turns what you say into text, here on this Mac.</string>
+</dict></plist>

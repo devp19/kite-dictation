@@ -1,0 +1,14 @@
+[package]
+name = "kite-core"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Kite's backend: on-device model that turns speech into writing."
+
+[lib]
+name = "kite"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+llama-cpp-2 = { git = "https://github.com/utilityai/llama-cpp-rs", rev = "fb453e2", default-features = false, features = ["metal"] }
+llama-cpp-sys-2 = { git = "https://github.com/utilityai/llama-cpp-rs", rev = "fb453e2", default-features = false }

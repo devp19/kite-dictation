@@ -1,0 +1,86 @@
+<p align="center"><img src="site/icon.png" width="128" alt="Kite, a small white cloud with a face"></p>
+
+# Kite
+
+Hold a key, talk, let go. What you meant is typed where your cursor is, in any app on your Mac.
+
+Kite is a small cloud that lives in your notch. When you hold the key she drops out, shows which app you are in and writes along
+as you speak. When you let go she takes out the ums and the restarts and types the rest. Free, open source, no account, and
+nothing you say leaves your Mac.
+
+- **Dictate**: hold right ⌘ and talk, for as long as you like.
+- **Change your mind**: "Let's meet Thursday, no wait, Friday" becomes "Let's meet Friday."
+- **Names come out right**: say "grock bot" with Grok Bot on screen and she writes Grok Bot.
+- **Rewrite**: select text, hold the key and say "make this friendlier", "turn this into a list", "translate this to French".
+- **Say the punctuation** if you like: "new line", "question mark", "scratch that".
+- **Esc** drops it. The key can be changed in the menu bar.
+
+## Install
+
+Needs macOS 26 and Apple silicon.
+
+    curl -fsSL https://github.com/devp19/kite-dictation/releases/latest/download/install.sh | sh
+
+This fetches the [latest release](https://github.com/devp19/kite-dictation/releases/latest) and puts Kite in your Applications folder. Run it again to update.
+There is also a download at [heykite.vercel.app](https://heykite.vercel.app). Kite is not signed with an Apple developer certificate, so macOS stops a copy
+from a browser the first time: allow it in System Settings, under Privacy & Security. For the same reason macOS asks for the permissions again after an update.
+
+On first launch she fetches her language model (1 GB, once) and asks for **Microphone** and **Accessibility**. **Screen Recording** is optional and
+only helps with names in apps that tell Accessibility nothing.
+
+## Build it yourself
+
+Needs Xcode 26, Rust and CMake.
+
+    ./build.sh
+    open build/Kite.app
+
+## How it works
+
+1. **Listen.** Apple's on-device speech recognition, live while you talk.
+2. **Spell.** Words it was unsure of, or that no dictionary knows, are compared by sound with the names in the front window.
+3. **Tidy.** Plain code takes out ums, repeats and spoken punctuation, and finds every place where you seem to correct yourself. A small
+   language model, LFM3-VL-2B, then picks between the readings the code wrote. It cannot answer you, translate, or make anything up.
+4. **Type.** The text is pasted at your cursor, and your clipboard is put back.
+
+Rewriting selected text is the one thing the model writes itself.
+
+| Measured on an M5 Pro, recorded speech | |
+|---|---|
+| From letting go of the key to the text, one sentence | 0.03 to 0.25 s |
+| 51 seconds of speech, 188 words | 0.45 s |
+| Clean-up cases right (`tests/writing`) | 507 of 522 |
+| Rewrites right (`tests/writing`) | 149 of 169 |
+| Words heard right, real recordings (`tests/speech`) | 89% |
+
+It has not been measured on an 8 GB Mac yet. If you have one, please [open an issue](https://github.com/devp19/kite-dictation/issues) with what you see.
+
+## What stays on your Mac
+
+Everything. Kite uses the network once, to fetch the model from Hugging Face; macOS may fetch its own speech files for your language. She keeps the model in `~/Library/Application Support/Kite` and your settings,
+and no recordings, no transcripts and no screen contents. She skips password fields and the well-known password managers (the list is in `app/Screen/Context.swift`).
+
+If something goes wrong, `defaults write io.github.devp19.kite log -bool true` and reopen her: `~/Library/Logs/Kite.log` then says what she heard and typed.
+
+To remove her: `rm -rf /Applications/Kite.app ~/Library/Application\ Support/Kite`
+
+## The code
+
+    app/         the Mac app, Swift and AppKit, no packages
+      App/         start, menu, the key, the bridge to the backend
+      Speech/      microphone and speech recognition
+      Screen/      names in the front window, typing at the cursor
+      Overlay/     the cloud, the pill, the live words
+      Welcome/     the first launch, permissions, pressable keys and their sounds
+      kite.h       everything between Swift and Rust
+    core/        the backend, Rust: tidying, spelling, the model (llama.cpp)
+    tests/       one folder per part, each with a run.sh that says what it needs
+    tools/       the icon, and the overlay by itself
+    site/        the home page
+
+[docs/DESIGN.md](docs/DESIGN.md) says why it is built this way. [CONTRIBUTING.md](CONTRIBUTING.md) says how to change it.
+
+## Licence
+
+The code is MIT. The model, [LFM3-VL-2B](https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF), is downloaded separately under Liquid AI's
+LFM licence, which does not allow commercial use by organisations with 10 million US dollars or more in annual revenue. See [NOTICE](NOTICE).
