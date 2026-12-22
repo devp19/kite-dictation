@@ -8,6 +8,7 @@ import * as mac from "./mac.js";
 import * as cord from "./cable.js";
 import { wake } from "./dock.js";
 import { morph, talkKey } from "./later.js";
+import * as guide from "./guide.js";
 
 /** The public repository, and the one command for Terminal. */
 const source = "https://github.com/devp19/kite-dictation", install = `curl -fsSL ${source}/releases/latest/download/install.sh | sh`;
@@ -526,18 +527,19 @@ acts.get = {
   leave() { stop(); tell(""); },
 };
 Object.assign(talkKey, { down, up });
-$("#soon").addEventListener("click", () => { kite.poke(0.3); sound.play("done"); tell("On my way", 3000); });
-const copy = $("#copy"), label = $("#copy .cap span");
-copy.addEventListener("click", async () => {
+$("#soon").addEventListener("click", () => { sound.play("done"); guide.start(); });
+$("#steps").addEventListener("click", guide.start);
+for (const [button, label] of [[$("#copy"), $("#copy .cap span")], [$("#line"), $("#line span")]]) button.addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText(install);
+    // The steps may be in a window of their own, and only the window in front may copy.
+    await button.ownerDocument.defaultView.navigator.clipboard.writeText(install);
     label.textContent = "Copied. Paste it in Terminal";
     sound.play("done");
     kite.poke(0.3);
     tell("See you on your Mac", 3000);
   } catch {
-    getSelection().selectAllChildren($(".command code"));
-    label.textContent = "Selected. Press ⌘C";
+    if (button.id === "copy") getSelection().selectAllChildren($(".command code"));
+    label.textContent = button.id === "copy" ? "Selected. Press ⌘C" : "Couldn’t copy. It’s on the page";
   }
   setTimeout(() => { label.textContent = "Copy the command"; }, 3000);
 });
