@@ -38,9 +38,15 @@ import CoreGraphics
 
     static var key: Key { UserDefaults.standard.string(forKey: "dictateKey").flatMap(Key.init) ?? .rightCommand }
 
-    /// False when macOS refuses the tap (Accessibility not granted yet). Safe to call again.
+    static var trusted: () -> Bool = { AXIsProcessTrusted() }    // the tests replace it
+    /// Accessibility is on and the keys stay hidden all the same. The welcome window puts that right.
+    static var refused = false
+
+    /// False until Accessibility is granted, or when macOS keeps the keys from us. Safe to call again.
     @discardableResult func start() -> Bool {
         if tap != nil { return true }
+        // Asked before that, macOS notes us down as refused under Input Monitoring, and that beats Accessibility later.
+        guard Self.trusted() else { return false }
         let mask: CGEventMask = 1 << CGEventType.flagsChanged.rawValue | 1 << CGEventType.keyDown.rawValue
         tap = CGEvent.tapCreate(
             tap: .cgSessionEventTap, place: .headInsertEventTap, options: .listenOnly, eventsOfInterest: mask,
@@ -54,9 +60,23 @@ import CoreGraphics
                 return Unmanaged.passUnretained(event)
             },
             userInfo: Unmanaged.passRetained(self).toOpaque())  // lives as long as the app
-        guard let tap else { Unmanaged.passUnretained(self).release(); return false }
-        CFRunLoopAddSource(CFRunLoopGetMain(), CFMachPortCreateRunLoopSource(nil, tap, 0), .commonModes)
+        guard let made = tap, Self.sees(mask) else {
+            if let tap { CFMachPortInvalidate(tap) }
+            tap = nil
+            Unmanaged.passUnretained(self).release()
+            return false
+        }
+        CFRunLoopAddSource(CFRunLoopGetMain(), CFMachPortCreateRunLoopSource(nil, made, 0), .commonModes)
         return true
+    }
+
+    /// macOS may hand out a tap that is switched off or misses the letters, without a word.
+    private static func sees(_ mask: CGEventMask) -> Bool {
+        var count: UInt32 = 0
+        CGGetEventTapList(0, nil, &count)
+        var taps = [CGEventTapInformation](repeating: CGEventTapInformation(), count: Int(count))
+        CGGetEventTapList(count, &taps, &count)
+        return taps.prefix(Int(count)).contains { $0.tappingProcess == getpid() && $0.enabled && $0.eventsOfInterest == mask }
     }
 
     func handle(_ type: CGEventType, _ code: CGKeyCode, _ flags: CGEventFlags, _ again: Bool) {
