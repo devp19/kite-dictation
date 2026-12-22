@@ -16,6 +16,7 @@ Then the tests of what you touched. None of them uses your microphone, speakers 
 | Spelling of names | `tests/spelling/run.sh all` |
 | Reading the screen | `tests/screen/run.sh` |
 | Listening, typing | `tests/platform/run.sh` |
+| Moving into Applications, updates | `tests/home/run.sh`, `tests/update/run.sh` |
 | The welcome | `tests/welcome/run.sh <folder for pictures>` |
 | Anything between key and text | `tests/dictation/run.sh <model folder>` |
 | Speech recognition | `tests/speech/run.sh <recordings>` |
