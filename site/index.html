@@ -18,6 +18,7 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="macos.css">
+<link rel="stylesheet" href="guide.css">
 <script>document.documentElement.classList.add("js")</script>
 <script type="module" src="demos.js"></script>
 </head>
@@ -374,8 +375,9 @@
     <p class="says"></p>
     <h2>Now you talk.</h2>
     <div class="offer">
-      <a class="press blue bar-key" id="soon" href="Kite.zip" download><span class="cap">Download for Mac</span></a>
-      <p>Drag Kite into Applications. macOS stops her the first time: press Done, then Open Anyway in System Settings, under Privacy &amp; Security.</p>
+      <a class="press blue bar-key" id="soon" href="Kite.dmg" download><span class="cap">Download for Mac</span></a>
+      <p>macOS stops her once. I’ll show you each click. <button type="button" class="press small" id="steps"><span class="cap">Show the steps</span></button></p>
+      <noscript><p>Drag Kite into Applications and open her. Press Done, then Open Anyway in System Settings, under Privacy &amp; Security.</p></noscript>
       <p>Or paste a command in Terminal, and it won’t. <button type="button" class="press small" id="copy"><span class="cap"><span>Copy the command</span></span></button></p>
       <p class="command"><code></code></p>
     </div>
@@ -385,7 +387,7 @@
 
 <section id="needs" data-sky="night">
   <ol class="steps">
-    <li><h3>Download</h3><p>Drag Kite into your Applications folder and open her. The first time you open her she fetches her model, about 1 GB.</p></li>
+    <li><h3>Download</h3><p>Open Kite.dmg, drag her into Applications and open her there. A small window shows you every click. The first time you open her she fetches her model, about 1 GB.</p></li>
     <li><h3>Allow</h3><p>She asks for Microphone and Accessibility. Screen Recording is optional, and only helps with names in some apps.</p></li>
     <li><h3>Talk</h3><p>Click into any text, hold right ⌘, say something, let go. You can pick another key in the menu bar.</p></li>
   </ol>
@@ -398,5 +400,35 @@
   <div><p><b>Kite</b></p><p>Code under the MIT licence. She listens with Apple’s speech recognition and tidies up with LFM3-VL by Liquid AI, which has <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/main/LICENSE">its own licence</a>. An independent project, not affiliated with either. Mac, MacBook, Messages and Xcode are trademarks of Apple Inc., and Slack is one of Slack Technologies.</p></div>
   <p class="links"><a href="#story">Story</a><a href="#names">Names</a><a href="#private">Privacy</a><a href="#compare">Compare</a><a href="#questions">Questions</a><a href="#get">Get Kite</a><a data-source hidden>Source</a></p>
 </footer>
+<dialog id="install" aria-label="Getting Kite running">
+  <div class="guide">
+    <div class="top"><img src="icon.png" alt=""><span class="count" aria-live="polite"></span><button type="button" class="close" aria-label="Close the steps">×</button></div>
+    <ol>
+      <li data-next="It’s open">
+        <div class="picture p-open" aria-hidden="true"><div class="file"><img src="icon.png" alt=""><span class="pick">Kite.dmg</span></div><svg class="arrow" viewBox="0 0 54 54"><path d="M48 8C42 26 28 34 10 34M21 23 10 34l12 10"/></svg><svg class="hand" viewBox="0 0 20 26"><path d="M2 1v19l4.600-4.400 3 7.200 3.600-1.500-3-7H17z"/></svg></div>
+        <h3 tabindex="-1">Open Kite.dmg</h3><p>It’s in your <b>Downloads</b> folder. Double-click it.</p>
+      </li>
+      <li data-next="She’s in">
+        <div class="picture p-drag" aria-hidden="true"><div class="file kite"><img src="icon.png" alt="">Kite</div><svg class="arrow" viewBox="0 0 54 54"><path d="M6 27h40M33 13l14 14-14 14"/></svg><div class="file folder"><img src="icons/finder-applications.webp" alt="">Applications</div><div class="moves"><img src="icon.png" alt=""><svg class="hand" viewBox="0 0 20 26"><path d="M2 1v19l4.600-4.400 3 7.200 3.600-1.500-3-7H17z"/></svg></div></div>
+        <h3 tabindex="-1">Drag me into Applications</h3><p>Then double-click the <b>Applications</b> folder right there and open <b>Kite</b>.</p>
+      </li>
+      <li data-next="I pressed it">
+        <div class="picture p-done" aria-hidden="true"><div class="pane"><img src="icon.png" alt=""><strong>“Kite” Not Opened</strong><p>Apple could not verify “Kite” is free of malware…</p><div class="pair"><span class="button">Move to Trash</span><span class="button yes">Done</span></div><i class="ring"></i></div><svg class="arrow" viewBox="0 0 54 54"><path d="M48 27H8M21 13 7 27l14 14"/></svg></div>
+        <h3 tabindex="-1">Press Done</h3><p>macOS says this about every app that isn’t registered with Apple. <b>Not</b> Move to Trash, that throws me away.</p>
+      </li>
+      <li data-next="She’s open">
+        <div class="picture p-allow" aria-hidden="true"><div class="pane"><strong>Security</strong><div class="row"><span>“Kite” was blocked to protect your Mac.</span><em class="button">Open Anyway</em></div></div><svg class="arrow" viewBox="0 0 54 54"><path d="M27 48V8M13 21 27 7l14 14"/></svg></div>
+        <h3 tabindex="-1">Press Open Anyway</h3><p><a href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security">Open Privacy &amp; Security</a> in System Settings and scroll <b>all the way down</b>. Then Open Anyway once more, with Touch ID or your password.</p>
+      </li>
+      <li>
+        <div class="picture p-end" aria-hidden="true"><i class="notch"></i><img class="her" src="kite.webp" alt=""></div>
+        <h3 tabindex="-1">I’ll take it from here</h3><p>My window is open on your Mac. I stay next to System Settings and point at each switch I need.</p>
+      </li>
+    </ol>
+    <div class="ways"><button type="button" class="press small" data-to="-1"><span class="cap">Back</span></button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="press small blue" data-to="1"><span class="cap"></span></button></div>
+    <p class="fast">Faster: one line in Terminal, and macOS doesn’t stop me. <button type="button" id="line"><span>Copy the command</span></button></p>
+  </div>
+  <div class="away"><p>The steps are in the small window. It stays on top while you click.</p><button type="button" class="press small"><span class="cap">Bring them back here</span></button></div>
+</dialog>
 </body>
 </html>

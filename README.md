@@ -22,8 +22,8 @@ Needs macOS 26 and Apple silicon.
     curl -fsSL https://github.com/devp19/kite-dictation/releases/latest/download/install.sh | sh
 
 This fetches the [latest release](https://github.com/devp19/kite-dictation/releases/latest) and puts Kite in your Applications folder. Run it again to update.
-There is also a download at [heykite.vercel.app](https://heykite.vercel.app). Kite is not signed with an Apple developer certificate, so macOS stops a copy
-from a browser the first time: allow it in System Settings, under Privacy & Security. For the same reason macOS asks for the permissions again after an update.
+There is also a disk image at [heykite.vercel.app](https://heykite.vercel.app). Kite is not signed with an Apple developer certificate, so macOS stops a copy
+from a browser the first time: press Done, then Open Anyway in System Settings, under Privacy & Security. The site shows each click. For the same reason macOS asks for the permissions again after an update.
 
 On first launch she fetches her language model (1 GB, once) and asks for **Microphone** and **Accessibility**. **Screen Recording** is optional and
 only helps with names in apps that tell Accessibility nothing.
@@ -75,7 +75,7 @@ To remove her: `rm -rf /Applications/Kite.app ~/Library/Application\ Support/Kit
       kite.h       everything between Swift and Rust
     core/        the backend, Rust: tidying, spelling, the model (llama.cpp)
     tests/       one folder per part, each with a run.sh that says what it needs
-    tools/       the icon, and the overlay by itself
+    tools/       the icon, the disk image, and the overlay by itself
     site/        the home page
 
 [docs/DESIGN.md](docs/DESIGN.md) says why it is built this way. [CONTRIBUTING.md](CONTRIBUTING.md) says how to change it.
