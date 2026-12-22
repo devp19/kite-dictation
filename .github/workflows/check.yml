@@ -1,0 +1,27 @@
+name: check
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  check:
+    if: ${{ !github.event.repository.private }}    # Mac runners are free for public repositories only
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ hashFiles('Cargo.lock') }}
+      - run: cargo fmt --check
+      - run: cargo clippy --release -p kite-core --all-targets -- -D warnings
+      - run: cargo test --release -p kite-core
+      - run: tests/spelling/run.sh all
+      - run: SIGN_IDENTITY=- ./build.sh
+      - name: It opens
+        run: open build/Kite.app && sleep 10 && pgrep -x Kite

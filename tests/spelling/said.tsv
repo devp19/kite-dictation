@@ -1,0 +1,398 @@
+tune	Grok Bot		did you see what Grok Bot said about the launch
+tune	Kite		Kite should spell this the way it is on screen
+tune	Wispr		I moved over from Wispr last week
+held	Superwhisper		is it faster than Superwhisper
+tune	Supabase	Soopa base	the Supabase project is paused again
+tune	Claude Code	Clawed Code	I had Claude Code write the migration
+held	Vercel	Ver sell	push it to Vercel before lunch
+tune	Figma		the new icons are in Figma
+held	Anthropic		we heard back from Anthropic this morning
+tune	Cloudflare		the Cloudflare worker keeps timing out
+tune	Kubernetes	Coobernetties	nobody here understands Kubernetes
+held	kubectl	cube control	run kubectl on the staging machine
+tune	PostHog	Post Hog	PostHog shows a drop on Tuesday
+held	Mixpanel	Mix panel	we already pay for Mixpanel
+tune	Datadog	Data dog	check Datadog for the spike
+held	Grafana		the Grafana board is empty
+tune	Prometheus		Prometheus lost its data
+tune	Terraform		the Terraform plan looks wrong
+held	Ollama	Oh lama	run it through Ollama first
+held	LangChain	Lang chain	we dropped LangChain in March
+tune	Hugging Face		the weights are on Hugging Face
+tune	Mistral		Mistral released a smaller one
+held	Qwen	Kwen	Qwen handles Chinese better
+tune	DeepSeek	Deep seek	DeepSeek is cheaper at night
+held	OpenRouter	Open router	send it through OpenRouter
+held	LiveKit	Live kit	LiveKit drops the first second
+held	Deepgram	Deep gram	Deepgram gets my name wrong
+tune	ElevenLabs	Eleven labs	the voice comes from ElevenLabs
+held	Twilio	Twillio	Twilio charged us twice
+held	Shopify		the Shopify order never arrived
+held	Klarna		can I pay with Klarna
+tune	Revolut	Revolute	I sent it with Revolut
+tune	Monzo		my Monzo card got declined
+tune	Zapier	Zappier	a Zapier task copies the rows
+tune	Airtable	Air table	the list lives in Airtable
+held	Asana		put it in Asana please
+tune	Trello		we still use Trello for this
+tune	Obsidian		my notes are in Obsidian
+held	Raycast	Ray cast	I open it with Raycast
+held	Ghostty	Ghosty	Ghostty feels quicker than the old one
+tune	Neovim	Neo vim	I edit everything in Neovim
+tune	Tailscale	Tail scale	connect over Tailscale instead
+held	WireGuard	Wire guard	the WireGuard tunnel is down
+tune	Tailwind		the Tailwind colours are off
+held	Svelte		I rewrote the page in Svelte
+tune	Vite	Veet	Vite starts in no time
+tune	Bun		Bun installs it in a second
+held	Deno	Deeno	does Deno support that yet
+held	pnpm	P N P M	use pnpm and not the other one
+held	TypeScript	Type script	the TypeScript errors are gone
+tune	PyTorch	Pie torch	it needs a newer PyTorch
+held	NumPy	Num pie	NumPy is missing on that machine
+held	JAX	Jacks	they trained it with JAX
+held	Postgres		Postgres is out of connections
+tune	PostgreSQL	Post gress Q L	we moved from Oracle to PostgreSQL
+held	SQLite	S Q lite	a SQLite file is enough for this
+held	Redis	Reddis	clear Redis and try again
+held	ClickHouse	Click house	the numbers come from ClickHouse
+held	Snowflake		Snowflake costs too much
+held	Kafka		Kafka is overkill here
+tune	nginx	engine X	restart nginx when you can
+tune	Next.js	Next J S	the site is built with Next.js
+held	Node.js	Node J S	which version of Node.js is that
+held	Nuxt	Nuxed	we tried Nuxt for the docs
+tune	Astro		the blog runs on Astro
+held	Prisma		Prisma generates the wrong type
+tune	Drizzle		we use Drizzle for the queries
+tune	Zod		Zod rejects the empty string
+tune	tRPC	T R P C	the call goes through tRPC
+tune	GraphQL	Graph Q L	I never liked GraphQL
+held	gRPC	G R P C	they expose it over gRPC
+held	OAuth	Oh auth	the OAuth screen is ugly
+tune	JWT	J W T	the JWT expires after an hour
+tune	useEffect	use effect	move that out of useEffect
+tune	useState	use state	the value comes from useState
+held	getUserById	get user by I D	rename getUserById to something shorter
+held	SessionManager	session manager	SessionManager never closes the file
+held	handleSubmit	handle submit	handleSubmit fires twice
+held	NSWindow	N S window	it is a plain NSWindow
+tune	AppKit	App kit	I would rather stay in AppKit
+held	SwiftUI	Swift U I	SwiftUI redraws too much
+tune	URLSession	U R L session	URLSession gives up after a minute
+held	CoreML	Core M L	convert it to CoreML
+tune	llama.cpp	llama C P P	it runs on llama.cpp
+held	whisper.cpp	whisper C P P	we compared it with whisper.cpp
+tune	GGUF	G G U F	download the GGUF file
+held	LoRA	Laura	the LoRA is only thirty megabytes
+tune	macOS	mac O S	it needs the latest macOS
+held	iOS	I O S	there is no iOS version
+held	GitHub	Git hub	open an issue on GitHub
+tune	GitLab	Git lab	their code is on GitLab
+tune	Bitbucket	Bit bucket	nobody uses Bitbucket any more
+tune	VS Code	V S code	open the folder in VS Code
+held	IntelliJ	Intelli J	he still likes IntelliJ
+held	Xcode	X code	Xcode wants another update
+held	Perplexity		I looked it up on Perplexity
+tune	Midjourney	Mid journey	the picture is from Midjourney
+tune	Lovable		she built it with Lovable
+tune	Replit	Replet	the demo is on Replit
+tune	Windsurf		Windsurf changed its prices
+tune	Descript	D script	cut the video in Descript
+tune	Granola		Granola took the notes
+tune	Superhuman		I answer mail in Superhuman
+tune	Calendly	Calendlee	book a slot on my Calendly
+held	DocuSign	Docu sign	sign it in DocuSign
+held	QuickBooks	Quick books	the invoice is in QuickBooks
+held	Xero	Zero	our accountant uses Xero
+held	Pipedrive	Pipe drive	add him to Pipedrive
+held	HubSpot	Hub spot	the contact is missing in HubSpot
+tune	Mailchimp	Mail chimp	the newsletter goes out through Mailchimp
+held	Loom		I recorded a Loom about it
+held	Miro	Meero	draw it on the Miro board
+held	Todoist	To do ist	my list is in Todoist
+held	Spotify		the playlist is on Spotify
+held	Strava		he posts every run on Strava
+held	Garmin		my Garmin says I slept badly
+tune	Sonos		the Sonos in the kitchen is silent
+tune	IKEA	Eye kea	we got the shelf at IKEA
+tune	Huawei	Hwah way	her phone is a Huawei
+tune	Xiaomi	Shao me	the scale is from Xiaomi
+held	Hyundai		they rented a Hyundai
+held	Porsche		he parked the Porsche outside
+tune	Lidl	Leedle	get some bread from Lidl
+held	Siobhan	Shivawn	ask Siobhan if she is free
+tune	Niamh	Neeve	Niamh is bringing the cake
+held	Saoirse	Seersha	Saoirse will join at three
+held	Aoife	Eefa	did Aoife send the file
+held	Eoin	Owen	Eoin has the keys
+held	Caoimhe	Keeva	Caoimhe wrote the first draft
+tune	Oisín	Osheen	Oisín is off sick today
+tune	Tadhg	Tyg	Tadhg lives in Cork
+tune	Llewellyn		Llewellyn called about the boat
+held	Angharad	Ang harrad	Angharad booked the room
+tune	Nguyen	Win	Doctor Nguyen can see you at nine
+held	Phuong	Foong	Phuong is running late
+tune	Thuy	Twee	Thuy made the slides
+held	Xiaoyu	Shao yoo	Xiaoyu found the bug
+held	Qing	Ching	Qing prefers the second option
+tune	Zhang Wei	Jang Way	Zhang Wei owns that part
+tune	Yifan	Ee fahn	Yifan is on the night shift
+held	Haruki	Haroo kee	Haruki translated it
+tune	Kenji		Kenji has the budget
+held	Ayumi	Ah you me	Ayumi will meet us there
+tune	Takahashi		Takahashi sent the contract
+tune	Seo-yeon	Suh yun	Seo-yeon designed the logo
+held	Jihoon	Jee hoon	Jihoon fixed the build
+held	Priya	Preeya	Priya wants to move the call
+tune	Ananya	Uh nun ya	Ananya reviewed the change
+tune	Rajesh	Rah jaysh	Rajesh is on holiday
+held	Aarav	Ah ruv	Aarav starts on Monday
+tune	Lakshmi	Luck shmee	Lakshmi runs the finance team
+tune	Venkatesh	Venka taysh	Venkatesh approved it
+tune	Krishnamurthy	Krishna moor tee	Krishnamurthy joins the board
+held	Arjun	Ar joon	Arjun is in the other room
+held	Deepika		Deepika knows the client
+tune	Shreya	Shray uh	Shreya asked for a copy
+tune	Satya Nadella		Satya Nadella spoke for an hour
+tune	Oluwaseun	Oh loo wah shay oon	Oluwaseun is our new lawyer
+tune	Chidi	Cheedy	Chidi booked the flights
+held	Ngozi	N go zee	Ngozi leads the project
+tune	Adaeze	Ah dah ay zay	Adaeze will present it
+tune	Kwame	Kwah may	Kwame has a question
+tune	Thabo	Tah bo	Thabo is driving
+held	Nomvula	Nom voo la	Nomvula signed for the parcel
+tune	Wanjiru	Wan jee roo	Wanjiru sent her notes
+tune	Abebe	Ah bay bay	Abebe finished the race
+tune	Yusuf	You soof	Yusuf is at the airport
+held	Fatima	Fah tee ma	Fatima has the password
+tune	Khadija	Ka dee jah	Khadija changed the plan
+held	Mehmet	Meh met	Mehmet runs the shop
+held	Ayşe	Eye sheh	Ayşe is picking him up
+held	Çağlar	Cha lar	Çağlar wrote the parser
+tune	Nasrin	Nass reen	Nasrin made dinner
+held	Farhad	Far hahd	Farhad plays the drums
+tune	Shirin	Shee reen	Shirin moved to Berlin
+held	Avigail	Ah vee guy ill	Avigail is not coming
+held	Moshe	Moe sheh	Moshe can explain it
+held	Yael	Yah ell	Yael starts the meeting
+held	Wojciech	Voy check	Wojciech merged it last night
+held	Agnieszka	Ag nyeshka	Agnieszka has the final say
+tune	Małgorzata	Mal go zhah ta	Małgorzata lost her badge
+tune	Szymon	Shi mon	Szymon is testing it
+tune	Krzysztof	K shish toff	Krzysztof found a cheaper one
+held	Dvořák	D vor zhahk	put on some Dvořák
+tune	Zdeněk	Z den yek	Zdeněk will drive us
+tune	Miloš	Mee losh	Miloš is in the kitchen
+held	Dragana	Dra gah na	Dragana wants the window seat
+tune	Nikola	Nee koh la	Nikola has a spare one
+tune	Oleksandr	Oh lek sander	Oleksandr joined from Kyiv
+tune	Volodymyr	Volo dimmer	Volodymyr sent the photos
+held	Dmitri	Dih mee tree	Dmitri disagrees with that
+held	Svetlana		Svetlana is on the phone
+held	Björn	Byorn	Björn forgot his jacket
+held	Søren	Sir en	Søren wrote the book
+tune	Åsa	Oh sa	Åsa has the tickets
+held	Mikkel	Mick el	Mikkel is cooking tonight
+held	Joakim	Yo ah kim	Joakim will be there
+held	Eyjafjallajökull	Ay ya fyat la yo kutl	we flew over Eyjafjallajökull
+held	Guðrún	Gvuth roon	Guðrún took the dog
+held	Jürgen	Yurgen	Jürgen has the drill
+tune	Matthias	Mah tee us	Matthias is on the train
+tune	Käthe	Kay tuh	Käthe turns ninety on Friday
+held	Schäfer	Shay fer	Mister Schäfer called twice
+tune	Annelies	Anna lees	Annelies sold the house
+held	Thijs	Tice	Thijs is taller than me
+held	Joost	Yoast	Joost brought the wine
+tune	Maarten	Marten	Maarten has a van
+tune	van der Berg	van der berg	send it to van der Berg
+tune	Geneviève	Jon vee ev	Geneviève speaks first
+held	Benoît	Ben wah	Benoît ordered the fish
+held	Étienne	Etty en	Étienne paints on Sundays
+held	Guillaume	Gee ohm	Guillaume broke the printer
+held	Maëlle	Mah ell	Maëlle is learning to swim
+tune	Xavier	Zavier	Xavier has two sisters
+tune	Joaquín	Wah keen	Joaquín has the ball
+held	Ximena	Hee may nah	Ximena sings in a choir
+tune	Guadalupe	Gwah da loo pay	Guadalupe runs the bakery
+tune	Iñaki	In yah kee	Iñaki lives by the sea
+held	Jorge	Hor hay	Jorge knows a plumber
+tune	Beatriz	Bee ah treece	Beatriz found the ring
+held	João	Zhwow	João is watching the match
+held	Thiago	Tee ah go	Thiago got the job
+held	Conceição	Con say sow	Conceição called the office
+held	Giuseppe	Joo seppy	Giuseppe makes the coffee
+held	Chiara	Key ah ra	Chiara is allergic to nuts
+tune	Gianluca	John luka	Gianluca parked outside
+held	Lorenzo		Lorenzo bought the tickets
+tune	Eleftheria	Eleff theria	Eleftheria teaches Greek
+held	Papadopoulos	Pappa doppa loss	Mister Papadopoulos wants a refund
+tune	Kalani	Kah lah nee	Kalani surfs before work
+held	Leilani	Lay lah nee	Leilani sent flowers
+tune	Tāne	Tah nay	Tāne is building a shed
+held	Makayla	Muh kay la	Makayla has a new number
+tune	Jaxon	Jackson	Jaxon lost a tooth
+tune	Kaitlyn	Kate lin	Kaitlyn is moving out
+tune	Sarah Blakely	Sarah Blake lee	Sarah Blakely gave a talk
+held	Stephon	Stef on	Stephon plays on Friday
+tune	Graeme	Gray um	Graeme owes me a tenner
+held	Geoff	Jeff	Geoff is retiring
+tune	Rhys	Reese	Rhys has the car today
+tune	Ceri	Kerry	Ceri is the new coach
+tune	Karpathy	Car pathy	Karpathy posted a new video
+tune	Altman		Altman was asked about it
+tune	Amodei	Am oh day	Amodei wrote an essay
+held	Hassabis	Hass ah biss	Hassabis won the prize
+tune	Zuckerberg		Zuckerberg replied to it
+tune	Sutskever	Soots kever	Sutskever started a new lab
+held	LeCun	Luh kun	LeCun does not agree
+held	Bezos	Bay zos	Bezos sold the paper
+tune	Lasso		the project was called Lasso before
+held	Codex	Code X	I gave it to Codex
+held	Zyntro	Zin tro	the Zyntro deal closed
+tune	Acmely	Ack mee lee	Acmely wants a discount
+tune	Nuvexa	New vexa	Nuvexa is based in Austin
+tune	Plurall	Plural	Plurall has a nicer page
+held	Kovalenko	Ko va lenko	Kovalenko has seat four
+tune	Reykjavík	Rake ya vick	we land in Reykjavík at six
+held	Łódź	Woodge	the train to Łódź is late
+held	Kraków	Krak oof	she studied in Kraków
+tune	Oaxaca	Wah hah ka	the best food is in Oaxaca
+tune	Worcestershire	Wooster shire	he moved to Worcestershire
+tune	Leicester	Lester	Leicester lost again
+tune	Aotearoa	Ow tay ah roe ah	they call it Aotearoa
+held	Tlaquepaque	T lah kay pah kay	we met in Tlaquepaque
+tune	Hokkaido	Hock eye doe	the snow in Hokkaido is great
+held	Ibuprofen	eye bew pro fen	take an Ibuprofen and lie down
+tune	Ozempic	Oh zem pick	her doctor suggested Ozempic
+tune	Semaglutide	Sema glue tide	Semaglutide is out of stock
+held	Metformin	Met for min	he takes Metformin twice a day
+fresh	Notion Calendar		put it in Notion Calendar for me
+fresh	Mattermost		they moved the chat to Mattermost
+fresh	Jellyfin		I watch it on Jellyfin
+fresh	Nextcloud		the file is on Nextcloud
+fresh	Bitwarden		the login is in Bitwarden
+fresh	Proxmox		reboot the Proxmox box tonight
+fresh	Pulumi		we describe it in Pulumi
+fresh	RabbitMQ	Rabbit M Q	RabbitMQ dropped the messages
+fresh	Elasticsearch	Elastic search	Elasticsearch needs more memory
+fresh	MongoDB	Mongo D B	the documents sit in MongoDB
+fresh	DynamoDB	Dynamo D B	DynamoDB is billed per request
+fresh	CockroachDB	Cockroach D B	CockroachDB survived the outage
+fresh	DuckDB	Duck D B	open the file with DuckDB
+fresh	FastAPI	Fast A P I	the server is written in FastAPI
+fresh	Pydantic		Pydantic complains about the date
+fresh	Polars		Polars is faster than the old one
+fresh	Jupyter	Jupiter	open it in a Jupyter notebook
+fresh	Streamlit	Stream lit	he made a Streamlit page
+fresh	Gradio	Gray dee oh	the Gradio demo is live
+fresh	Unsloth	Un sloth	train it with Unsloth
+fresh	vLLM	V L L M	serve it with vLLM
+fresh	CUDA	Kooda	it needs CUDA twelve
+fresh	Nvidia		Nvidia raised the price
+fresh	Qualcomm		Qualcomm makes the modem
+fresh	Cerebras	Serra bras	Cerebras is very fast
+fresh	Fireworks AI	Fireworks A I	we host it on Fireworks AI
+fresh	Cartesia	Cartee zha	the voice is from Cartesia
+fresh	AssemblyAI	Assembly A I	AssemblyAI got it wrong
+fresh	Playwright		the Playwright test is flaky
+fresh	Storybook		look at it in Storybook
+fresh	Webpack	Web pack	Webpack takes a minute
+fresh	esbuild	E S build	esbuild takes a second
+fresh	Biome		format it with Biome
+fresh	Vitest	Vee test	Vitest runs the unit tests
+fresh	Zustand	Zoo shtahnd	keep the state in Zustand
+fresh	shadcn	shad C N	the buttons are from shadcn
+fresh	fetchUser	fetch user	fetchUser returns nothing
+fresh	onKeyDown	on key down	onKeyDown is called too late
+fresh	parseDate	parse date	parseDate fails on Mondays
+fresh	AudioEngine	audio engine	AudioEngine stops by itself
+fresh	isLoading	is loading	set isLoading to false
+fresh	max_tokens	max tokens	raise max_tokens a little
+fresh	README	Read me	fix the README first
+fresh	CI/CD	C I C D	the CI/CD run failed
+fresh	TestFlight	Test flight	the build is on TestFlight
+fresh	Bluesky	Blue sky	she posted it on Bluesky
+fresh	Mastodon		he is only on Mastodon
+fresh	Substack	Sub stack	I read it on Substack
+fresh	Patreon	Pay tree on	support her on Patreon
+fresh	Duolingo	Duo lingo	I do Duolingo every day
+fresh	Bolt.new	Bolt dot new	he made it with Bolt.new
+fresh	Loops		the emails go out through Loops
+fresh	Attio	Attee oh	log the call in Attio
+fresh	Ramp		pay for it with Ramp
+fresh	Brex	Brecks	the Brex card was refused
+fresh	Mercury		our account is with Mercury
+fresh	Deel	Deal	she is paid through Deel
+fresh	Rippling		ask for leave in Rippling
+fresh	Lattice		write the review in Lattice
+fresh	Wealthsimple	Wealth simple	I moved it to Wealthsimple
+fresh	Skoda		the Skoda needs new tyres
+fresh	Peugeot	Purr zho	he sold the Peugeot
+fresh	Decathlon		we bought the tent at Decathlon
+fresh	Uniqlo	Uni klo	the shirt is from Uniqlo
+fresh	Zalando		send it back to Zalando
+fresh	Emeka	Eh meh kah	Emeka plays the bass
+fresh	Folasade	Foh la shah day	Folasade is the chair
+fresh	Tariq	Tar eek	Tariq cooked for everyone
+fresh	Zainab	Zay nab	Zainab wrote to the bank
+fresh	Hussein	Hoo sayn	Hussein won the game
+fresh	Leyla	Lay la	Leyla draws the maps
+fresh	Emre	Em reh	Emre brought his brother
+fresh	Anjali	Un jah lee	Anjali is on the late train
+fresh	Vikram	Vick rum	Vikram has the numbers
+fresh	Sanjay	Sun jay	Sanjay closed the deal
+fresh	Meera	Mee ra	Meera signed the lease
+fresh	Hiroshi	Hero shee	Hiroshi built the shelf
+fresh	Sakura	Sah koo rah	Sakura is feeding the cat
+fresh	Yamamoto		Yamamoto will chair the meeting
+fresh	Minjun	Min joon	Minjun knows the way
+fresh	Hyejin	Heh jin	Hyejin takes the photos
+fresh	Wei Ling	Way ling	Wei Ling ordered lunch
+fresh	Xinyi	Shin yee	Xinyi moved to Boston
+fresh	Chen Hao	Chen how	Chen Hao fixed the lift
+fresh	Linh	Lin	Linh has the tickets
+fresh	Tuan	Two on	Tuan runs the bar
+fresh	Bogdan	Bog dahn	Bogdan drives the van
+fresh	Ioana	Yo ah na	Ioana paints the door
+fresh	Zsófia	Zho fee ah	Zsófia plays the cello
+fresh	László	Lahs low	László repairs clocks
+fresh	Katarzyna	Kata zhee na	Katarzyna is our dentist
+fresh	Paweł	Pah vell	Paweł missed the bus
+fresh	Jakub	Yah koob	Jakub has the other key
+fresh	Anastasiya	Anna stah see ya	Anastasiya got the part
+fresh	Yevgeny	Yev gay nee	Yevgeny sent a card
+fresh	Ingrid		Ingrid locked the gate
+fresh	Lars		Lars is on parental leave
+fresh	Freja	Fray uh	Freja wants a dog
+fresh	Sigurd	See gurd	Sigurd rowed across
+fresh	Annika	Anneeka	Annika starts next week
+fresh	Heinrich	Hine rick	Heinrich tuned the piano
+fresh	Marieke	Mah ree kuh	Marieke lives upstairs
+fresh	Sander		Sander knows the owner
+fresh	Amélie	Ah may lee	Amélie chose the wine
+fresh	Mathieu	Mah tyuh	Mathieu lost his phone
+fresh	Océane	Oh say ann	Océane is a nurse
+fresh	Alejandro	Alley hahn dro	Alejandro has the map
+fresh	Itzel	Eet sell	Itzel made the poster
+fresh	Mateus	Mah tay oos	Mateus is in Lisbon
+fresh	Giulia	Joo lia	Giulia speaks four languages
+fresh	Matteo	Mah tay oh	Matteo sings very well
+fresh	Dimitris	Dih mee tris	Dimitris owns the cafe
+fresh	Theodora		Theodora kept the letters
+fresh	Catriona	Kuh tree nuh	Catriona has a cold
+fresh	Gwyneth		Gwyneth sold the farm
+fresh	Hamish	Hay mish	Hamish found the path
+fresh	Kieran	Keer an	Kieran is on the roof
+fresh	Alana Whitlock		Alana Whitlock will take the case
+fresh	Demis		Demis gave the talk
+fresh	Sam Altman		Sam Altman was on stage
+fresh	Schrödinger	Shrow ding er	it is named after Schrödinger
+fresh	Gdańsk	Guh dansk	the ship is in Gdańsk
+fresh	Tbilisi	Tuh bill easy	we flew to Tbilisi
+fresh	Ljubljana	Lyoob lyah na	Ljubljana was lovely
+fresh	Saskatoon		it snowed in Saskatoon
+fresh	Mississauga	Missa saw ga	the office is in Mississauga
+fresh	Etobicoke	Eh toe bih coe	she grew up in Etobicoke
+fresh	Atorvastatin	A tor va statin	he is on Atorvastatin
+fresh	Ritalin		the Ritalin is in the drawer

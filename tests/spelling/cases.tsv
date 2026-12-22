@@ -1,0 +1,761 @@
++	tune	Grok Bot	Did you see what Grogbot said about the launch?	Did you see what Grok Bot said about the launch?	
++	tune	Grok Bot	Did you see what Grogbod said about the launch?	Did you see what Grok Bot said about the launch?	
++	tune	Grok Bot	Did you see what Groth said about the launch?	Did you see what Grok Bot said about the launch?	Groth
++	tune	Kite	Kike should spell this the way it is on screen.	Kite should spell this the way it is on screen.	Kike
++	tune	Kite	I should spell this the way it is on screen.	Kite should spell this the way it is on screen.	
++	tune	Wispr	I moved over from Whisper last week.	I moved over from Wispr last week.	
++	held	Superwhisper	Is it faster than Super Whisper?	Is it faster than Superwhisper?	
++	held	Superwhisper	Is it faster than Super Whisker?	Is it faster than Superwhisper?	
++	tune	Supabase	The super base project is paused again.	The Supabase project is paused again.	super base
++	tune	Supabase	The superbased project is paused again.	The Supabase project is paused again.	
++	held	Vercel	Push it to Versell before lunch.	Push it to Vercel before lunch.	
++	held	Vercel	Push it to their cell before lunch.	Push it to Vercel before lunch.	their cell
++	tune	Figma	The new icons are in figma.	The new icons are in Figma.	
++	tune	Cloudflare	The cloud floor worker keeps timing out.	The Cloudflare worker keeps timing out.	
++	tune	Cloudflare	The cloud flow worker keeps timing out.	The Cloudflare worker keeps timing out.	
++	tune	Kubernetes	Nobody here understands Kubernettis.	Nobody here understands Kubernetes.	
++	held	kubectl	Run cube control on the staging machine.	Run kubectl on the staging machine.	
++	tune	PostHog	Close hog shows a drop on Tuesday.	PostHog shows a drop on Tuesday.	Close
++	tune	PostHog	Post hog shows a drop on Tuesday.	PostHog shows a drop on Tuesday.	
++	held	Mixpanel	We already pay for mixed panel.	We already pay for Mixpanel.	
++	tune	Datadog	Check data dog for the spike.	Check Datadog for the spike.	
++	tune	Datadog	Check data dogged for the spike.	Check Datadog for the spike.	
++	tune	Datadog	Check doctor dog for the spike.	Check Datadog for the spike.	
++	held	Grafana	The grafana board is empty.	The Grafana board is empty.	grafana board
++	held	Grafana	The gravana board is empty.	The Grafana board is empty.	
++	held	Grafana	The Griffana board is empty.	The Grafana board is empty.	
++	tune	Terraform	The terraform plan looks wrong.	The Terraform plan looks wrong.	
++	held	Ollama	Run it through O Lama first.	Run it through Ollama first.	O
++	held	LangChain	We dropped Lang Chain in March.	We dropped LangChain in March.	
++	held	LangChain	We dropped Langshane in March.	We dropped LangChain in March.	
++	tune	Hugging Face	The weights are on hogging phase.	The weights are on Hugging Face.	
++	tune	Hugging Face	The weights are on hugging face.	The weights are on Hugging Face.	
++	tune	Mistral	Miss Trell released a smaller one.	Mistral released a smaller one.	
++	tune	Mistral	Mistrel released a smaller one.	Mistral released a smaller one.	
++	held	Qwen	Quinn handles Chinese better.	Qwen handles Chinese better.	
++	held	Qwen	Quen handles Chinese better.	Qwen handles Chinese better.	Quen
++	tune	DeepSeek	Deep Seek is cheaper at night.	DeepSeek is cheaper at night.	
++	held	OpenRouter	Send it through open router.	Send it through OpenRouter.	
++	held	OpenRouter	Send it through open Rajota.	Send it through OpenRouter.	Rajota.
++	held	Deepgram	Deep Gram gets my name wrong.	Deepgram gets my name wrong.	Gram
++	held	Deepgram	Deep Graham gets my name wrong.	Deepgram gets my name wrong.	Graham
++	tune	ElevenLabs	The voice comes from 11 labs.	The voice comes from ElevenLabs.	
++	held	Twilio	Tuileo charged us twice.	Twilio charged us twice.	Tuileo
++	held	Shopify	The shop if I order never arrived.	The Shopify order never arrived.	
++	held	Klarna	Can I pay with Klana?	Can I pay with Klarna?	
++	held	Klarna	Can I pay with Clana?	Can I pay with Klarna?	
++	tune	Airtable	The list lives in Air Table.	The list lives in Airtable.	
++	held	Asana	Put it in Arsna, please.	Put it in Asana, please.	Put Arsna,
++	held	Asana	Put it in a Santa, please.	Put it in Asana, please.	
++	held	Asana	Put it in a sauna, please.	Put it in Asana, please.	Put
++	tune	Obsidian	My notes are in obsidian.	My notes are in Obsidian.	
++	held	Raycast	I open it with Ray Cast.	I open it with Raycast.	
++	held	Ghostty	Ghosty feels quicker than the old one.	Ghostty feels quicker than the old one.	Ghosty
++	held	Ghostty	Gosti feels quicker than the old one.	Ghostty feels quicker than the old one.	
++	tune	Tailscale	Connect over tail scale instead.	Connect over Tailscale instead.	
++	held	WireGuard	The wire guard tunnel is down.	The WireGuard tunnel is down.	
++	tune	Tailwind	The tailwind colours are off.	The Tailwind colours are off.	
++	held	Svelte	I rewrote the page in Svelt.	I rewrote the page in Svelte.	
++	tune	Vite	V starts in no time.	Vite starts in no time.	
++	tune	Vite	Read starts in no time.	Vite starts in no time.	
++	held	Deno	Does Dino support that yet?	Does Deno support that yet?	
++	held	pnpm	Use PNPM and not the other one.	Use pnpm and not the other one.	
++	held	TypeScript	The typescript errors are gone.	The TypeScript errors are gone.	
++	tune	PyTorch	It needs a newer pie torch.	It needs a newer PyTorch.	
++	held	NumPy	Numbai is missing on that machine.	NumPy is missing on that machine.	
++	held	NumPy	Numbi is missing on that machine.	NumPy is missing on that machine.	Numbi
++	held	NumPy	Numba is missing on that machine.	NumPy is missing on that machine.	Numba
++	held	JAX	They trained it with jacks.	They trained it with JAX.	
++	held	JAX	They trained it with Jax.	They trained it with JAX.	
++	held	Postgres	Postcus is out of connections.	Postgres is out of connections.	Postcus
++	held	Postgres	Postgus is out of connections.	Postgres is out of connections.	Postgus
++	tune	PostgreSQL	We moved from Oracle to post-gressQL.	We moved from Oracle to PostgreSQL.	post-gressQL.
++	tune	PostgreSQL	We moved from Oracle to post grass QL.	We moved from Oracle to PostgreSQL.	grass
++	held	Redis	Clear redis and try again.	Clear Redis and try again.	redis
++	held	Redis	clear riddis and try again.	clear Redis and try again.	clear riddis
++	held	ClickHouse	The numbers come from Click House.	The numbers come from ClickHouse.	Click
++	tune	nginx	Restart engine X when you can.	Restart nginx when you can.	engine
++	tune	Next.js	The site is built with next JS.	The site is built with Next.js.	
++	held	Node.js	Which version of no JS is that?	Which version of Node.js is that?	no
++	held	Node.js	Which version of node JS is that?	Which version of Node.js is that?	
++	held	Prisma	Chrisma generates the wrong type.	Prisma generates the wrong type.	
++	held	Prisma	Prisoner generates the wrong type.	Prisma generates the wrong type.	
++	tune	Drizzle	We use drizzle for the queries.	We use Drizzle for the queries.	
++	tune	tRPC	The call goes through TRPC.	The call goes through tRPC.	
++	tune	GraphQL	I never liked Graf QL.	I never liked GraphQL.	Graf
++	tune	GraphQL	I never liked graph QL.	I never liked GraphQL.	
++	tune	GraphQL	I never liked graph too well.	I never liked GraphQL.	graph too
++	held	gRPC	They expose it over GRPC.	They expose it over gRPC.	
++	held	OAuth	The whole screen is ugly.	The OAuth screen is ugly.	whole
++	held	OAuth	The O off screen is ugly.	The OAuth screen is ugly.	O
++	held	OAuth	The old screen is ugly.	The OAuth screen is ugly.	old
++	tune	useEffect	Move that out of use effect.	Move that out of useEffect.	
++	tune	useState	The value comes from U State.	The value comes from useState.	
++	tune	useState	The value comes from used state.	The value comes from useState.	used
++	held	getUserById	Rename get user by ID to something shorter.	Rename getUserById to something shorter.	
++	held	getUserById	Rename gets user by ID to something shorter.	Rename getUserById to something shorter.	gets
++	held	SessionManager	Session manager never closes the file.	SessionManager never closes the file.	
++	held	handleSubmit	Handles submit fires twice.	handleSubmit fires twice.	
++	held	handleSubmit	Handle submit fires twice.	handleSubmit fires twice.	
++	held	NSWindow	It is a plain NS window.	It is a plain NSWindow.	
++	tune	AppKit	I would rather stay in Appgate.	I would rather stay in AppKit.	
++	held	SwiftUI	Swift you, I redraws too much.	SwiftUI redraws too much.	you,
++	held	SwiftUI	Swift, you are redraws too much.	SwiftUI redraws too much.	you are
++	tune	URLSession	URL session gives up after a minute.	URLSession gives up after a minute.	
++	tune	llama.cpp	It runs on llama CPP.	It runs on llama.cpp.	
++	tune	llama.cpp	It runs on Lama CPP.	It runs on llama.cpp.	
++	held	whisper.cpp	We compared it with Whisper CPP.	We compared it with whisper.cpp.	
++	held	GitHub	Open an issue on Jitan.	Open an issue on GitHub.	
++	tune	GitLab	Their code is on Gidlime.	Their code is on GitLab.	Gidlime.
++	tune	GitLab	Their code is on Gidlab.	Their code is on GitLab.	
++	tune	GitLab	Their code is on Jitlan.	Their code is on GitLab.	
++	tune	VS Code	Open the folder in VS code.	Open the folder in VS Code.	
++	held	IntelliJ	He still likes Intelli J.	He still likes IntelliJ.	Intelli
++	held	Xcode	X code wants another update.	Xcode wants another update.	code
++	held	Perplexity	I looked it up on perplexity.	I looked it up on Perplexity.	
++	tune	Midjourney	The picture is from midjourney.	The picture is from Midjourney.	
++	tune	Lovable	She built it with lovable.	She built it with Lovable.	
++	tune	Replit	The demo is on replit.	The demo is on Replit.	
++	tune	Descript	Cut the video in D script.	Cut the video in Descript.	
++	tune	Calendly	Book a slot on my calendar.	Book a slot on my Calendly.	
++	held	DocuSign	Sign it in Doku sign.	Sign it in DocuSign.	
++	held	Xero	Our accountant uses zero.	Our accountant uses Xero.	
++	held	Pipedrive	Add him to pike drive.	Add him to Pipedrive.	
++	held	Pipedrive	Add him to part drive.	Add him to Pipedrive.	part
++	held	HubSpot	The contact is missing in Hubspot.	The contact is missing in HubSpot.	
++	tune	Mailchimp	The newsletter goes out through Mail Jim.	The newsletter goes out through Mailchimp.	
++	tune	Mailchimp	The newsletter goes out through male chimp.	The newsletter goes out through Mailchimp.	male
++	tune	Mailchimp	The newsletter goes out through mail shame.	The newsletter goes out through Mailchimp.	
++	held	Loom	I recorded a loom about it.	I recorded a Loom about it.	
++	held	Miro	Draw it on the marrow board.	Draw it on the Miro board.	marrow
++	held	Miro	Draw it on the mirror board.	Draw it on the Miro board.	mirror
++	held	Todoist	My list is in to doist.	My list is in Todoist.	
++	held	Todoist	My list is in to do east.	My list is in Todoist.	to do
++	held	Garmin	My garment says I slept badly.	My Garmin says I slept badly.	
++	held	Garmin	My garmin says I slept badly.	My Garmin says I slept badly.	
++	tune	Sonos	The sonos in the kitchen is silent.	The Sonos in the kitchen is silent.	
++	tune	Sonos	The sonus in the kitchen is silent.	The Sonos in the kitchen is silent.	sonus
++	tune	IKEA	We got the shelf at my key.	We got the shelf at IKEA.	my
++	tune	IKEA	We got the shelf at Ikey.	We got the shelf at IKEA.	at Ikey.
++	tune	IKEA	We got the shelf at IT.	We got the shelf at IKEA.	
++	tune	Huawei	Her phone is a well away.	Her phone is a Huawei.	
++	tune	Huawei	Her phone is a Huang Wei.	Her phone is a Huawei.	
++	tune	Xiaomi	The scale is from Shomi.	The scale is from Xiaomi.	
++	tune	Xiaomi	The scale is from Shami.	The scale is from Xiaomi.	
++	tune	Xiaomi	The scale is from Shea, O me.	The scale is from Xiaomi.	Shea, O
++	held	Hyundai	They rented a Hundali.	They rented a Hyundai.	Hundali.
++	held	Porsche	He parked the porch outside.	He parked the Porsche outside.	porch
++	tune	Lidl	Get some bread from Libel.	Get some bread from Lidl.	
++	held	Siobhan	ask Sivon if she is free.	ask Siobhan if she is free.	ask Sivon
++	tune	Niamh	Neve is bringing the cake.	Niamh is bringing the cake.	Neve
++	tune	Niamh	Nieve is bringing the cake.	Niamh is bringing the cake.	Nieve
++	held	Saoirse	See if she will join at three.	Saoirse will join at three.	she
++	held	Aoife	Did you for send the file?	Did Aoife send the file?	you for
++	held	Eoin	Moving has the keys.	Eoin has the keys.	Moving
++	held	Eoin	Owen has the keys.	Eoin has the keys.	
++	tune	Oisín	machine is off sick today.	Oisín is off sick today.	machine
++	tune	Tadhg	Tig lives in Cork.	Tadhg lives in Cork.	
++	tune	Tadhg	Fig lives in Cork.	Tadhg lives in Cork.	Fig
++	tune	Llewellyn	Blue Island called about the boat.	Llewellyn called about the boat.	Island
++	held	Angharad	Gang Herod booked the room.	Angharad booked the room.	Gang Herod
++	held	Angharad	Hang Herod booked the room.	Angharad booked the room.	Hang
++	held	Angharad	Ang Harad booked the room.	Angharad booked the room.	Ang
++	held	Phuong	Fung is running late.	Phuong is running late.	Fung
++	tune	Thuy	We made the slides.	Thuy made the slides.	
++	held	Xiaoyu	Shall you found the bug?	Xiaoyu found the bug?	you
++	held	Xiaoyu	Shay, oh you found the bug?	Xiaoyu found the bug?	oh
++	held	Qing	Ching prefers the second option.	Qing prefers the second option.	second
++	tune	Zhang Wei	Jang Wei owns that part.	Zhang Wei owns that part.	
++	tune	Zhang Wei	Shang Wei owns that part.	Zhang Wei owns that part.	Wei
++	tune	Yifan	EE fan is on the night shift.	Yifan is on the night shift.	
++	tune	Yifan	E fan is on the night shift.	Yifan is on the night shift.	E fan
++	held	Haruki	Karuki translated it.	Haruki translated it.	Karuki
++	held	Haruki	Hiruki translated it.	Haruki translated it.	
++	held	Ayumi	Oh, you me will meet us there.	Ayumi will meet us there.	Oh, you me
++	held	Ayumi	Hello, Yumi, will meet us there.	Ayumi, will meet us there.	Yumi, will
++	held	Ayumi	Now Yumi will meet us there.	Ayumi will meet us there.	Now
++	tune	Takahashi	Chakahashi sent the contract.	Takahashi sent the contract.	
++	tune	Takahashi	Shakahashi sent the contract.	Takahashi sent the contract.	Shakahashi
++	tune	Seo-yeon	Su Yan designed the logo.	Seo-yeon designed the logo.	Su
++	tune	Seo-yeon	So Hyun designed the logo.	Seo-yeon designed the logo.	Hyun
++	held	Jihoon	Jehoon fixed the build.	Jihoon fixed the build.	
++	held	Jihoon	Jehun fixed the build.	Jihoon fixed the build.	
++	held	Priya	I wants to move the call.	Priya wants to move the call.	I
++	held	Priya	Pre-I wants to move the call.	Priya wants to move the call.	Pre-I
++	tune	Ananya	Yeah, reviewed the change.	Ananya, reviewed the change.	Yeah,
++	tune	Ananya	On and on, you reviewed the change.	Ananya reviewed the change.	on, you
++	tune	Ananya	Nannia reviewed the change.	Ananya reviewed the change.	Nannia
++	held	Aarav	Our rough starts on Monday.	Aarav starts on Monday.	Our
++	held	Aarav	rough starts on Monday.	Aarav starts on Monday.	
++	tune	Venkatesh	Wing Kartesh approved it.	Venkatesh approved it.	Kartesh
++	tune	Krishnamurthy	Krishna Morti joins the board.	Krishnamurthy joins the board.	
++	held	Arjun	AR June is in the other room.	Arjun is in the other room.	
++	held	Arjun	June is in the other room.	Arjun is in the other room.	
++	held	Deepika	Deeper can knows the client.	Deepika knows the client.	can
++	tune	Shreya	Should you have asked for a copy?	Shreya asked for a copy?	
++	tune	Shreya	Shrey asked for a copy.	Shreya asked for a copy.	Shrey
++	tune	Satya Nadella	Satie and Adela spoke for an hour.	Satya Nadella spoke for an hour.	Satie
++	tune	Satya Nadella	Satya Nadila spoke for an hour.	Satya Nadella spoke for an hour.	Nadila
++	tune	Oluwaseun	Oh, Lua Sheun is our new lawyer.	Oluwaseun is our new lawyer.	Oh, Lua Sheun
++	tune	Oluwaseun	Lu Wa Sheon is our new lawyer.	Oluwaseun is our new lawyer.	Lu Wa Sheon
++	tune	Oluwaseun	Olu Wa Sheon is our new lawyer.	Oluwaseun is our new lawyer.	Olu Wa Sheon
++	tune	Chidi	Sheedy booked the flights.	Chidi booked the flights.	Sheedy
++	held	Ngozi	And Gozi leads the project.	Ngozi leads the project.	And Gozi
++	held	Ngozi	Ben Gozzi leads the project.	Ngozi leads the project.	
++	tune	Adaeze	did Isaiah will present it?	Adaeze will present it?	
++	tune	Adaeze	Our dures, they will present it.	Adaeze will present it.	Our dures, they
++	tune	Adaeze	Ah, Da is, he will present it.	Adaeze will present it.	Ah, Da is, he
++	tune	Kwame	Kwan may has a question.	Kwame has a question.	Kwan may
++	tune	Kwame	Well, may has a question.	Kwame has a question.	Well, may
++	tune	Thabo	Carbo is driving.	Thabo is driving.	Carbo
++	tune	Thabo	Charbo is driving.	Thabo is driving.	Charbo
++	held	Nomvula	Nom vu la signed for the parcel.	Nomvula signed for the parcel.	vu la
++	held	Nomvula	Nonvoola signed for the parcel.	Nomvula signed for the parcel.	Nonvoola
++	held	Nomvula	Nonvu last signed for the parcel.	Nomvula signed for the parcel.	
++	tune	Wanjiru	One 0 sent her notes.	Wanjiru sent her notes.	One
++	tune	Wanjiru	One G Ru sent her notes.	Wanjiru sent her notes.	Ru
++	tune	Wanjiru	Vanji Ru sent her notes.	Wanjiru sent her notes.	Vanji
++	tune	Abebe	Our Bebe finished the race.	Abebe finished the race.	Our Bebe
++	tune	Abebe	Bay Bay finished the race.	Abebe finished the race.	Bay Bay
++	tune	Abebe	Ah, Bebe finished the race.	Abebe finished the race.	Ah, Bebe
++	tune	Khadija	Cardi Ja changed the plan.	Khadija changed the plan.	Cardi Ja
++	tune	Khadija	Kadija changed the plan.	Khadija changed the plan.	Kadija
++	held	Mehmet	Mimic runs the shop.	Mehmet runs the shop.	
++	held	Ayşe	Aishay is picking him up.	Ayşe is picking him up.	Aishay
++	held	Ayşe	My share is picking him up.	Ayşe is picking him up.	
++	held	Çağlar	Shalar wrote the parser.	Çağlar wrote the parser.	
++	tune	Nasrin	Nasreen made dinner.	Nasrin made dinner.	
++	held	Farhad	Farhead plays the drums.	Farhad plays the drums.	
++	held	Avigail	Ah, heavy guy is not coming.	Avigail is not coming.	Ah, guy
++	held	Avigail	V. Guile is not coming.	Avigail is not coming.	V. Guile
++	held	Avigail	RV Gayle is not coming.	Avigail is not coming.	RV Gayle
++	held	Yael	LOL starts the meeting.	Yael starts the meeting.	
++	held	Yael	Yeah, L starts the meeting.	Yael starts the meeting.	Yeah, L
++	held	Yael	Yile starts the meeting.	Yael starts the meeting.	Yile
++	held	Wojciech	Voychek merged it last night.	Wojciech merged it last night.	
++	held	Wojciech	Voidchek merged it last night.	Wojciech merged it last night.	Voidchek
++	held	Agnieszka	Agniyeshka has the final say.	Agnieszka has the final say.	Agniyeshka
++	held	Agnieszka	Agneshka has the final say.	Agnieszka has the final say.	Agneshka
++	held	Agnieszka	Magniishka has the final say.	Agnieszka has the final say.	Magniishka
++	tune	Małgorzata	Malgo's Hatan lost her badge.	Małgorzata lost her badge.	Malgo's Hatan
++	tune	Małgorzata	Mal goes, Hatar lost her badge.	Małgorzata lost her badge.	Mal goes, Hatar
++	tune	Małgorzata	Mull goes, Hata lost her badge.	Małgorzata lost her badge.	goes, Hata
++	tune	Szymon	Shimon is testing it.	Szymon is testing it.	
++	tune	Szymon	Shi Mung is testing it.	Szymon is testing it.	Shi Mung
++	tune	Krzysztof	Okay, sheesh toff found a cheaper one.	Krzysztof found a cheaper one.	Okay, sheesh toff
++	tune	Krzysztof	Okay, Shishtar found a cheaper one.	Krzysztof found a cheaper one.	Okay,
++	tune	Krzysztof	Okay, Shishtoff found a cheaper one.	Krzysztof found a cheaper one.	Okay, Shishtoff
++	held	Dvořák	put on some divorce hack.	put on some Dvořák.	put divorce
++	tune	Zdeněk	Z Denyek will drive us.	Zdeněk will drive us.	Denyek
++	tune	Zdeněk	Zed Denyek will drive us.	Zdeněk will drive us.	Denyek
++	tune	Zdeněk	Zeden Yak will drive us.	Zdeněk will drive us.	Zeden
++	tune	Miloš	Milosh is in the kitchen.	Miloš is in the kitchen.	
++	tune	Miloš	Me lush is in the kitchen.	Miloš is in the kitchen.	
++	held	Dragana	Drugganel wants the window seat.	Dragana wants the window seat.	Drugganel
++	held	Dragana	Drago now wants the window seat.	Dragana wants the window seat.	Drago
++	tune	Nikola	Nico Hela has a spare one.	Nikola has a spare one.	Hela
++	tune	Nikola	Nicola has a spare one.	Nikola has a spare one.	Nicola
++	tune	Nikola	Nay cola has a spare one.	Nikola has a spare one.	Nay cola
++	tune	Oleksandr	Alexander joined from Kyiv.	Oleksandr joined from Kyiv.	
++	tune	Volodymyr	Volo Dimmer sent the photos.	Volodymyr sent the photos.	
++	tune	Volodymyr	Velodimus sent the photos.	Volodymyr sent the photos.	Velodimus
++	tune	Volodymyr	Volodimma sent the photos.	Volodymyr sent the photos.	
++	held	Dmitri	Dimitri disagrees with that.	Dmitri disagrees with that.	
++	held	Svetlana	Sweetlander is on the phone.	Svetlana is on the phone.	
++	held	Björn	Byorn forgot his jacket.	Björn forgot his jacket.	
++	held	Björn	By one forgot his jacket.	Björn forgot his jacket.	By one
++	held	Björn	Bayon forgot his jacket.	Björn forgot his jacket.	
++	held	Søren	Sarang wrote the book.	Søren wrote the book.	Sarang
++	held	Søren	Sir, in wrote the book.	Søren wrote the book.	Sir,
++	held	Søren	So then wrote the book.	Søren wrote the book.	
++	tune	Åsa	Osa has the tickets.	Åsa has the tickets.	Osa
++	tune	Åsa	Oh, so has the tickets.	Åsa has the tickets.	Oh, so
++	held	Mikkel	Mikhail is cooking tonight.	Mikkel is cooking tonight.	Mikhail
++	held	Mikkel	Miguel is cooking tonight.	Mikkel is cooking tonight.	
++	held	Mikkel	Mikhel is cooking tonight.	Mikkel is cooking tonight.	
++	held	Joakim	Joachim will be there.	Joakim will be there.	Joachim
++	held	Joakim	Yo, Kim will be there.	Joakim will be there.	Yo,
++	held	Joakim	You, Hakim, will be there.	Joakim, will be there.	You,
++	held	Eyjafjallajökull	We flew over Iya fired Lala Yokurtle.	We flew over Eyjafjallajökull.	Iya fired Lala
++	held	Eyjafjallajökull	We flew over a fired La Yeux.	We flew over Eyjafjallajökull.	fired La Yeux.
++	held	Eyjafjallajökull	We flew over our your fired La Yoka.	We flew over Eyjafjallajökull.	your fired La
++	held	Guðrún	Vathroon took the dog.	Guðrún took the dog.	Vathroon
++	held	Guðrún	Vafroon took the dog.	Guðrún took the dog.	Vafroon
++	held	Guðrún	The bathroom took the dog.	Guðrún took the dog.	The bathroom took
++	held	Jürgen	Yogen has the drill.	Jürgen has the drill.	Yogen
++	held	Jürgen	The origin has the drill.	Jürgen has the drill.	The origin
++	tune	Matthias	Matias is on the train.	Matthias is on the train.	
++	tune	Matthias	Mahatias is on the train.	Matthias is on the train.	Mahatias
++	tune	Annelies	Anna Lee sold the house.	Annelies sold the house.	
++	held	Thijs	Tice is taller than me.	Thijs is taller than me.	
++	held	Joost	Yost brought the wine.	Joost brought the wine.	Yost
++	held	Joost	He just brought the wine.	Joost brought the wine.	He just
++	tune	Maarten	Martin has a van.	Maarten has a van.	
++	tune	van der Berg	Send it to Vanderbad.	Send it to van der Berg.	
++	tune	van der Berg	Send it to Vanderberg.	Send it to van der Berg.	
++	tune	Geneviève	John V. Ev speaks first.	Geneviève speaks first.	Ev
++	tune	Geneviève	John Viev speaks first.	Geneviève speaks first.	
++	tune	Geneviève	John VF speaks first.	Geneviève speaks first.	
++	held	Benoît	Then while I ordered the fish.	Benoît ordered the fish.	
++	held	Benoît	Bing Wa ordered the fish.	Benoît ordered the fish.	Wa
++	held	Benoît	Benoit ordered the fish.	Benoît ordered the fish.	Benoit
++	held	Étienne	Etienne paints on Sundays.	Étienne paints on Sundays.	Etienne
++	held	Étienne	in paints on Sundays.	Étienne paints on Sundays.	in
++	held	Guillaume	G-Om broke the printer.	Guillaume broke the printer.	G-Om
++	held	Guillaume	Gion broke the printer.	Guillaume broke the printer.	Gion
++	held	Guillaume	G, I broke the printer.	Guillaume broke the printer.	G, I
++	held	Maëlle	Murrel is learning to swim.	Maëlle is learning to swim.	
++	held	Maëlle	Mahal is learning to swim.	Maëlle is learning to swim.	Mahal
++	tune	Joaquín	Marquin has the ball.	Joaquín has the ball.	Marquin
++	tune	Joaquín	Joaquin has the ball.	Joaquín has the ball.	
++	held	Ximena	He made a sings in a choir.	Ximena sings in a choir.	made a
++	tune	Guadalupe	Guaja Lupe runs the bakery.	Guadalupe runs the bakery.	
++	tune	Iñaki	In Yoki lives by the sea.	Iñaki lives by the sea.	In Yoki
++	tune	Iñaki	In Yaki lives by the sea.	Iñaki lives by the sea.	In Yaki
++	tune	Beatriz	BR trees found the ring.	Beatriz found the ring.	BR
++	tune	Beatriz	Bia trees found the ring.	Beatriz found the ring.	Bia trees
++	tune	Beatriz	VR trees found the ring.	Beatriz found the ring.	VR trees
++	held	João	while he is watching the match.	João is watching the match.	while he
++	held	João	Zimagi is watching the match.	João is watching the match.	Zimagi
++	held	Thiago	See, I'll go, got the job.	Thiago, got the job.	See, go,
++	held	Thiago	Tiago got the job.	Thiago got the job.	
++	held	Conceição	Consei, so called The Office.	Conceição called The Office.	Consei, The
++	held	Conceição	can't say so called the office.	Conceição called the office.	can't the
++	held	Conceição	Conseis so called the office.	Conceição called the office.	Conseis
++	held	Chiara	Kiara is allergic to nuts.	Chiara is allergic to nuts.	Kiara
++	held	Chiara	Ki ahra is allergic to nuts.	Chiara is allergic to nuts.	Ki ahra
++	tune	Gianluca	John Luca parked outside.	Gianluca parked outside.	
++	tune	Eleftheria	of theria teaches Greek.	Eleftheria teaches Greek.	
++	tune	Eleftheria	Eleetheria teaches Greek.	Eleftheria teaches Greek.	Eleetheria
++	tune	Eleftheria	Ellotheria teaches Greek.	Eleftheria teaches Greek.	Ellotheria
++	tune	Kalani	Carly surfs before work.	Kalani surfs before work.	Carly
++	held	Leilani	Layla Nee sent flowers.	Leilani sent flowers.	Layla Nee
++	held	Leilani	Layelani sent flowers.	Leilani sent flowers.	Layelani
++	tune	Tāne	Tane is building a shed.	Tāne is building a shed.	Tane
++	held	Makayla	Okay law has a new number.	Makayla has a new number.	Okay law
++	held	Makayla	Markela has a new number.	Makayla has a new number.	Markela
++	held	Makayla	Makela has a new number.	Makayla has a new number.	
++	tune	Kaitlyn	Kate Lynn is moving out.	Kaitlyn is moving out.	Kate Lynn
++	tune	Kaitlyn	Caitlin is moving out.	Kaitlyn is moving out.	
++	held	Stephon	Stefan plays on Friday.	Stephon plays on Friday.	
++	held	Geoff	Jeff is retiring.	Geoff is retiring.	
++	tune	Rhys	Reese has the car today.	Rhys has the car today.	
++	tune	Ceri	Carrie is the new coach.	Ceri is the new coach.	
++	tune	Ceri	Terry is the new coach.	Ceri is the new coach.	Terry
++	tune	Ceri	Carey is the new coach.	Ceri is the new coach.	Carey
++	tune	Karpathy	Carpathy posted a new video.	Karpathy posted a new video.	
++	tune	Karpathy	Carpathie posted a new video.	Karpathy posted a new video.	Carpathie
++	tune	Altman	Oldman was asked about it.	Altman was asked about it.	
++	tune	Amodei	They wrote an essay.	Amodei wrote an essay.	They
++	tune	Amodei	M.O. Day wrote an essay.	Amodei wrote an essay.	M.O. Day
++	held	Hassabis	House Office won the prize.	Hassabis won the prize.	House
++	held	Hassabis	Hesabis won the prize.	Hassabis won the prize.	Hesabis
++	held	Hassabis	Her Sahabis won the prize.	Hassabis won the prize.	Her Sahabis
++	tune	Sutskever	Subskever started a new lab.	Sutskever started a new lab.	Subskever
++	tune	Sutskever	Sutzkever started a new lab.	Sutskever started a new lab.	Sutzkever
++	tune	Sutskever	Switskiver started a new lab.	Sutskever started a new lab.	Switskiver
++	held	LeCun	Lunakun does not agree.	LeCun does not agree.	
++	held	LeCun	Lagoon does not agree.	LeCun does not agree.	Lagoon
++	held	LeCun	Lacoon does not agree.	LeCun does not agree.	
++	tune	Lasso	The project was called Lasoo Before.	The project was called Lasso Before.	Lasoo
++	held	Codex	I gave it to Kodak.	I gave it to Codex.	
++	held	Codex	I gave it to code X.	I gave it to Codex.	
++	held	Zyntro	The intro deal closed.	The Zyntro deal closed.	The
++	held	Zyntro	The Zintro deal closed.	The Zyntro deal closed.	
++	tune	Acmely	Mac Melee wants a discount.	Acmely wants a discount.	Melee
++	tune	Acmely	Mag Mealy wants a discount.	Acmely wants a discount.	Mag Mealy
++	tune	Acmely	Back me, Lee wants a discount.	Acmely wants a discount.	Back me, Lee
++	tune	Nuvexa	New Vexo is based in Austin.	Nuvexa is based in Austin.	
++	tune	Nuvexa	New Vexa is based in Austin.	Nuvexa is based in Austin.	Vexa
++	tune	Plurall	Plural has a nicer page.	Plurall has a nicer page.	
++	held	Kovalenko	Kova Lenko has seat four.	Kovalenko has seat four.	Kova
++	held	Łódź	The train to Woolch is late.	The train to Łódź is late.	Woolch is
++	held	Łódź	The train to which is late.	The train to Łódź is late.	
++	held	Łódź	The train to Woods is late.	The train to Łódź is late.	
++	held	Kraków	She studied in Krakouf.	She studied in Kraków.	
++	held	Kraków	She studied in crack.	She studied in Kraków.	
++	tune	Oaxaca	The best food is in Waha Ka.	The best food is in Oaxaca.	
++	tune	Worcestershire	He moved to Booster Shire.	He moved to Worcestershire.	
++	tune	Leicester	Lester lost again.	Leicester lost again.	
++	tune	Aotearoa	They call it our A.R. Roar.	They call it Aotearoa.	A.R.
++	tune	Aotearoa	They call it outay our own hour.	They call it Aotearoa.	outay our own
++	tune	Aotearoa	They call it R-T-R-O-R.	They call it Aotearoa.	R-T-R-O-R.
++	held	Tlaquepaque	We met in Tila, K-pake.	We met in Tlaquepaque.	Tila, K-pake.
++	held	Tlaquepaque	We met in T-Law, K-pop K.	We met in Tlaquepaque.	T-Law,
++	held	Tlaquepaque	We met in T. Lockay Parkay.	We met in Tlaquepaque.	Lockay
++	tune	Hokkaido	The snow in Hawkeye dough is great.	The snow in Hokkaido is great.	
++	held	Ibuprofen	Take an ibuprofen and lie down.	Take an Ibuprofen and lie down.	
++	tune	Semaglutide	Same aglu tide is out of stock.	Semaglutide is out of stock.	aglu
++	tune	Semaglutide	Seema glue tide is out of stock.	Semaglutide is out of stock.	Seema tide
++	tune	Semaglutide	Sema glue tide is out of stock.	Semaglutide is out of stock.	Sema
++	held	Metformin	He takes met for men twice a day.	He takes Metformin twice a day.	met for men
++	held	Metformin	He takes med for min twice a day.	He takes Metformin twice a day.	
+-	tune	Grok Bot	I bought a pot for the garden.	I bought a pot for the garden.	
+-	tune	Grok Bot	The rock got wet and we slit.	The rock got wet and we slit.	
+-	tune	Grok Bot	She grabbed both bags and ran.	She grabbed both bags and ran.	
+-	tune	Grok Bot	They brought about a big change.	They brought about a big change.	
+-	tune	Grok Bot	Rugbot online never looks right.	Rugbot online never looks right.	Rugbot
+-	tune	Grok Bot	The crock pot is still warm.	The crock pot is still warm.	
+-	tune	Kite	We flew a kite on the beach.	We flew a kite on the beach.	
+-	tune	Kite	Kate is coming at five.	Kate is coming at five.	five.
+-	tune	Kite	It was quite good in the end.	It was quite good in the end.	
+-	tune	Kite	The kids could not sleep.	The kids could not sleep.	
+-	tune	Kite	He took the coat and the cake.	He took the coat and the cake.	
+-	tune	Wispr	Whisper it to me later.	Whisper it to me later.	
+-	tune	Wispr	She spoke in a whisper all evening.	She spoke in a whisper all evening.	
+-	tune	Wispr	There were whispers in the hall.	There were whispers in the hall.	
+-	tune	Claude Code	The cat clawed the sofa again.	The cat clawed the sofa again.	
+-	tune	Claude Code	The clown caught a cold.	The clown caught a cold.	
+-	tune	Claude Code	They called in the cold.	They called in the cold.	
+-	tune	Claude Code	A cloud covered the sun.	A cloud covered the sun.	
+-	tune	Claude Code	He clawed his way back into the game.	He clawed his way back into the game.	
+-	tune	Supabase	A super basic question about the bill.	A super basic question about the bill.	
+-	tune	Supabase	The soup base needs more salt.	The soup base needs more salt.	
+-	tune	Supabase	He plays the bass super badly.	He plays the bass super badly.	
+-	held	Vercel	The whole thing was universal.	The whole thing was universal.	
+-	held	Vercel	We cross the vessel at noon.	We cross the vessel at noon.	
+-	held	Vercel	Please send me the 1st cell.	Please send me the 1st cell.	
+-	tune	Figma	It was a figment of my imagination.	It was a figment of my imagination.	
+-	tune	Figma	The stigma never went away.	The stigma never went away.	
+-	held	Anthropic	A philanthropic gift to the school.	A philanthropic gift to the school.	
+-	held	Anthropic	The entropy goes up every time.	The entropy goes up every time.	
+-	tune	Cloudflare	The cloud cover will clear by noon.	The cloud cover will clear by noon.	
+-	tune	Kubernetes	The cabinet is full of old tins.	The cabinet is full of old tins.	
+-	tune	PostHog	I will post the Hog pictures tomorrow.	I will post the Hog pictures tomorrow.	
+-	held	Mixpanel	Mix the panel paint with some water.	Mix the panel paint with some water.	paint
+-	tune	Datadog	The data does not match the report.	The data does not match the report.	
+-	tune	Datadog	Her dad had a dog like that.	Her dad had a dog like that.	
+-	tune	Terraform	The terrace forms part of the house.	The terrace forms part of the house.	
+-	held	LangChain	We had a long chain of meetings.	We had a long chain of meetings.	
+-	held	LangChain	The language changed over the years.	The language changed over the years.	
+-	tune	Mistral	The minstrels sang all night.	The minstrels sang all night.	
+-	tune	Mistral	Mr. All in Black was there.	Mr. All in Black was there.	
+-	held	OpenRouter	Open the ranch and check the cable.	Open the ranch and check the cable.	ranch
+-	held	LiveKit	We live quite close to the station.	We live quite close to the station.	
+-	held	LiveKit	Bring a live kitten to the class.	Bring a live kitten to the class.	
+-	held	Deepgram	He fell into a deep dream.	He fell into a deep dream.	
+-	held	Deepgram	A kilogram of flour is enough.	A kilogram of flour is enough.	
+-	tune	ElevenLabs	11 lambs were born last night.	11 lambs were born last night.	
+-	held	Twilio	The twilight was beautiful.	The twilight was beautiful.	
+-	held	Shopify	The shop is 5 minutes away.	The shop is 5 minutes away.	
+-	tune	Monzo	The monsoon started early this year.	The monsoon started early this year.	
+-	tune	Airtable	Put the chair table and lamp outside.	Put the chair table and lamp outside.	
+-	tune	Airtable	Is there air on the table?	Is there air on the table?	
+-	held	Raycast	The race cost too much money.	The race cost too much money.	
+-	tune	Tailscale	The tail of the scale is a long one.	The tail of the scale is a long one.	
+-	tune	Tailwind	The tall window needs cleaning.	The tall window needs cleaning.	
+-	tune	Tailwind	We will wind down at 9.	We will wind down at 9.	
+-	held	Svelte	It felt really strange at first.	It felt really strange at first.	
+-	tune	Vite	We have to meet at the gate.	We have to meet at the gate.	
+-	tune	Vite	She offered to invite them all.	She offered to invite them all.	
+-	tune	Bun	I had a bun with my coffee.	I had a bun with my coffee.	
+-	tune	Bun	The run was good, but the bean was full.	The run was good, but the bean was full.	
+-	held	Deno	I do not know the answer.	I do not know the answer.	
+-	held	Deno	The dinner was cold by then.	The dinner was cold by then.	
+-	held	JAX	He jacks up the car to change the tire.	He jacks up the car to change the tire.	
+-	held	Redis	He is ready to leave.	He is ready to leave.	
+-	held	Redis	She reads a book every week.	She reads a book every week.	
+-	held	Kafka	The coffee is getting cold.	The coffee is getting cold.	
+-	held	Kafka	He had a cough all week.	He had a cough all week.	
+-	held	Prisma	The prison is on the hill.	The prison is on the hill.	
+-	held	Prisma	The prism splits the light.	The prism splits the light.	
+-	tune	Drizzle	There was a drizzle this morning.	There was a drizzle this morning.	
+-	tune	Zod	The sword was too dry to dig.	The sword was too dry to dig.	
+-	tune	Zod	He said it was odd.	He said it was odd.	
+-	tune	Next.js	The next day is fine for me.	The next day is fine for me.	
+-	held	Node.js	He nodded and just left.	He nodded and just left.	
+-	tune	Astro	The astronaut waved to the crowd.	The astronaut waved to the crowd.	
+-	tune	JWT	Jay would tell you the same thing.	Jay would tell you the same thing.	
+-	tune	useEffect	I can use the effect again later.	I can use the effect again later.	
+-	tune	useEffect	The used effects were removed.	The used effects were removed.	
+-	tune	useState	We use steak for this dish.	We use steak for this dish.	
+-	held	getUserById	Get used to buying it early.	Get used to buying it early.	
+-	held	SessionManager	The session was managed by a friend.	The session was managed by a friend.	
+-	held	handleSubmit	He had to submit the form by hand.	He had to submit the form by hand.	
+-	held	Xcode	The next code is on the back.	The next code is on the back.	
+-	tune	Replit	Repeat it one more time.	Repeat it one more time.	
+-	tune	Replit	We had to replace it last year.	We had to replace it last year.	
+-	tune	Windsurf	The wind surged in the night.	The wind surged in the night.	
+-	tune	Granola	I had granola for breakfast.	I had granola for breakfast.	
+-	tune	Granola	Her grandma knows the recipe.	Her grandma knows the recipe.	Her
+-	held	Loom	There is a lot of room in the van.	There is a lot of room in the van.	
+-	held	Loom	Big changes loom over the town.	Big changes loom over the town.	
+-	held	Miro	The mirror in the hall is broken.	The mirror in the hall is broken.	
+-	held	Xero	There is 0 chance of rain.	There is 0 chance of rain.	
+-	held	Xero	We have to start from 0.	We have to start from 0.	0.
+-	held	Strava	We all starve without lunch.	We all starve without lunch.	
+-	held	Garmin	The guy remained was torn at the sleeve.	The guy remained was torn at the sleeve.	guy remained
+-	held	Garmin	The German team won again.	The German team won again.	
+-	tune	Sonos	The sooner, the better for us.	The sooner, the better for us.	
+-	held	LoRA	The lower one is the right size.	The lower one is the right size.	
+-	held	Codex	The code expires in 10 minutes.	The code expires in 10 minutes.	
+-	held	Codex	The cold exit is on the left.	The cold exit is on the left.	
+-	tune	Lasso	The last show was sold out.	The last show was sold out.	
+-	tune	Lasso	He also wants a slice.	He also wants a slice.	
+-	held	Cursor	Move the cursor to the next line.	Move the cursor to the next line.	
+-	held	Linear	The growth was linear last year.	The growth was linear last year.	
+-	held	Notion	have no notion of what it costs.	have no notion of what it costs.	
+-	tune	Slack	Cut him some slack this week.	Cut him some slack this week.	
+-	tune	Slack	It was slick and very quick.	It was slick and very quick.	
+-	held	Zyntro	The center of the town is closed.	The center of the town is closed.	
+-	held	Zyntro	We zipped into the car park.	We zipped into the car park.	
+-	tune	Nuvexa	A new vector is added each time.	A new vector is added each time.	
+-	tune	Plurall	The plural of mouse is mice.	The plural of mouse is mice.	The
+-	tune	Kenji	Can you change the date, please?	Can you change the date, please?	
+-	held	Priya	The prayer was short and simple.	The prayer was short and simple.	
+-	held	Priya	Prior to that we lived in town.	Prior to that we lived in town.	
+-	held	Arjun	Are you in the office today?	Are you in the office today?	
+-	tune	Kwame	Come away from the edge.	Come away from the edge.	
+-	tune	Thabo	The table is set for six.	The table is set for six.	
+-	tune	Chidi	The city was quiet on Sunday.	The city was quiet on Sunday.	
+-	tune	Chidi	It is too chilly to swim.	It is too chilly to swim.	
+-	tune	Abebe	The baby was crying next door.	The baby was crying next door.	
+-	held	Moshe	The motion was carried by the board.	The motion was carried by the board.	
+-	held	Yael	He had to yell across the road.	He had to yell across the road.	
+-	tune	Nikola	And Nickel is ¢5	And Nickel is ¢5	And Nickel ¢5
+-	tune	Nguyen	We will win the next match.	We will win the next match.	
+-	tune	Thuy	She posted a tweet about it.	She posted a tweet about it.	
+-	held	Eoin	I owe him £10	I owe him £10	
+-	held	Aoife	Even if it rains, we will go.	Even if it rains, we will go.	
+-	tune	Niamh	We never eat meat at home.	We never eat meat at home.	
+-	tune	Yusuf	Use of the pool is free.	Use of the pool is free.	
+-	held	Fatima	The fat was mostly gone.	The fat was mostly gone.	
+-	tune	Satya Nadella	That you had, an umbrella is lucky.	That you had, an umbrella is lucky.	
+-	held	Lorenzo	The lorry ends up in the dish.	The lorry ends up in the dish.	
+-	held	Søren	The siren went off at noon.	The siren went off at noon.	
+-	held	Joost	We just toast the bread.	We just toast the bread.	
+-	held	Chiara	A chair and a table will do.	A chair and a table will do.	
+-	tune	Rhys	The rice is almost done.	The rice is almost done.	
+-	tune	Rhys	The race starts at 10.	The race starts at 10.	
+-	tune	Ceri	Carry the bags upstairs, please.	Carry the bags upstairs, please.	
+-	held	Geoff	The chef is off today.	The chef is off today.	
+-	tune	Altman	The old man was asleep.	The old man was asleep.	
+-	tune	Karpathy	He showed a lot of empathy.	He showed a lot of empathy.	
+-	held	Hassabis	He has a bus to catch.	He has a bus to catch.	
+-	held	LeCun	The raccoon got into the bin.	The raccoon got into the bin.	
+-	held	Bezos	The bosses want to report.	The bosses want to report.	
+-	tune	Leicester	Let us start the meeting now.	Let us start the meeting now.	
+-	held	Kraków	The cracker fell on the floor.	The cracker fell on the floor.	
+-	held	Łódź	The wood was still wet.	The wood was still wet.	
+-	tune	Oaxaca	We have a car outside.	We have a car outside.	
+-	held	iOS	I owe us both an apology.	I owe us both an apology.	
+-	tune	macOS	The mask was too small.	The mask was too small.	
+-	held	GitHub	up and get dressed.	up and get dressed.	
+-	tune	GitLab	Get a lab to test the water.	Get a lab to test the water.	
+-	tune	VS Code	We need the escape code.	We need the escape code.	
+-	held	NumPy	The number was wrong.	The number was wrong.	
+-	tune	PyTorch	The pie touch, the edge of the 0 vein.	The pie touch, the edge of the 0 vein.	touch, 0
+-	tune	Hugging Face	She was hugging her face with her hands.	She was hugging her face with her hands.	
+-	held	Ollama	All of my friends are here.	All of my friends are here.	
+-	held	Ollama	A llama stood in the field.	A llama stood in the field.	
+-	held	Qwen	When are you coming home?	When are you coming home?	
+-	held	Qwen	The queen arrived at noon.	The queen arrived at noon.	
+-	tune	Obsidian	The obsession never ended.	The obsession never ended.	
+-	held	Perplexity	The complexity surprised everyone.	The complexity surprised everyone.	
+-	tune	Superhuman	It took a superhuman effort.	It took a superhuman effort.	
+-	tune	Lovable	What a lovable little dog.	What a lovable little dog.	
+-	tune	Trello	Hello from the seaside.	Hello from the seaside.	
+-	held	Asana	A sauna would be nice now.	A sauna would be nice now.	
+-	tune	Hokkaido	We had a hockey door disaster.	We had a hockey door disaster.	
+-	held	Metformin	We met 4 men at the bar.	We met 4 men at the bar.	
++	fresh	Notion Calendar	put it in notion calendar for me.	put it in Notion Calendar for me.	put
++	fresh	Mattermost	They moved the chat to matter most.	They moved the chat to Mattermost.	to
++	fresh	Jellyfin	I watch it on jellyfin.	I watch it on Jellyfin.	
++	fresh	Nextcloud	The file is on next, Cloud.	The file is on Nextcloud.	
++	fresh	Bitwarden	The login is in Bichorden.	The login is in Bitwarden.	
++	fresh	Proxmox	Reboot the Proximox box tonight.	Reboot the Proxmox box tonight.	Proximox
++	fresh	Pulumi	We describe it in pilumi.	We describe it in Pulumi.	
++	fresh	Pulumi	We describe it in pivolumi.	We describe it in Pulumi.	
++	fresh	RabbitMQ	Rabbit MPU dropped the messages.	RabbitMQ dropped the messages.	MPU
++	fresh	RabbitMQ	Rabbit MQ dropped the messages.	RabbitMQ dropped the messages.	
++	fresh	Elasticsearch	Elastic search needs more memory.	Elasticsearch needs more memory.	
++	fresh	MongoDB	The documents sit in Mongo DB.	The documents sit in MongoDB.	
++	fresh	DynamoDB	Dynamo DB is billed per request.	DynamoDB is billed per request.	
++	fresh	CockroachDB	Cockroach DB survived the outage.	CockroachDB survived the outage.	
++	fresh	DuckDB	Open the file with Duck DB.	Open the file with DuckDB.	
++	fresh	FastAPI	The server is written in Faust API.	The server is written in FastAPI.	Faust
++	fresh	FastAPI	The server is written in fast API.	The server is written in FastAPI.	
++	fresh	Pydantic	Pidantic complains about the date.	Pydantic complains about the date.	Pidantic
++	fresh	Pydantic	Sidantic complains about the date.	Pydantic complains about the date.	
++	fresh	Polars	Collars is faster than the old one.	Polars is faster than the old one.	
++	fresh	Jupyter	Open it in a Jupiter notebook.	Open it in a Jupyter notebook.	
++	fresh	Streamlit	He made a stream lid page.	He made a Streamlit page.	
++	fresh	Streamlit	He made a streamlit page.	He made a Streamlit page.	
++	fresh	Gradio	The gray DO demo is live.	The Gradio demo is live.	gray
++	fresh	Unsloth	Train it with un sloth.	Train it with Unsloth.	un
++	fresh	Unsloth	Train it with unslow.	Train it with Unsloth.	
++	fresh	vLLM	Serve it with V-L-L-M.	Serve it with vLLM.	
++	fresh	Qualcomm	Guaokum makes the modem.	Qualcomm makes the modem.	Guaokum
++	fresh	Cerebras	Serra Bras is very fast.	Cerebras is very fast.	
++	fresh	Cerebras	Sarah Bras is very fast.	Cerebras is very fast.	is
++	fresh	AssemblyAI	Assembly AI got it wrong.	AssemblyAI got it wrong.	
++	fresh	Playwright	The playwright test is flaky.	The Playwright test is flaky.	
++	fresh	Storybook	Look at it in storybook.	Look at it in Storybook.	
++	fresh	Webpack	Red pack takes a minute.	Webpack takes a minute.	
++	fresh	esbuild	ES build takes a second.	esbuild takes a second.	build
++	fresh	Biome	Format it with biome.	Format it with Biome.	
++	fresh	Vitest	V test runs the unit tests.	Vitest runs the unit tests.	test
++	fresh	Zustand	Keep the state in Zush stand.	Keep the state in Zustand.	Zush
++	fresh	shadcn	The buttons are from Shad CN.	The buttons are from shadcn.	Shad
++	fresh	fetchUser	Fetch user returns nothing.	fetchUser returns nothing.	
++	fresh	onKeyDown	On key down is called too late.	onKeyDown is called too late.	key down
++	fresh	onKeyDown	Monkey down is called too late.	onKeyDown is called too late.	
++	fresh	parseDate	Pars date fails on Mondays.	parseDate fails on Mondays.	Pars
++	fresh	parseDate	Past date fails on Mondays.	parseDate fails on Mondays.	Past
++	fresh	AudioEngine	Audio engine stops by itself.	AudioEngine stops by itself.	
++	fresh	max_tokens	Raise max tokens a little.	Raise max_tokens a little.	
++	fresh	CI/CD	The CICD run failed.	The CI/CD run failed.	run
++	fresh	TestFlight	The build is on test flight.	The build is on TestFlight.	
++	fresh	Bluesky	She posted it on Blue Sky.	She posted it on Bluesky.	
++	fresh	Mastodon	He is only on mastodon.	He is only on Mastodon.	
++	fresh	Substack	I read it on substack.	I read it on Substack.	
++	fresh	Bolt.new	He made it with bold dot new.	He made it with Bolt.new.	bold
++	fresh	Bolt.new	He made it with build.new.	He made it with Bolt.new.	build.new.
++	fresh	Loops	The emails go out through loops.	The emails go out through Loops.	
++	fresh	Attio	Log the call in a TO.	Log the call in Attio.	
++	fresh	Ramp	Pay for it with RAM.	Pay for it with Ramp.	
++	fresh	Mercury	Our account is with mercury.	Our account is with Mercury.	
++	fresh	Deel	She is paid through deal.	She is paid through Deel.	
++	fresh	Deel	She is paid through a deal.	She is paid through Deel.	
++	fresh	Rippling	Ask for leave in Ripling.	Ask for leave in Rippling.	
++	fresh	Rippling	Ask for leave in wriggling.	Ask for leave in Rippling.	
++	fresh	Lattice	Write the review in lattice.	Write the review in Lattice.	
++	fresh	Wealthsimple	I moved it to Wealth Simple.	I moved it to Wealthsimple.	
++	fresh	Peugeot	He sold the per ZHO.	He sold the Peugeot.	
++	fresh	Uniqlo	The shirt is from UniClove.	The shirt is from Uniqlo.	
++	fresh	Uniqlo	The shirt is from UniClo.	The shirt is from Uniqlo.	
++	fresh	Zalando	Send it back to the lander.	Send it back to Zalando.	the
++	fresh	Emeka	A Mecca plays the bass.	Emeka plays the bass.	A Mecca
++	fresh	Folasade	For La Chardet is the chair.	Folasade is the chair.	Chardet
++	fresh	Folasade	Fo Lasha day is the chair.	Folasade is the chair.	Fo Lasha day
++	fresh	Tariq	Atari cooked for everyone.	Tariq cooked for everyone.	
++	fresh	Tariq	Sorry, cooked for everyone.	Tariq, cooked for everyone.	Sorry,
++	fresh	Hussein	Husain won the game.	Hussein won the game.	
++	fresh	Hussein	Who sign won the game?	Hussein won the game?	
++	fresh	Leyla	Layla draws the maps.	Leyla draws the maps.	
++	fresh	Emre	Emory brought his brother.	Emre brought his brother.	Emory
++	fresh	Emre	M. Red brought his brother.	Emre brought his brother.	M. Red
++	fresh	Anjali	Gunjale is on the late train.	Anjali is on the late train.	Gunjale
++	fresh	Vikram	Vic Rung has the numbers.	Vikram has the numbers.	
++	fresh	Meera	Me Rao signed the lease.	Meera signed the lease.	Rao
++	fresh	Meera	Raw signed the lease.	Meera signed the lease.	Raw
++	fresh	Sakura	So Kurai is feeding the cat.	Sakura is feeding the cat.	So Kurai
++	fresh	Sakura	Securara is feeding the cat.	Sakura is feeding the cat.	Securara
++	fresh	Yamamoto	Yamamuto will chair the meeting.	Yamamoto will chair the meeting.	chair
++	fresh	Hyejin	Pagin takes the photos.	Hyejin takes the photos.	Pagin
++	fresh	Hyejin	Hedjin takes the photos.	Hyejin takes the photos.	Hedjin
++	fresh	Wei Ling	Whalen ordered lunch.	Wei Ling ordered lunch.	Whalen
++	fresh	Wei Ling	Whaling ordered lunch.	Wei Ling ordered lunch.	Whaling
++	fresh	Xinyi	Shin Yi moved to Boston.	Xinyi moved to Boston.	Yi
++	fresh	Chen Hao	how fixed the lift.	Chen Hao fixed the lift.	how fixed the
++	fresh	Chen Hao	Chen How fixed the lift.	Chen Hao fixed the lift.	How
++	fresh	Linh	Lynn has the tickets.	Linh has the tickets.	
++	fresh	Tuan	Tuung runs the bar.	Tuan runs the bar.	Tuung
++	fresh	Tuan	Two on runs the bar.	Tuan runs the bar.	Two
++	fresh	Ioana	You are not paints the door.	Ioana paints the door.	are
++	fresh	Zsófia	ZHO Fiat plays the cello.	Zsófia plays the cello.	Fiat
++	fresh	Zsófia	ZHO Fia plays the cello.	Zsófia plays the cello.	Fia
++	fresh	László	Luslow repairs clocks.	László repairs clocks.	
++	fresh	Katarzyna	Catches he now is our dentist.	Katarzyna is our dentist.	Catches
++	fresh	Katarzyna	Kadaz, he not is our dentist.	Katarzyna is our dentist.	Kadaz, he not
++	fresh	Paweł	Pavel missed the bus.	Paweł missed the bus.	Pavel
++	fresh	Paweł	Parvell missed the bus.	Paweł missed the bus.	
++	fresh	Jakub	Yakub has the other key.	Jakub has the other key.	
++	fresh	Anastasiya	is to see, yeah, I got the part.	Anastasiya got the part.	see, yeah, I got
++	fresh	Anastasiya	Anastasia got the part.	Anastasiya got the part.	Anastasia
++	fresh	Lars	Laws is on parental leave.	Lars is on parental leave.	
++	fresh	Freja	Frey, I wants a dog.	Freja wants a dog.	
++	fresh	Annika	Anika starts next week.	Annika starts next week.	
++	fresh	Marieke	Marika Lives Upstairs.	Marieke Lives Upstairs.	Marika
++	fresh	Marieke	Mariku Lives Upstairs.	Marieke Lives Upstairs.	Mariku Upstairs.
++	fresh	Sander	Sandon knows the owner.	Sander knows the owner.	
++	fresh	Amélie	Ma Mehli chose the wine.	Amélie chose the wine.	Ma Mehli
++	fresh	Amélie	Mehli chose the wine.	Amélie chose the wine.	Mehli
++	fresh	Mathieu	Martaya lost his phone.	Mathieu lost his phone.	Martaya
++	fresh	Mathieu	Ma Tire lost his phone.	Mathieu lost his phone.	Ma Tire
++	fresh	Océane	Those say Anne is a nurse.	Océane is a nurse.	Those say Anne
++	fresh	Alejandro	Ali Han Dro has the map.	Alejandro has the map.	Han
++	fresh	Itzel	EET cell made the poster.	Itzel made the poster.	
++	fresh	Mateus	Malteus is in Lisbon.	Mateus is in Lisbon.	
++	fresh	Matteo	Mateo sings very well.	Matteo sings very well.	
++	fresh	Dimitris	Dimitri owns the cafe.	Dimitris owns the cafe.	
++	fresh	Dimitris	Dimitriz owns the cafe.	Dimitris owns the cafe.	Dimitriz
++	fresh	Theodora	See, your daughter kept the letters.	Theodora kept the letters.	See, your
++	fresh	Catriona	Country now has a cold.	Catriona has a cold.	now
++	fresh	Gwyneth	We not sold the farm.	Gwyneth sold the farm.	We
++	fresh	Alana Whitlock	Alna Whitlock will take the case.	Alana Whitlock will take the case.	Alna
++	fresh	Sam Altman	Sam Aldman was on stage.	Sam Altman was on stage.	
++	fresh	Schrödinger	It is named after Shroudingo.	It is named after Schrödinger.	
++	fresh	Schrödinger	It is named after Schroudingh.	It is named after Schrödinger.	
++	fresh	Gdańsk	The ship is in Godansk.	The ship is in Gdańsk.	
++	fresh	Gdańsk	The ship is in Gaudansk.	The ship is in Gdańsk.	
++	fresh	Tbilisi	We flew to Tabil Easy.	We flew to Tbilisi.	
++	fresh	Tbilisi	We flew to Tabill Easy.	We flew to Tbilisi.	Tabill
++	fresh	Ljubljana	Leonard was lovely.	Ljubljana was lovely.	
++	fresh	Ljubljana	Li, li, and I was lovely.	Ljubljana was lovely.	Li, li,
++	fresh	Etobicoke	She grew up in Eto Baiko.	She grew up in Etobicoke.	Eto
++	fresh	Etobicoke	She grew up in Atobicot.	She grew up in Etobicoke.	
++	fresh	Atorvastatin	He is on 8 of our statin.	He is on Atorvastatin.	our
++	fresh	Atorvastatin	He is on 8 or Vastatin.	He is on Atorvastatin.	8
++	fresh	Ritalin	The Richlin is in the drawer.	The Ritalin is in the drawer.	Richlin
++	fresh	Ritalin	The ridgelin is in the drawer.	The Ritalin is in the drawer.	ridgelin
+-	fresh	Nextcloud	The next cloud will bring rain.	The next cloud will bring rain.	
+-	fresh	Jellyfin	The jelly fell in the sink.	The jelly fell in the sink.	
+-	fresh	Proxmox	The proxy marks were wrong.	The proxy marks were wrong.	
+-	fresh	Polars	The polar bears are hungry.	The polar bears are hungry.	
+-	fresh	Jupyter	Jupiter is the largest planet.	Jupiter is the largest planet.	
+-	fresh	Streamlit	The stream was lit by the moon.	The stream was lit by the moon.	
+-	fresh	CUDA	We could have gone earlier.	We could have gone earlier.	
+-	fresh	Nvidia	He was green with envy again.	He was green with envy again.	
+-	fresh	Cerebras	The zebras ran away.	The zebras ran away.	
+-	fresh	Playwright	The player I wrote a comedy.	The player I wrote a comedy.	
+-	fresh	Storybook	Read the storybook to the kids.	Read the storybook to the kids.	
+-	fresh	Webpack	He packed the web of cables.	He packed the web of cables.	
+-	fresh	Vitest	The fittest dog won the race.	The fittest dog won the race.	The
+-	fresh	fetchUser	Eventually users a chair.	Eventually users a chair.	
+-	fresh	onKeyDown	Put the key down on the table.	Put the key down on the table.	
+-	fresh	isLoading	He is loading the van.	He is loading the van.	
+-	fresh	README	Read me the last line again.	Read me the last line again.	
+-	fresh	TestFlight	The test flight was canceled.	The test flight was canceled.	
+-	fresh	Bluesky	There was a blue sky all day.	There was a blue sky all day.	
+-	fresh	Substack	The subs stack the chairs at night.	The subs stack the chairs at night.	
+-	fresh	Patreon	The patron paid for the drinks.	The patron paid for the drinks.	
+-	fresh	Loops	The road loops around the lake.	The road loops around the lake.	
+-	fresh	Ramp	push it up the ramp slowly.	push it up the ramp slowly.	
+-	fresh	Brex	He breaks everything he touches.	He breaks everything he touches.	
+-	fresh	Mercury	mercury rose to 30 degrees.	mercury rose to 30 degrees.	
+-	fresh	Deel	It is a good deal for both of us.	It is a good deal for both of us.	
+-	fresh	Lattice	The lettuce is in the fridge.	The lettuce is in the fridge.	
+-	fresh	Rippling	The water was rippling in the wind.	The water was rippling in the wind.	
+-	fresh	Attio	the radio on the patio.	the radio on the patio.	
+-	fresh	Peugeot	The pages are all stuck.	The pages are all stuck.	
+-	fresh	Decathlon	He ran a marathon last week.	He ran a marathon last week.	
+-	fresh	Emeka	He may come later.	He may come later.	
+-	fresh	Tariq	The trick is to go slowly.	The trick is to go slowly.	
+-	fresh	Leyla	Put it in a layer of ice.	Put it in a layer of ice.	
+-	fresh	Emre	The memory is still fresh.	The memory is still fresh.	
+-	fresh	Anjali	The angel is on the tree.	The angel is on the tree.	
+-	fresh	Vikram	The victim was not hurt.	The victim was not hurt.	The
+-	fresh	Meera	A mere £5	A mere £5	
+-	fresh	Hiroshi	The hero she loved came back.	The hero she loved came back.	
+-	fresh	Minjun	In June, we go to the lake.	In June, we go to the lake.	
+-	fresh	Xinyi	His sheen is broken.	His sheen is broken.	
+-	fresh	Linh	Lean on the wall for a moment.	Lean on the wall for a moment.	
+-	fresh	Tuan	It took 2.5 hours.	It took 2.5 hours.	2.5
+-	fresh	Bogdan	The bog down the road is deep.	The bog down the road is deep.	
+-	fresh	Paweł	The powder was very fine.	The powder was very fine.	
+-	fresh	Jakub	The jacket is on the chair.	The jacket is on the chair.	
+-	fresh	Lars	The last bus leaves at 10.	The last bus leaves at 10.	
+-	fresh	Freja	He is afraid of the dark.	He is afraid of the dark.	
+-	fresh	Sander	Send the table before you paint it.	Send the table before you paint it.	
+-	fresh	Mathieu	The matter is closed.	The matter is closed.	
+-	fresh	Itzel	It sells very well in spring.	It sells very well in spring.	
+-	fresh	Matteo	It does not matter to me.	It does not matter to me.	
+-	fresh	Kieran	The career fair is on Friday.	The career fair is on Friday.	
+-	fresh	Hamish	The ham is in the oven.	The ham is in the oven.	
+-	fresh	Demis	demise of the high street.	demise of the high street.	high
+-	fresh	Biome	Buy some milk on the way home.	Buy some milk on the way home.	
+-	fresh	Zustand	He could not stand the noise.	He could not stand the noise.	
+-	fresh	Duolingo	The duo lingered at the door.	The duo lingered at the door.	
+-	fresh	Skoda	The soda is flat.	The soda is flat.	
+-	fresh	Mastodon	He must have done it himself.	He must have done it himself.	
