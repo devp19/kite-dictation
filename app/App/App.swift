@@ -111,7 +111,7 @@ import AppKit
                 try await ears.start(
                     onText: { [weak self] in
                         guard let self, hold == mine else { return }
-                        stage.caption($0)
+                        if Menu.words { stage.caption($0) }
                         backend.hear($0, terms: terms, unsure: ears.unsure)
                     },
                     onLevel: { [weak self] in if self?.hold == mine { self?.stage.level = $0; self?.welcome?.level = $0 } })
@@ -136,7 +136,7 @@ import AppKit
             guard hold == mine else { return }
             Diary.note("heard", spoken)
             if spoken.isEmpty { welcome?.heard(""); return reset() }
-            stage.caption(spoken)
+            if Menu.words { stage.caption(spoken) }
             turn = backend.write(spoken, selected: selected, terms: terms, unsure: ears.unsure)
         }
     }

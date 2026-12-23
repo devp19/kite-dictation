@@ -1,6 +1,8 @@
 //! C interface; see app/kite.h, which documents every function.
 
+mod alike;
 mod engine;
+mod list;
 mod mend;
 mod model;
 pub mod session;

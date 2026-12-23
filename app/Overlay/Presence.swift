@@ -25,7 +25,8 @@ import AppKit
     private var look = Sprite.Look()
     private var out = Spring(), jelly = Spring.jelly(), perk = Spring.jelly(), landed = false, pillShown: CGFloat = 0, pillWidth: CGFloat = 0, captioned: CGFloat = 0
     private var loudness: CGFloat = 0, writing: CGFloat = 0, gaze = CGPoint.zero
-    private var size: CGFloat = 0, nextBlink = 0.0, wantsCaption = false
+    private var size: CGFloat = 0, nextBlink = 0.0
+    private(set) var wantsCaption = false
     private var intro: Double?                                // seconds since startup began, while it plays
 
     init() {
