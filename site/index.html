@@ -112,7 +112,7 @@
     </div></section>
     <section id="names" class="chapter" data-scene="names" data-sky="dusk"><div>
       <h2>She gets the names right.</h2>
-      <p>Speech recognition has never met your colleagues. Kite looks at the window you’re writing in and spells names the way they’re spelled there.</p>
+      <p>Speech recognition has never met your colleagues. Kite reads the names in the windows you can see, listens for them and spells them the same way. Fix one by hand and she remembers it.</p>
       <p class="toggle"><button type="button" class="switch" role="switch" aria-checked="true" id="look" data-sound="switch"><i aria-hidden="true"><b></b></i>Let her look</button></p>
       <p class="fine">The app doesn’t draw these highlights. They show where the spelling comes from.</p>
     </div></section>
@@ -279,13 +279,13 @@
   </div>
   <div class="fact">
     <div class="toy"><p id="heap" aria-hidden="true"></p><button type="button" class="press" id="shake" data-sound="own"><span class="cap">Shake it</span></button></div>
-    <div><p class="number" data-fact="words-right">89%</p><p>of words heard right, on recordings we didn’t tune for. So out of a hundred words, about eleven come out wrong. Read it over before you send anything that matters.</p></div>
+    <div><p class="number" data-fact="words-right">93%</p><p>of words heard right, on recordings we didn’t tune for. So out of a hundred words, about seven come out wrong. Read it over before you send anything that matters.</p></div>
   </div>
   <div class="fact">
     <div class="toy" id="memory"><i class="perch" aria-hidden="true"></i><output for="idle">Working: 1.5 GB</output><label>Leave her alone for a while<input type="range" id="idle" min="0" max="12" value="0" aria-label="Idle minutes"></label></div>
-    <div><p class="number" data-fact="memory">1.5 GB</p><p>of memory while she’s working, most of it the model. After ten idle minutes she gives it back and has a nap.</p></div>
+    <div><p class="number" data-fact="memory">1.5 GB</p><p>of memory while she’s working, most of it her two models. After ten idle minutes she gives it back and has a nap.</p></div>
   </div>
-  <p class="under" data-fact="measured-on">Measured on an M5 Pro with 24 GB, with recorded speech, on 22 December 2026. She also passed <span data-fact="cleanup-right">95%</span> of our clean-up and rewriting tests. The tests are in the source, for anyone to run. Her model is a small one, and older Macs will be slower.</p>
+  <p class="under" data-fact="measured-on">Measured on an M5 Pro with 24 GB, with recorded speech, on 22 and 23 December 2026. She also passed <span data-fact="cleanup-right">95%</span> of our clean-up and rewriting tests. The tests are in the source, for anyone to run. Her models are small ones, and older Macs will be slower.</p>
 </section>
 
 <section id="questions" data-scene="ask" data-sky="clear">
@@ -310,14 +310,14 @@
 </div></div>
   <dl id="faq">
     <div><dt>Is she really free?</dt><dd>Yes. No trial, no word limit, no paid version.</dd></div>
-    <div><dt>What does she need from my Mac?</dt><dd>The Microphone, to hear you while you hold the key. And Accessibility, to notice the key, read the names in the window and the text you’ve selected, and type where your cursor is.</dd></div>
-    <div><dt>Does she work with the Wi-Fi off?</dt><dd>Yes, once the model and the Mac’s own speech files are there.</dd></div>
+    <div><dt>What does she need from my Mac?</dt><dd>The Microphone, to hear you while you hold the key. And Accessibility, to notice the key, read the names in the windows you can see and the text you’ve selected or are writing in, and type where your cursor is. For half a minute after that she watches that text, in case you fix a name. You can switch that off.</dd></div>
+    <div><dt>Does she work with the Wi-Fi off?</dt><dd>Yes, once her two models and the Mac’s own speech files are there.</dd></div>
     <div><dt>Will she run on my Mac?</dt><dd>If it has Apple silicon and macOS 26 or later, she should. She’s made for 8 GB of memory, but the only Mac we’ve measured is an M5 Pro with 24 GB. Expect an older one to be slower.</dd></div>
     <div><dt>Why would she want Screen Recording?</dt><dd>It’s optional. Some apps don’t share their text through Accessibility. With this she can read names there too. Say no and everything else still works.</dd></div>
     <div><dt>Does right ⌘ still work for shortcuts?</dt><dd>Yes. Press another key with it and she takes it as a shortcut. You can also give her a different key in the menu bar.</dd></div>
-    <div><dt>Which languages?</dt><dd>She listens in your Mac’s language when Apple’s speech recognition supports it, and in English otherwise. We’ve only tested the tidying in English.</dd></div>
+    <div><dt>Which languages?</dt><dd>She listens in your Mac’s language when Apple’s speech recognition supports it, and in English otherwise. In 14 languages, English included, her own speech model writes what’s typed, and it hears better than Apple’s. We’ve only tested her in English.</dd></div>
     <div><dt>Can I use her at work?</dt><dd>Usually. Kite’s own code is under the MIT licence, which allows it. The model that tidies your text comes from Liquid AI under its LFM licence, which doesn’t allow commercial use by organisations with 10 million US dollars or more in yearly revenue. If yours is one of those, ask Liquid AI first.</dd></div>
-    <div><dt>When does she go online?</dt><dd>To install her, and once for about 1 GB of model. macOS may also fetch its own speech files for your language. This page doesn’t track you either. It only asks GitHub how often she’s been downloaded.</dd></div>
+    <div><dt>When does she go online?</dt><dd>To install her, and once for her two models, about 1.4 GB. When she starts and once a day she asks GitHub whether there’s a newer Kite, which you can switch off. macOS may also fetch its own speech files for your language. This page doesn’t track you either. It only asks GitHub how often she’s been downloaded.</dd></div>
     <div><dt>Will she send things for me?</dt><dd>No. She types where your cursor is. Pressing Send is up to you.</dd></div>
     <div><dt>Why does macOS stop her the first time?</dt><dd>Because Kite isn’t registered with Apple, which costs money every year. You allow her once in System Settings, under Privacy &amp; Security, with Open Anyway.</dd></div>
     <div><dt>Are the demos on this page real?</dt><dd>They’re scripted. The words are written in advance, the Mac is a picture with web pages for windows, and the page can’t hear you. The cloud is the real one, drawn by the same code as in the app.</dd></div>
@@ -352,7 +352,7 @@
         <td><a href="https://support.apple.com/guide/mac-help/use-dictation-mh40584/mac">Adds punctuation</a>. macOS 27 also improves spelling in English, on an M3 or later with 12 GB.</td>
         <td><a href="https://tryvoiceink.com/">VoiceInk</a> and <a href="https://macwhisper.com/">MacWhisper</a> can, with an AI model you choose.</td></tr>
       <tr><th scope="row">Names on your screen</th>
-        <td>Yes, from the window you’re writing in.</td>
+        <td>Yes, from the windows you can see.</td>
         <td><a href="https://wisprflow.ai/dictation-blogs/is-wispr-flow-safe-security-and-privacy">Yes, without screenshots</a>.</td>
         <td><a href="https://superwhisper.com/docs/modes/super">Yes, in Super mode</a>, <a href="https://superwhisper.com/vs/apple-dictation">with Pro</a>.</td>
         <td>Apple’s guide doesn’t mention it.</td>
@@ -399,7 +399,7 @@
 
 <section id="needs" data-sky="night">
   <ol class="steps">
-    <li><h3>Download</h3><p>Open Kite.dmg, drag her into Applications and open her there. A small window shows you every click. The first time you open her she fetches her model, about 1 GB.</p></li>
+    <li><h3>Download</h3><p>Open Kite.dmg, drag her into Applications and open her there. A small window shows you every click. The first time you open her she fetches her models, about 1.4 GB.</p></li>
     <li><h3>Allow</h3><p>She asks for Microphone and Accessibility. Screen Recording is optional, and only helps with names in some apps.</p></li>
     <li><h3>Talk</h3><p>Click into any text, hold right ⌘, say something, let go. You can pick another key in the menu bar.</p></li>
   </ol>
@@ -409,7 +409,7 @@
 
 <footer data-scene="end" data-sky="night">
   <i class="perch" aria-hidden="true"></i>
-  <div><p><b>Kite</b></p><p>Code under the MIT licence. She listens with Apple’s speech recognition and tidies up with LFM3-VL by Liquid AI, which has <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/main/LICENSE">its own licence</a>. An independent project, not affiliated with either. Mac, MacBook, Messages and Xcode are trademarks of Apple Inc., and Slack is one of Slack Technologies.</p></div>
+  <div><p><b>Kite</b></p><p>Code under the MIT licence. She listens with Apple’s speech recognition and <a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano">Cohere Transcribe</a>, and tidies up with LFM3-VL by Liquid AI, which has <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/main/LICENSE">its own licence</a>. An independent project, not affiliated with any of them. Mac, MacBook, Messages and Xcode are trademarks of Apple Inc., and Slack is one of Slack Technologies.</p></div>
   <p class="links"><a href="#story">Story</a><a href="#names">Names</a><a href="#private">Privacy</a><a href="#compare">Compare</a><a href="#questions">Questions</a><a href="#get">Get Kite</a><a data-source hidden>GitHub</a></p>
 </footer>
 <dialog id="install" aria-label="Getting Kite running">

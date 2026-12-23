@@ -64,13 +64,13 @@ beat.addEventListener("click", () => race(true));
 const once = (el, does) => new IntersectionObserver((seen, watch) => { if (seen[0].isIntersecting) { watch.disconnect(); setTimeout(does, 700); } }, { threshold: 0.7 }).observe(el);
 once(beat, () => { if (!beats) race(false); });
 
-// MARK: 89 of 100 words
+// MARK: 93 of 100 words
 
 const heap = $("#heap");
 let seed = 5;
 const next = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const wrong = new Set();
-while (wrong.size < 11) wrong.add(Math.floor(next() * 100));
+while (wrong.size < 7) wrong.add(Math.floor(next() * 100));
 heap.append(...Array.from({ length: 100 }, (_, i) => { const el = make("i", "", wrong.has(i) ? "off" : ""); el.style.setProperty("--w", (1.6 + next() * 3.6).toFixed(2)); return el; }));
 let fallen = false;
 function shake(byHand) {
