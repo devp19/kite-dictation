@@ -64,6 +64,7 @@ import AppKit
             welcome = Welcome { [weak self] in self?.welcome = nil }
             welcome?.ready = ready
         }
+        menu.close()
         welcome?.show(permission)
     }
 
@@ -91,7 +92,7 @@ import AppKit
     }
 
     func applicationShouldHandleReopen(_: NSApplication, hasVisibleWindows _: Bool) -> Bool {
-        if welcome != nil || Welcome.needed { help() }
+        if welcome != nil || Welcome.needed { help() } else { menu.open() }
         return false
     }
 
@@ -100,10 +101,11 @@ import AppKit
     // MARK: Holding the key
 
     func began() {
+        menu.close()    // what they say goes to the app below
         clear() // starting the microphone ends any earlier recording by itself
         let mine = hold
         backend.warm()
-        guard ready else { return tell(menu.status) }
+        guard ready else { return tell(menu.status ?? "") }
         stage.icon = NSWorkspace.shared.frontmostApplication?.icon
         stage.mode = .listening
         Task {
@@ -153,7 +155,7 @@ import AppKit
             }
         case .ready:
             ready = true
-            menu.status = "Ready"
+            menu.status = nil
             welcome?.ready = true
             stage.label = nil
             if hold == 0 { stage.mode = .idle }
@@ -173,7 +175,7 @@ import AppKit
                     try await Hands.insert(text)
                     welcome?.heard(text)
                     if hold == mine { reset() }
-                } catch { if hold == mine { fail("I can’t type here. It’s in the menu, under Copy last dictation.") } }
+                } catch { if hold == mine { fail("I can’t type here. Click the cloud in the menu bar to copy it.") } }
             }
         case .done: break
         }

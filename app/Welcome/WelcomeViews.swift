@@ -203,7 +203,9 @@ class Flipped: NSView { override var isFlipped: Bool { true } }
 }
 
 /// The sky behind her: day or night after the Mac's appearance, with a few far clouds that pass as you go on.
-@MainActor private final class Backdrop: Flipped {
+@MainActor final class Backdrop: Flipped {
+    /// Where Kite is.
+    var light = CGPoint(x: 360, y: 130)
     private let puffs: [(layer: CALayer, home: CGPoint, depth: CGFloat)]
 
     override init(frame: CGRect) {
@@ -242,7 +244,7 @@ class Flipped: NSView { override var isFlipped: Bool { true } }
         for puff in puffs { puff.layer.opacity = night ? 0.10 : 0.85 }
         // A little light around her.
         NSGradient(starting: Sky.mix(0xFFFFFF, 0x6E97FF, 0.85, 0.28), ending: Sky.mix(0xFFFFFF, 0x6E97FF, 0, 0))?
-            .draw(fromCenter: CGPoint(x: 360, y: 130), radius: 0, toCenter: CGPoint(x: 360, y: 130), radius: 250, options: [])
+            .draw(fromCenter: light, radius: 0, toCenter: light, radius: 250, options: [])
         guard night else { return }
         var seed: UInt32 = 7
         let random = { () -> CGFloat in seed = seed &* 1_664_525 &+ 1_013_904_223; return CGFloat(seed >> 8) / CGFloat(1 << 24) }
@@ -389,7 +391,7 @@ class Flipped: NSView { override var isFlipped: Bool { true } }
 }
 
 @MainActor final class Pill: Press {
-    enum Kind { case primary, plain }
+    enum Kind { case primary, block, plain }
     private let kind: Kind, size: CGFloat
 
     init(_ title: String, _ kind: Kind, size: CGFloat = 15) {
@@ -415,9 +417,9 @@ class Flipped: NSView { override var isFlipped: Bool { true } }
 
     override func paint(_ r: CGRect, _ depth: CGFloat) {
         var face = r.offsetBy(dx: 0, dy: depth)
-        if kind == .primary { face = Block.paint(r, radius, Block.blue, depth, tall: size * 0.6, lift: inside) }
+        if kind != .plain { face = Block.paint(r, radius, kind == .primary ? Block.blue : Block.plain, depth, tall: size * 0.6, lift: inside) }
         else if inside { Sky.box(face, radius, Sky.line.withAlphaComponent(0.25), stroke: nil) }
-        let text = NSAttributedString(string: title, attributes: [.font: font_, .foregroundColor: kind == .plain ? Sky.soft : .white])
+        let text = NSAttributedString(string: title, attributes: [.font: font_, .foregroundColor: kind == .plain ? Sky.soft : kind == .block ? Sky.ink : .white])
         text.draw(at: CGPoint(x: face.midX - text.size().width / 2, y: face.midY - text.size().height / 2))
     }
 }
@@ -493,8 +495,10 @@ class Flipped: NSView { override var isFlipped: Bool { true } }
     let key: Keys.Key
     var chosen = false { didSet { needsDisplay = true; setAccessibilityValue(chosen ? 1 : 0) } }
 
-    init(_ key: Keys.Key) {
-        self.key = key
+    private let small: Bool
+
+    init(_ key: Keys.Key, small: Bool = false) {
+        (self.key, self.small) = (key, small)
         super.init("")
         setAccessibilityRole(.radioButton)
         setAccessibilityLabel(Self.parts(key).word)
@@ -506,13 +510,13 @@ class Flipped: NSView { override var isFlipped: Bool { true } }
     }
     static func name(_ key: Keys.Key) -> String { key.rawValue == "fn" ? "fn" : "right " + parts(key).symbol }
 
-    override func paint(_ r: CGRect, _ depth: CGFloat) { Self.paint(r, key, chosen: chosen, depth, small: false, lift: inside) }
+    override func paint(_ r: CGRect, _ depth: CGFloat) { Self.paint(r, key, chosen: chosen, depth, small: small, lift: inside) }
 
     static func paint(_ r: CGRect, _ key: Keys.Key, chosen: Bool, _ depth: CGFloat, small: Bool, lift: Bool = false) {
         let look = chosen ? Block.blue : Block.plain, face = Block.paint(r, small ? 11 : 14, look, depth, tall: small ? 7 : 11, lift: lift)
         let (symbol, word) = parts(key)
-        Sky.write(symbol, Sky.round(small ? 16 : 23, .medium), look.ink, at: CGPoint(x: face.midX, y: face.minY + (small ? 2 : 8)), centred: true)
-        Sky.write(small ? "right" : word, .systemFont(ofSize: small ? 10 : 11.5, weight: .medium), chosen ? look.ink.withAlphaComponent(0.88) : Sky.soft, at: CGPoint(x: face.midX, y: face.maxY - (small ? 17 : 24)), centred: true)
+        Sky.write(symbol, Sky.round(small ? 16 : 23, .medium), look.ink, at: CGPoint(x: face.midX, y: face.minY + (small ? 4 : 8)), centred: true)
+        Sky.write(small && key != .fn ? "right" : word, .systemFont(ofSize: small ? 10 : 11.5, weight: .medium), chosen ? look.ink.withAlphaComponent(0.88) : Sky.soft, at: CGPoint(x: face.midX, y: face.maxY - (small ? 17 : 24)), centred: true)
     }
 }
 
@@ -521,11 +525,12 @@ class Flipped: NSView { override var isFlipped: Bool { true } }
     var held: Keys.Key? { didSet { for cap in caps { cap.stuck = cap.key == held } } }
     private let caps: [KeyCap]
 
-    init(pick: @escaping (Keys.Key) -> Void) {
-        caps = Keys.Key.allCases.sorted { a, _ in a == .rightCommand }.map(KeyCap.init)
-        super.init(frame: CGRect(x: 0, y: 0, width: CGFloat(caps.count) * 126 - 14, height: 80))
+    init(small: Bool = false, pick: @escaping (Keys.Key) -> Void) {
+        caps = Keys.Key.allCases.sorted { a, _ in a == .rightCommand }.map { KeyCap($0, small: small) }
+        let size = small ? CGSize(width: 69, height: 56) : CGSize(width: 112, height: 80), gap: CGFloat = small ? 8 : 14
+        super.init(frame: CGRect(x: 0, y: 0, width: CGFloat(caps.count) * (size.width + gap) - gap, height: size.height))
         for (i, cap) in caps.enumerated() {
-            cap.place = CGRect(x: CGFloat(i) * 126, y: 0, width: 112, height: 80)
+            cap.place = CGRect(origin: CGPoint(x: CGFloat(i) * (size.width + gap), y: 0), size: size)
             cap.pressed = { pick(cap.key) }
             addSubview(cap)
         }

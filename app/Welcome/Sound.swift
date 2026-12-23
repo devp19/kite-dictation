@@ -10,6 +10,12 @@ import AVFoundation
 
     static let down = Sound(0.09, [Wave(fade: 0.0016, loud: 0.15), Wave(from: 210, to: 130, fade: 0.016, loud: 0.32), Wave(from: 1250, to: 1000, fade: 0.0035, loud: 0.10), Wave(at: 0.004, fade: 0.0010, loud: 0.06)])
     static let up = Sound(0.07, [Wave(fade: 0.0009, loud: 0.17), Wave(from: 460, to: 520, fade: 0.008, loud: 0.22), Wave(from: 2300, to: 2500, fade: 0.0028, loud: 0.13)])
+    /// A switch, a poke at the cloud, and her panel coming out: the same as on the home page (site/sound.js).
+    static let on = Sound(0.12, [Wave(fade: 0.001, loud: 0.14), Wave(from: 330, to: 300, fade: 0.01, loud: 0.2), Wave(at: 0.045, fade: 0.001, loud: 0.12), Wave(at: 0.045, from: 560, to: 620, fade: 0.012, loud: 0.2)])
+    static let off = Sound(0.12, [Wave(fade: 0.001, loud: 0.14), Wave(from: 560, to: 500, fade: 0.01, loud: 0.2), Wave(at: 0.045, fade: 0.001, loud: 0.12), Wave(at: 0.045, from: 310, to: 250, fade: 0.014, loud: 0.24)])
+    static let poke = Sound(0.26, [Wave(fade: 0.02, loud: 0.05), Wave(from: 420, to: 170, fade: 0.03, loud: 0.24), Wave(at: 0.07, from: 180, to: 330, fade: 0.035, loud: 0.17)])
+    static let open = Sound(0.1, [Wave(from: 260, to: 560, fade: 0.022, loud: 0.2), Wave(fade: 0.002, loud: 0.05)])
+    static let shut = Sound(0.05, [Wave(fade: 0.0008, loud: 0.09), Wave(from: 720, to: 640, fade: 0.006, loud: 0.09)])
     /// It worked: two warm notes.
     static let done = Sound(0.9, [(0.0, 659.3), (0.11, 987.8)].flatMap { at, pitch in
         [Wave(at: at, from: pitch, to: pitch, fade: 0.17, loud: 0.17), Wave(at: at, from: pitch * 2, to: pitch * 2, fade: 0.07, loud: 0.05), Wave(at: at, from: pitch / 2, to: pitch / 2, fade: 0.12, loud: 0.07)]

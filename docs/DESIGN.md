@@ -27,6 +27,7 @@ Nothing blocks the main thread for more than 2 ms.
     Stage.swift     mode (idle, listening, writing), level, label, icon, caption(text). Never takes focus
     Presence.swift  the cloud, the pill, the caption. Sprite.swift draws the cloud, Words.swift the live words
     Welcome*.swift  the first launch: a try-out, the permissions one at a time, the key
+    Menu.swift      the cloud in the menu bar and where her panel hangs. MenuCard.swift is what is on it
     App.swift       puts them together
 
 ## Rust
@@ -61,4 +62,6 @@ Caption 17 pt medium, tracking -0.17, line 20, centred, 12 under the pill, max w
        in quotes at 35% opacity; Kite's are not. New words fade in over 120 ms. Legible on any backdrop.
 Keys   everything pressable in the welcome is a block with a visible side (Press.swift): down in 40 ms, a springy way up, three sparks,
        and a click made from a few fading waves (Sound.swift). A finished step stays pressed in.
+Panel  340 wide, under the menu bar icon, springs out of it. The same sky, blocks and sounds as the welcome; the switches are the home page's.
+       It never takes the front from the app they are in, and goes away as soon as the key is held.
 Reduce Motion: crossfades only.
