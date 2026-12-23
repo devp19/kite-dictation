@@ -8,6 +8,11 @@ import ServiceManagement
     var update: String?, onUpdate: (() -> Void)?
     /// The last thing she typed, in case it went to the wrong place. Kept in memory only.
     var last = ""
+    /// Whether to show what was heard while they talk.
+    static var words: Bool {
+        get { UserDefaults.standard.object(forKey: "words") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "words") }
+    }
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
 
     override init() {
@@ -51,6 +56,7 @@ import ServiceManagement
                 NSPasteboard.general.setString(last, forType: .string)
             }
         }
+        add("Show words while I talk", to: menu) { Self.words.toggle() }.state = Self.words ? .on : .off
         let login = SMAppService.mainApp, on = login.status == .enabled
         add("Open at login", to: menu) { try? on ? login.unregister() : login.register() }.state = on ? .on : .off
         add("Look for updates", to: menu) { Update.wanted.toggle() }.state = Update.wanted ? .on : .off

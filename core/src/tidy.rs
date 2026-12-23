@@ -37,7 +37,7 @@ fn one_of(w: &[String], at: usize, phrases: &[&str]) -> Option<usize> {
     phrases.iter().find(|p| says(w, at, p)).map(|p| p.split(' ').count())
 }
 
-fn upper(w: &mut String) {
+pub fn upper(w: &mut String) {
     if let Some(c) = w.chars().next().filter(|c| c.is_lowercase()) {
         w.replace_range(..c.len_utf8(), &c.to_uppercase().to_string());
     }
@@ -153,7 +153,7 @@ fn repeats(w: &mut Vec<String>) {
 }
 
 /// "a question mark", "the new line": talked about, not meant as one.
-fn named(w: &[String], at: usize) -> bool {
+pub fn named(w: &[String], at: usize) -> bool {
     at > 0
         && !w[at - 1].ends_with(PAUSE)
         && matches!(
@@ -197,6 +197,11 @@ fn attach(w: &mut [String], at: usize, mark: &str) {
 /// "New line", "question mark", "open quote", said aloud.
 fn marks(w: &mut Vec<String>) {
     let (mut i, mut dictated) = (0, false);
+    // Said more than once it is a list, even without a pause after it.
+    let bullet = |w: &[String], i: usize| one_of(w, i, &["bullet point", "next bullet", "new bullet"]);
+    let counted =
+        |w: &[String], i: usize| w.get(i + 2).is_some_and(|w| matches!(bare(w).as_str(), "one" | "two" | "three" | "is" | "was") || w.starts_with(|c: char| c.is_ascii_digit()));
+    let bullets = (0..w.len()).filter(|&i| (i == 0 || w[i - 1].ends_with(PAUSE)) && bullet(w, i).is_some() && !counted(w, i)).count() > 1;
     while i < w.len() {
         let paused = i == 0 || w[i - 1].ends_with(PAUSE) || w[i - 1].starts_with('\n');
         let ends = |w: &[String], n: usize| i + n == w.len() || w[i + n - 1].ends_with(PAUSE);
@@ -209,7 +214,7 @@ fn marks(w: &mut Vec<String>) {
                 upper(next);
             }
             i += 1;
-        } else if let Some(n) = is(w, &["bullet point", "next bullet", "new bullet"]).filter(|&n| paused && ends(w, n)) {
+        } else if let Some(n) = bullet(w, i).filter(|&n| paused && !named(w, i) && (ends(w, n) || bullets && !counted(w, i))) {
             w.splice(i..i + n, [if i == 0 { "-" } else { "\n-" }.to_owned()]);
             if let Some(next) = w.get_mut(i + 1) {
                 upper(next);
@@ -519,6 +524,8 @@ mod tests {
             ("My email is maria.lopez at gmail.com.", "My email is maria.lopez@gmail.com."),
             ("You can reach me at tom underscore becker at outlook.com or by phone.", "You can reach me at tom_becker@outlook.com or by phone."),
             ("You can write to info at blue river dot org.", "You can write to info@blueriver.org."),
+            ("Bullet point fix the header. Bullet point add a footer.", "- Fix the header.\n- Add a footer."),
+            ("Bullet point 2 is wrong. Bullet point 3 is fine.", "Bullet point 2 is wrong. Bullet point 3 is fine."),
             ("Check github.com slash rust dash lang slash rust.", "Check github.com/rust-lang/rust."),
             ("Run git push dash dash force and then npm install.", "Run git push --force and then npm install."),
             ("It throws on line 42 of parser dot py.", "It throws on line 42 of parser.py."),

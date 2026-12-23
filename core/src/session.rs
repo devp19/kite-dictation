@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 use llama_cpp_2::llama_backend::LlamaBackend;
 
 use crate::engine::{self, Engine, Result, Thread};
-use crate::{mend, model, terms, text, tidy};
+use crate::{alike, list, mend, model, terms, text, tidy};
 
 /// Give the memory back after this long without use. Reloading takes well under a second.
 const IDLE: Duration = Duration::from_secs(10 * 60);
@@ -34,6 +34,9 @@ const MENDED: [(&str, &str); 12] = [
     ("Type this: \"Jonas wrote the song. Actually, no, it was Emil.\"", "It was Emil who wrote the song."),
     ("Type this: \"We could take the train, or actually, we could walk.\"", "We could take the train, or actually, we could walk."),
 ];
+
+/// Only ever used to see how likely a sentence is.
+const READ: &str = "The user dictates messages, emails and notes.";
 
 const EDIT: &str = "You edit text for the user. Make the change they ask for and nothing else, \
 keep the language unless they ask for another, and reply with the finished text only.";
@@ -167,10 +170,11 @@ impl Worker {
         let mut engine = Engine::new(&backend, &weights)?;
         let mut mender = engine.thread(0, MEND, &MENDED)?;
         let mut editor = engine.thread(1, EDIT, &EDITED)?;
+        let mut reader = engine.thread(2, READ, &[])?;
         engine.reply(&mut mender, 1, || false)?; // compile the GPU pipelines now, not on the first sentence
         (self.emit)(0, Event::Ready);
 
-        let mut done = HashMap::new(); // what was picked for the sentences of what they are saying now
+        let mut done = Picks::new(); // for the sentences of what they are saying now
         let mut next = Ok(first);
         loop {
             match next {
@@ -180,7 +184,7 @@ impl Worker {
                 Ok(Request::Hear { id, spoken }) => {
                     // Whole sentences only: they are still in the middle of the last one.
                     let end = spoken.rfind(['.', '?', '!']).map_or(0, |i| i + 1);
-                    meant(&mut engine, &mut mender, &mut done, &spoken[..end], || self.heard.load(SeqCst) != id)?;
+                    meant(&mut engine, &mut mender, &mut reader, &mut done, &spoken[..end], || self.heard.load(SeqCst) != id)?;
                 }
                 Ok(Request::Write { turn, spoken, selected, at }) => {
                     let stale = || self.current.load(SeqCst) != turn;
@@ -207,7 +211,7 @@ impl Worker {
                             None => return Err("That’s too much text to rewrite at once.".into()),
                         }
                     } else {
-                        out = meant(&mut engine, &mut mender, &mut done, &spoken, stale)?;
+                        out = meant(&mut engine, &mut mender, &mut reader, &mut done, &spoken, stale)?;
                     }
                     if !stale() {
                         (self.emit)(turn, Event::Done { text: out.trim(), ms: at.elapsed().as_secs_f64() * 1000.0 });
@@ -220,26 +224,39 @@ impl Worker {
     }
 }
 
+/// What was picked before: which, and how sure it was.
+type Picks = HashMap<String, (usize, f32)>;
+
 /// What they said, as they meant it. Picks are kept, so what was read while they talked costs nothing at the end.
-fn meant(engine: &mut Engine, mender: &mut Thread, done: &mut HashMap<String, (usize, f32)>, spoken: &str, stop: impl Fn() -> bool) -> Result<String> {
-    let lines = tidy::tidy(spoken);
-    let lines: Result<Vec<_>> = lines
-        .split('\n')
-        .map(|line| {
-            mend::mend(line, |said, ways| {
-                let key = ways.join("\n");
-                if let Some(&pick) = done.get(&key) {
-                    return Ok(pick);
-                }
-                if stop() {
-                    return Ok((0, 1.0));
-                }
-                engine.restart(mender)?;
-                let pick = engine.choose(mender, &format!("Type this: \"{said}\""), ways)?;
-                done.insert(key, pick);
-                Ok(pick)
-            })
-        })
-        .collect();
-    Ok(lines?.join("\n"))
+fn meant(engine: &mut Engine, mender: &mut Thread, reader: &mut Thread, done: &mut Picks, spoken: &str, stop: impl Fn() -> bool) -> Result<String> {
+    let mut lines = vec![];
+    for line in tidy::tidy(spoken).split('\n') {
+        let line = mend::mend(line, |said, ways| -> Result<_> {
+            let key = ways.join("\n");
+            if let Some(&pick) = done.get(&key) {
+                return Ok(pick);
+            }
+            if stop() {
+                return Ok((0, 1.0));
+            }
+            engine.restart(mender)?;
+            let pick = engine.choose(mender, &format!("Type this: \"{said}\""), ways)?;
+            done.insert(key, pick);
+            Ok(pick)
+        })?;
+        lines.push(alike::alike(&line, |ways| {
+            let key = ways.join("\n");
+            if let Some(&pick) = done.get(&key) {
+                return Ok(pick);
+            }
+            if stop() {
+                return Ok((0, 0.0));
+            }
+            let sums = engine.weigh(reader, ways)?;
+            let best = (0..sums.len()).max_by(|&a, &b| sums[a].total_cmp(&sums[b])).unwrap_or(0);
+            done.insert(key, (best, sums[best]));
+            Ok((best, sums[best]))
+        })?);
+    }
+    Ok(list::list(&lines.join("\n")))
 }

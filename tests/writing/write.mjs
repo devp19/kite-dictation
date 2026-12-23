@@ -58,7 +58,7 @@ function dictation(heard, gold, out) {
   if (best.lost.length) why.push(`lost: ${best.lost.join(' ')}`);
   if (best.extra.length) why.push(`extra: ${best.extra.join(' ')}`);
   if (/\?$/.test(best.g) && !/\?["”)]?$/.test(out.trim())) why.push('not a question any more');
-  if (/[.!?]$/.test(heard) && out.trim() && !/[.!?…"”)]$/.test(out.trim())) why.push('no full stop');
+  if (/[.!?]$/.test(heard) && !/\d\. .*$/.test(best.g.split('¶').at(-1)) && out.trim() && !/[.!?…"”)]$/.test(out.trim())) why.push('no full stop');
   if (/^\p{Lu}/u.test(heard) && /^\p{Ll}/u.test(out.trim())) why.push('no capital');
   if (/^["“].*["”]$/.test(out.trim())) why.push('in quotes');
   if (/\b[1-9](st|nd|rd|th) (is|one|draft|hour|day|page|click|thing)\b/.test(out)) why.push('1st for first');

@@ -21,7 +21,7 @@ import AppKit
     /// The stop button in the status pill.
     var onStop: (() -> Void)? { didSet { presence.onStop = onStop } }
 
-    private let presence = Presence()
+    let presence = Presence()
     private var screen: NSScreen?
     private var link: CADisplayLink?
     private var last: CFTimeInterval = 0

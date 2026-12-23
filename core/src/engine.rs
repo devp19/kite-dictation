@@ -20,6 +20,9 @@ pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 const CONTEXT: u32 = 8192;
 const BATCH: usize = 512;
 
+/// How many tokens after a word help to judge it.
+const AFTER: usize = 12;
+
 /// Between a user's words and the reply (thinking switched off), and between the reply and the next turn.
 const ANSWER: &str = "<|im_end|>\n<|im_start|>assistant\n<think></think>";
 const NEXT: &str = "<|im_end|>\n<|im_start|>user\n";
@@ -55,7 +58,7 @@ pub struct Thread {
 impl<'m> Engine<'m> {
     pub fn new(backend: &LlamaBackend, model: &'m LlamaModel) -> Result<Self> {
         let params =
-            LlamaContextParams::default().with_n_ctx(NonZeroU32::new(CONTEXT)).with_n_batch(BATCH as u32).with_n_ubatch(BATCH as u32).with_n_seq_max(2).with_kv_unified(true);
+            LlamaContextParams::default().with_n_ctx(NonZeroU32::new(CONTEXT)).with_n_batch(BATCH as u32).with_n_ubatch(BATCH as u32).with_n_seq_max(3).with_kv_unified(true);
         Ok(Self { model, ctx: model.new_context(backend, params)?, batch: LlamaBatch::new(BATCH, 1) })
     }
 
@@ -144,6 +147,39 @@ impl<'m> Engine<'m> {
             self.decode(t, &next)?;
         }
         unreachable!()
+    }
+
+    /// How much likelier each of these is than the first, as it stands, in natural logarithms. They differ in one place.
+    pub fn weigh(&mut self, t: &mut Thread, texts: &[String]) -> Result<Vec<f32>> {
+        let words: Vec<_> = texts.iter().map(|o| self.model.vocab().tokenize(format!("Text: {o}").as_bytes(), false, false)).collect();
+        let Some(first) = words.first() else { return Ok(vec![]) };
+        if words.iter().any(|w| w.len() > BATCH) {
+            return Ok(vec![0.0; texts.len()]);
+        }
+        let same = |back: bool| {
+            let at = |w: &[_], i: usize| if back { w.get(w.len().wrapping_sub(i + 1)).copied() } else { w.get(i).copied() };
+            (0..first.len()).take_while(|&i| words.iter().all(|w| at(w, i) == at(first, i))).count()
+        };
+        let (before, after) = (same(false), same(true));
+        let mut sums = vec![];
+        for w in &words {
+            // The words just after the place tell the most.
+            let end = (w.len() - after.min(w.len() - before) + after.min(AFTER)).min(w.len());
+            self.restart(t)?;
+            self.batch.clear();
+            for (i, &token) in w[..end].iter().enumerate() {
+                self.batch.add(token, t.pos + i as i32, &[t.seq], i + 1 >= before)?;
+            }
+            self.ctx.decode(&mut self.batch)?;
+            let mut sum = 0.0;
+            for i in before.max(1)..end {
+                let logits = self.ctx.logits_ith(i as i32 - 1);
+                let top = logits.iter().copied().fold(f32::MIN, f32::max);
+                sum += logits[w[i].0 as usize] - top - logits.iter().map(|l| (l - top).exp()).sum::<f32>().ln();
+            }
+            sums.push(sum);
+        }
+        Ok(sums.iter().map(|s| s - sums[0]).collect())
     }
 
     /// Close the user's turn and return the reply, the likeliest word every time. `None` when it was cut short.

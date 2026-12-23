@@ -35,6 +35,9 @@ Nothing blocks the main thread for more than 2 ms.
     tidy.rs         ums, repeats, spoken punctuation, addresses, "scratch that", one value corrected to another. Needs clear evidence
     mend.rs         finds where they may have started again or corrected themselves and writes out every reading. The model picks one;
                     unless it is sure, the words stay as they were said
+    alike.rs        words that sound the same ("High, Maya"). The model says how likely the sentence is with each of them, and another one has
+                    to be about 50 times likelier. On 767 recordings of real speech it changed 2 words, and neither for the worse
+    list.rs         "number one, …, number two, …" becomes a numbered list. Plain code
     text.rs         edit: is this about the selected text? Changes that need no model
     session.rs      one thread owns the model. Hear reads finished sentences ahead of time, Write does the rest
     engine.rs       llama.cpp. Each prompt is read once and snapshotted; every request starts from there

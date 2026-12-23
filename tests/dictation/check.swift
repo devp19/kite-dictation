@@ -60,14 +60,20 @@ final class Tape: @unchecked Sendable {
         for line in try! String(contentsOfFile: args[2], encoding: .utf8).split(separator: "\n") {
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             tape = Tape(f[0])
+            UserDefaults.standard.register(defaults: ["words": !f[0].hasSuffix("list.aiff")])    // one of them with the words hidden
             (Hands.selected, Hands.typed, Context.names) = (f[1], [], f[2].split(separator: "|").map(String.init))
             app.began()
             try? await Task.sleep(for: .seconds(tape.seconds + 0.2))
+            var shown = app.stage.presence.wantsCaption
             let up = ContinuousClock.now
             app.ended()
-            while Hands.typed.isEmpty, ContinuousClock.now - up < .seconds(20) { try? await Task.sleep(for: .milliseconds(5)) }
+            while Hands.typed.isEmpty, ContinuousClock.now - up < .seconds(20) {
+                try? await Task.sleep(for: .milliseconds(5))
+                shown = shown || app.stage.presence.wantsCaption
+            }
             let took = ContinuousClock.now - up, text = Hands.typed.first ?? "", ok = !text.isEmpty && f[3...].allSatisfy { $0.hasPrefix("!") ? !text.contains($0.dropFirst()) : text.localizedCaseInsensitiveContains($0) }
             good = good && ok
+            if shown != Menu.words { good = false; print("  FAIL ", "words shown: \(shown), wanted: \(Menu.words)") }
             print(ok ? "  ok   " : "  FAIL ", "\(Int(tape.seconds)) s of speech, \(text.split(whereSeparator: \.isWhitespace).count) words, typed \(took.formatted(.units(allowed: [.milliseconds]))) after the key  ", text.prefix(ok ? 90 : 4000))
         }
         app.applicationWillTerminate(.init(name: .init("")))

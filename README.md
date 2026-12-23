@@ -19,10 +19,12 @@ nothing you say leaves your Mac.
 
 - **Dictate**: hold right ⌘ and talk, for as long as you like.
 - **Change your mind**: "Let's meet Thursday, no wait, Friday" becomes "Let's meet Friday."
+- **Lists**: "number one, fix the login, number two, write the docs" becomes a numbered list. So do "first, second, third" and "bullet point".
+- **Words that sound the same**: she reads the whole sentence, so it is "Hi, Maya" and not "High, Maya".
 - **Names come out right**: say "grock bot" with Grok Bot on screen and she writes Grok Bot.
 - **Rewrite**: select text, hold the key and say "make this friendlier", "turn this into a list", "translate this to French".
 - **Say the punctuation** if you like: "new line", "question mark", "scratch that".
-- **Esc** drops it. The key can be changed in the menu bar.
+- **Esc** drops it. The key can be changed in the menu bar, and the words she shows while you talk can be switched off there.
 
 ## Install
 
