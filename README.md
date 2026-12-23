@@ -1,8 +1,17 @@
-<p align="center"><img src="site/icon.png" width="128" alt="Kite, a small white cloud with a face"></p>
+<div align="center">
+<img src="site/icon.png" width="128" alt="Kite, a small white cloud with a face">
+<h1>Kite</h1>
+<p><b>Hold a key, talk, let go. What you meant is typed where your cursor is, in any app on your Mac.</b></p>
+<p><a href="https://github.com/devp19/kite-dictation/releases/latest/download/Kite.dmg"><b>Download for Mac</b></a> · <a href="https://heykite.vercel.app">Website</a> · <a href="#how-it-works">How it works</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
+<p>
+<a href="https://github.com/devp19/kite-dictation/releases/latest"><img src="https://img.shields.io/github/v/release/devp19/kite-dictation?label=release&color=3673ee" alt="Latest release"></a>
+<a href="https://github.com/devp19/kite-dictation/releases"><img src="https://img.shields.io/github/downloads/devp19/kite-dictation/total?label=downloads%20and%20updates&color=3673ee" alt="Downloads and updates"></a>
+<img src="https://img.shields.io/badge/macOS_26-Apple_silicon-3673ee" alt="macOS 26, Apple silicon">
+<a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-3673ee" alt="MIT licence"></a>
+</p>
+</div>
 
-# Kite
-
-Hold a key, talk, let go. What you meant is typed where your cursor is, in any app on your Mac.
+https://github.com/user-attachments/assets/dd308318-bc37-413c-89ac-5ec6e4e8761c
 
 Kite is a small cloud that lives in your notch. When you hold the key she drops out, shows which app you are in and writes along
 as you speak. When you let go she takes out the ums and the restarts and types the rest. Free, open source, no account, and
@@ -19,12 +28,17 @@ nothing you say leaves your Mac.
 
 Needs macOS 26 and Apple silicon.
 
-    curl -fsSL https://github.com/devp19/kite-dictation/releases/latest/download/install.sh | sh
+**In Terminal.** This puts the [latest release](https://github.com/devp19/kite-dictation/releases/latest) in your Applications folder:
 
-This fetches the [latest release](https://github.com/devp19/kite-dictation/releases/latest) and puts Kite in your Applications folder.
-When there is a newer one, Kite says so and updates herself from her menu. Your settings and permissions stay.
-There is also a disk image at [heykite.vercel.app](https://heykite.vercel.app). Kite is not signed with an Apple developer certificate, so macOS stops a copy
-from a browser the first time: press Done, then Open Anyway in System Settings, under Privacy & Security. The site shows each click.
+```sh
+curl -fsSL https://github.com/devp19/kite-dictation/releases/latest/download/install.sh | sh
+```
+
+**Or by hand.** Download [Kite.dmg](https://github.com/devp19/kite-dictation/releases/latest/download/Kite.dmg), drag Kite into Applications and
+open her there. She is not signed with an Apple developer certificate, so macOS stops a copy from a browser the first time: press Done, then
+Open Anyway in System Settings, under Privacy & Security. [The site](https://heykite.vercel.app/#get) shows each click.
+
+When there is a newer version, Kite says so and updates herself from her menu. Your settings and permissions stay.
 
 On first launch she fetches her language model (1 GB, once) and asks for **Microphone** and **Accessibility**. **Screen Recording** is optional and
 only helps with names in apps that tell Accessibility nothing.
@@ -33,8 +47,10 @@ only helps with names in apps that tell Accessibility nothing.
 
 Needs Xcode 26, Rust and CMake.
 
-    ./build.sh
-    open build/Kite.app
+```sh
+./build.sh
+open build/Kite.app
+```
 
 ## How it works
 
@@ -59,8 +75,10 @@ It has not been measured on an 8 GB Mac yet. If you have one, please [open an is
 ## What stays on your Mac
 
 Everything. Kite uses the network for two things: once to fetch the model from Hugging Face, and when she starts and once a day to ask GitHub
-which version is the newest. That sends nothing but the request itself, and "Look for updates" in the menu switches it off. macOS may fetch its own speech files for your language. She keeps the model in `~/Library/Application Support/Kite` and your settings,
-and no recordings, no transcripts and no screen contents. She skips password fields and the well-known password managers (the list is in `app/Screen/Context.swift`).
+which version is the newest. That sends nothing but the request itself, and "Look for updates" in the menu switches it off. macOS may fetch
+its own speech files for your language.
+
+She keeps the model in `~/Library/Application Support/Kite` and your settings, and no recordings, no transcripts and no screen contents. She skips password fields and the well-known password managers (the list is in `app/Screen/Context.swift`).
 
 If something goes wrong, `defaults write io.github.devp19.kite log -bool true` and reopen her: `~/Library/Logs/Kite.log` then says what she heard and typed.
 
@@ -77,7 +95,7 @@ To remove her: `rm -rf /Applications/Kite.app ~/Library/Application\ Support/Kit
       kite.h       everything between Swift and Rust
     core/        the backend, Rust: tidying, spelling, the model (llama.cpp)
     tests/       one folder per part, each with a run.sh that says what it needs
-    tools/       the icon, the disk image, and the overlay by itself
+    tools/       the icon, the disk image, the film, and the overlay by itself
     site/        the home page
 
 [docs/DESIGN.md](docs/DESIGN.md) says why it is built this way. [CONTRIBUTING.md](CONTRIBUTING.md) says how to change it.
@@ -86,3 +104,5 @@ To remove her: `rm -rf /Applications/Kite.app ~/Library/Application\ Support/Kit
 
 The code is MIT. The model, [LFM3-VL-2B](https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF), is downloaded separately under Liquid AI's
 LFM licence, which does not allow commercial use by organisations with 10 million US dollars or more in annual revenue. See [NOTICE](NOTICE).
+
+The music in the film is "Inventing Flight" by Bryan Teoh, from FreePD, in the public domain (CC0).
