@@ -5,15 +5,12 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::SeqCst};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
-use std::time::{Duration, Instant};
+use std::time::Instant;
 
 use llama_cpp_2::llama_backend::LlamaBackend;
 
 use crate::engine::{self, Engine, Result, Thread};
 use crate::{alike, list, mend, model, terms, text, tidy};
-
-/// Give the memory back after this long without use. Reloading takes well under a second.
-const IDLE: Duration = Duration::from_secs(10 * 60);
 
 /// A model this small follows examples far better than rules, and one kind of example per conversation.
 const MEND: &str = "The user dictated some text. If they corrected themselves or started over, write only the version they settled on. \
@@ -219,7 +216,7 @@ impl Worker {
                     done.clear();
                 }
             }
-            next = self.inbox.recv_timeout(IDLE);
+            next = self.inbox.recv_timeout(model::idle());
         }
     }
 }

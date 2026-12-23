@@ -14,6 +14,7 @@ pub fn tidy(spoken: &str) -> String {
     scratched(&mut w);
     corrected(&mut w);
     ordinals(&mut w);
+    times(&mut w);
     let mut out = String::new();
     for w in w {
         if !w.starts_with('\n') && !out.is_empty() && !out.ends_with('\n') {
@@ -201,7 +202,10 @@ fn marks(w: &mut Vec<String>) {
     let bullet = |w: &[String], i: usize| one_of(w, i, &["bullet point", "next bullet", "new bullet"]);
     let counted =
         |w: &[String], i: usize| w.get(i + 2).is_some_and(|w| matches!(bare(w).as_str(), "one" | "two" | "three" | "is" | "was") || w.starts_with(|c: char| c.is_ascii_digit()));
-    let bullets = (0..w.len()).filter(|&i| (i == 0 || w[i - 1].ends_with(PAUSE)) && bullet(w, i).is_some() && !counted(w, i)).count() > 1;
+    let count = |loose: bool| (0..w.len()).filter(|&i| (loose || i == 0 || w[i - 1].ends_with(PAUSE)) && bullet(w, i).is_some() && !named(w, i) && !counted(w, i)).count();
+    let bullets = count(false) > 1;
+    // When they begin with one, not even before it.
+    let loose = bullet(w, 0).is_some() && count(true) > 1;
     while i < w.len() {
         let paused = i == 0 || w[i - 1].ends_with(PAUSE) || w[i - 1].starts_with('\n');
         let ends = |w: &[String], n: usize| i + n == w.len() || w[i + n - 1].ends_with(PAUSE);
@@ -214,7 +218,7 @@ fn marks(w: &mut Vec<String>) {
                 upper(next);
             }
             i += 1;
-        } else if let Some(n) = bullet(w, i).filter(|&n| paused && !named(w, i) && (ends(w, n) || bullets && !counted(w, i))) {
+        } else if let Some(n) = bullet(w, i).filter(|&n| (paused || loose) && !named(w, i) && (ends(w, n) || (bullets || loose) && !counted(w, i))) {
             w.splice(i..i + n, [if i == 0 { "-" } else { "\n-" }.to_owned()]);
             if let Some(next) = w.get_mut(i + 1) {
                 upper(next);
@@ -245,6 +249,18 @@ fn marks(w: &mut Vec<String>) {
             // On its own it could be "the trial period", so it takes another sign of dictated punctuation.
             attach(w, i, ".");
             w.remove(i);
+        } else if is(w, &["quote"]).is_some()
+            && let Some(end) = unquote(w, i)
+        {
+            let n = if bare(&w[end]) == "unquote" { 1 } else { 2 };
+            let after: String = w[end + n - 1].chars().filter(|c| PAUSE.contains(c)).collect();
+            if !w[end - 1].ends_with(['!', '?']) {
+                attach(w, end, &after);
+            }
+            w[end - 1].push('”');
+            w.drain(end..end + n);
+            w.remove(i);
+            w[i].insert(0, '“');
         } else if let Some((n, open)) = [("open quote", "“"), ("open quotes", "“"), ("open parenthesis", "("), ("open parentheses", "("), ("open bracket", "(")]
             .iter()
             .find_map(|(p, m)| is(w, &[p]).filter(|&n| i + n < w.len()).map(|n| (n, m)))
@@ -267,6 +283,41 @@ fn marks(w: &mut Vec<String>) {
         } else {
             i += 1;
         }
+    }
+}
+
+/// Where the "unquote" is that belongs to the "quote" at `at`. "His quote unquote friend" has nothing in between.
+fn unquote(w: &[String], at: usize) -> Option<usize> {
+    (at + 1..w.len()).find(|&i| one_of(w, i, &["unquote", "end quote"]).is_some()).filter(|&i| i > at + 1)
+}
+
+/// The recogniser writes "at 3.30". Only where it is clearly the time of day, and then the other times too.
+fn times(w: &mut [String]) {
+    let clock = |s: &str| {
+        s.split_once('.')
+            .is_some_and(|(h, m)| h.parse::<u8>().is_ok_and(|h| h < 24) && m.len() == 2 && m.parse::<u8>().is_ok_and(|m| m < 60) && !h.starts_with('+') && !m.starts_with('+'))
+    };
+    let half = |i: usize| i > 0 && w.get(i).is_some_and(|w| matches!(bare(w).as_str(), "am" | "pm")) && w[i - 1].starts_with(|c: char| c.is_ascii_digit());
+    let round = |s: &str| s.ends_with(['0', '5']);
+    let next = |i: usize| if w[i].ends_with(PAUSE) { String::new() } else { w.get(i + 1).map(|w| bare(w)).unwrap_or_default() };
+    // "at 4.15 percent", but "at 4.15 on Friday"
+    let alone = |i: usize| matches!(next(i).as_str(), "" | "on" | "in" | "and" | "or" | "so" | "for" | "with" | "to" | "today" | "tomorrow" | "tonight" | "sharp" | "instead");
+    let said = |i: usize| clock(core(&w[i])) && (half(i + 1) || i > 0 && matches!(bare(&w[i - 1]).as_str(), "at" | "by" | "until" | "till") && round(core(&w[i])) && alone(i));
+    if !(0..w.len()).any(|i| said(i) || half(i)) {
+        return;
+    }
+    let all: Vec<usize> = (0..w.len())
+        .filter(|&i| {
+            said(i)
+                || i > 0
+                    && clock(core(&w[i]))
+                    && round(core(&w[i]))
+                    && (alone(i) || half(i + 1))
+                    && !matches!(bare(&w[i - 1]).as_str(), "version" | "release" | "python" | "ios" | "macos")
+        })
+        .collect();
+    for i in all {
+        w[i] = w[i].replacen('.', ":", 1);
     }
 }
 
@@ -519,6 +570,14 @@ mod tests {
             ("If you could just, if you could take a look.", "If you could take a look."),
             ("Hi Tom, new line. Thanks for the photos. New line. See you soon.", "Hi Tom,\nThanks for the photos.\nSee you soon."),
             ("Bullet point, fix the header. Bullet point, new footer.", "- Fix the header.\n- New footer."),
+            ("Bullet point milk bullet point tea bullet point bread", "- Milk\n- Tea\n- Bread"),
+            ("She said, quote, Hello there, unquote.", "She said, “Hello there.”"),
+            ("He called it quote a big win end quote and left.", "He called it “a big win” and left."),
+            ("Let's meet at 3.30 tomorrow.", "Let's meet at 3:30 tomorrow."),
+            ("I'll call you at 2.30 p.m. or 4.15.", "I'll call you at 2:30 p.m. or 4:15."),
+            ("Wake me at 6.42 am, not 7.", "Wake me at 6:42 am, not 7."),
+            ("The meeting is at 10 a.m., not 9.15.", "The meeting is at 10 a.m., not 9:15."),
+            ("I'm there at 11.10, so version 3.50 ships by 12.30.", "I'm there at 11:10, so version 3.50 ships by 12:30."),
             ("Are you coming question mark?", "Are you coming?"),
             ("Please bring 3 things, colon, a pen, comma, paper, comma, and your badge period.", "Please bring 3 things: a pen, paper, and your badge."),
             ("My email is maria.lopez at gmail.com.", "My email is maria.lopez@gmail.com."),
@@ -548,6 +607,12 @@ mod tests {
             "Wir treffen uns um drei.",
             "Um drei, bitte.",
             "What it is, is a mess.",
+            "Send me a quote for the roof. That unquote thing was odd.",
+            "It's his quote unquote friend.",
+            "Inflation is at 4.15 percent and version 3.50 is out.",
+            "It is 3.30 metres long, at 3.5 we stop.",
+            "Pi is about 3.14.",
+            "I am paying 3.50 for that, and the PM wants 4.50.",
             "I like it. I like you.",
             "We're launching a new line of shoes, and the trial period ends on Friday.",
             "I had a comma in the wrong place, and a question mark.",

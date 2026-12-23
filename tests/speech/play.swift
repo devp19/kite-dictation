@@ -14,6 +14,12 @@ struct Line: Encodable { let set, id, text: String; let ms, first: Double; let l
         let feed = FileFeed(speed: speed)
         let ears = Ears(source: AudioSource(start: feed.start, stop: feed.stop))
         ears.warm()
+        if let models = ProcessInfo.processInfo.environment["MODELS"] {
+            let scribe = Scribe(models: URL(filePath: models))
+            while scribe.start("en", onHeard: { _ in }) == nil { try await Task.sleep(for: .milliseconds(100)) }
+            ears.scribe = scribe
+        }
+        defer { ears.scribe?.close() }
         try await Task.sleep(for: .seconds(1))
         for clip in clips {
             feed.file = URL(fileURLWithPath: clip.wav)

@@ -32,6 +32,7 @@ struct AudioSource: Sendable {
         var settled = "", guess = ""
         var text: String { (settled + guess).trimmingCharacters(in: .whitespacesAndNewlines) }
         var feed: AsyncStream<AnalyzerInput>.Continuation?
+        var scribe: Scribe?, copy: AsyncStream<AnalyzerInput>.Continuation?   // who hears it better, and the same sound for them
         var work: Task<Void, Error>?
         var heard = ContinuousClock.now  // when the recogniser last said something
         var upTo = 0.0                   // and how many seconds in that was
@@ -47,6 +48,9 @@ struct AudioSource: Sendable {
     private var session: Session?
     private weak var latest: Session?  // also while it finishes after `stop`
 
+    /// Writes down what was said once it is there. Until then, and in other languages, macOS's own words have to do.
+    var scribe: Scribe?
+
     init(source: AudioSource = .microphone) { self.source = source }
 
     /// Call at launch. Loads the speech model (downloading it once if needed); the mic stays off.
@@ -56,11 +60,24 @@ struct AudioSource: Sendable {
     }
 
     /// Sound is kept from this call on, even while the recogniser is still loading.
-    func start(onText: @escaping @MainActor (String) -> Void, onLevel: @escaping @MainActor (Float) -> Void) async throws {
+    /// `onText`: the live words. `onHeard`: what to read ahead of time.
+    func start(onText: @escaping @MainActor (String) -> Void, onHeard: @escaping @MainActor (String) -> Void = { _ in }, onLevel: @escaping @MainActor (Float) -> Void) async throws {
         if session != nil { _ = await stop() }
         let mine = Session()
         (session, latest) = (mine, mine)
         unsure = []
+        let code = (Self.language?.0 ?? .current).language.languageCode?.identifier ?? "en"
+        mine.scribe = scribe?.start(code) { [weak self] in if self?.session === mine { onHeard($0) } }
+        if let scribe = mine.scribe {
+            let (sound, copy) = AsyncStream<AnalyzerInput>.makeStream()
+            mine.copy = copy
+            Task.detached(priority: .userInitiated) {
+                let converter = Converter(to: Scribe.format)
+                for await chunk in sound { if let b = converter.convert(chunk.buffer) { scribe.sound(b) } }
+                scribe.finish()
+            }
+        }
+        let copy = mine.copy
         let ready = next ?? Self.recognizer()
         next = nil
         let (audio, feed) = AsyncStream<AnalyzerInput>.makeStream()
@@ -81,9 +98,12 @@ struct AudioSource: Sendable {
                 if result.isFinal {
                     mine.settled += text
                     mine.guess = ""
-                    if latest === mine { unsure += doubts(in: result.text).filter { !unsure.contains($0) } }
+                    if latest === mine, mine.scribe == nil { unsure += doubts(in: result.text).filter { !unsure.contains($0) } }
                 } else { mine.guess = text }
-                if session === mine { onText(mine.text) }
+                if session === mine {
+                    onText(mine.text)
+                    if mine.scribe == nil { onHeard(mine.text) }
+                }
             }
         }
         do {
@@ -91,6 +111,7 @@ struct AudioSource: Sendable {
                 source.start({ [weak self] buffer in
                     mine.recorded.add(Int(Double(buffer.frameLength) / buffer.format.sampleRate * 1e6), ordering: .relaxed)
                     feed.yield(AnalyzerInput(buffer: buffer))
+                    copy?.yield(AnalyzerInput(buffer: buffer))
                     // One level per 1/60 s, spread out in case the hardware delivers bigger chunks.
                     for (i, level) in levels(of: buffer).enumerated() {
                         DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) / 60) {
@@ -112,6 +133,13 @@ struct AudioSource: Sendable {
         session = nil
         await withCheckedContinuation { c in source.stop { c.resume() } }
         mine.feed?.finish()
+        mine.copy?.finish()
+        // Only when macOS heard something too: a cough or a fan is no sentence.
+        if let scribe = mine.scribe, !mine.text.isEmpty, let text = await scribe.text(), !text.isEmpty {
+            mine.work?.cancel()
+            if next == nil { next = Self.recognizer() }
+            return text
+        }
         let (done, signal) = AsyncStream<Void>.makeStream()
         Task { _ = await mine.work?.result; signal.finish() }
         // With no text yet the recogniser is probably still loading, which is worth waiting for.
@@ -128,6 +156,8 @@ struct AudioSource: Sendable {
         timeout.cancel()
         mine.work?.cancel()
         if next == nil { next = Self.recognizer() }
+        // Nothing until just now: one short word, perhaps.
+        if let scribe = mine.scribe, !mine.text.isEmpty, let text = await scribe.text(), !text.isEmpty { return text }
         return mine.text
     }
 

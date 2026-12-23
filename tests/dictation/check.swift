@@ -55,6 +55,7 @@ final class Tape: @unchecked Sendable {
         App.source = AudioSource(start: { tape.start($0, $1) }, stop: { tape.stop($0) })
         let app = App()
         while !app.ready { try? await Task.sleep(for: .milliseconds(50)) }
+        while app.ears.scribe?.start("en", onHeard: { _ in }) == nil { try? await Task.sleep(for: .milliseconds(50)) }
         var good = true
         // file, selected text, names on screen, what must come out, or must not after a !
         for line in try! String(contentsOfFile: args[2], encoding: .utf8).split(separator: "\n") {

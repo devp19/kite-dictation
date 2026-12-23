@@ -5,6 +5,7 @@ mod engine;
 mod list;
 mod mend;
 mod model;
+mod scribe;
 pub mod session;
 pub mod terms;
 pub mod text;
@@ -13,9 +14,12 @@ mod tidy;
 use std::ffi::{CStr, c_char, c_void};
 use std::sync::Arc;
 
+use scribe::Scribe;
 use session::{Event, Session};
 
 type Callback = extern "C" fn(*mut c_void, u64, i32, *const c_char, usize, f64);
+
+type Heard = extern "C" fn(*mut c_void, u64, *const c_char, usize, bool);
 
 struct Context(*mut c_void);
 // SAFETY: the caller promises `ctx` may be used from the backend's threads.
@@ -75,6 +79,44 @@ pub unsafe extern "C" fn kite_write(s: &Session, spoken: *const c_char, selected
 #[unsafe(no_mangle)]
 pub extern "C" fn kite_cancel(s: &Session) {
     s.cancel();
+}
+
+/// # Safety
+/// `dir` is a valid C string; `ctx` outlives the scribe.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn kite_scribe_new(dir: *const c_char, cb: Heard, ctx: *mut c_void) -> *mut Scribe {
+    let (dir, ctx) = (unsafe { string(dir) }, Context(ctx));
+    let emit = move |take: u64, text: Option<&str>, end: bool| {
+        let ctx = &ctx;
+        cb(ctx.0, take, text.map_or(std::ptr::null(), |t| t.as_ptr().cast()), text.map_or(0, str::len), end);
+    };
+    Box::into_raw(Box::new(Scribe::new(dir.into(), Box::new(emit))))
+}
+
+/// # Safety
+/// `s` came from `kite_scribe_new` and is not used again.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn kite_scribe_free(s: *mut Scribe) {
+    drop(unsafe { Box::from_raw(s) });
+}
+
+/// # Safety
+/// `language` is a valid C string.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn kite_scribe_start(s: &Scribe, take: u64, language: *const c_char) -> bool {
+    s.start(take, &unsafe { string(language) })
+}
+
+/// # Safety
+/// `sound` points to `count` samples.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn kite_scribe_sound(s: &Scribe, sound: *const f32, count: usize) {
+    s.sound(unsafe { std::slice::from_raw_parts(sound, count) });
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn kite_scribe_finish(s: &Scribe) {
+    s.finish();
 }
 
 /// # Safety
