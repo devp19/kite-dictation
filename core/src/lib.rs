@@ -2,16 +2,19 @@
 
 mod alike;
 mod engine;
+mod fit;
+mod learn;
 mod list;
 mod mend;
 mod model;
-mod scribe;
+mod names;
+pub mod scribe;
 pub mod session;
 pub mod terms;
 pub mod text;
 mod tidy;
 
-use std::ffi::{CStr, c_char, c_void};
+use std::ffi::{CStr, CString, c_char, c_void};
 use std::sync::Arc;
 
 use scribe::Scribe;
@@ -108,6 +111,13 @@ pub unsafe extern "C" fn kite_scribe_start(s: &Scribe, take: u64, language: *con
 }
 
 /// # Safety
+/// `names`, one a line, is a valid C string.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn kite_scribe_names(s: &Scribe, take: u64, names: *const c_char) {
+    s.names(take, unsafe { string(names) }.lines().map(String::from).collect());
+}
+
+/// # Safety
 /// `sound` points to `count` samples.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn kite_scribe_sound(s: &Scribe, sound: *const f32, count: usize) {
@@ -124,4 +134,29 @@ pub extern "C" fn kite_scribe_finish(s: &Scribe) {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn kite_ordinary(word: *const c_char) -> bool {
     terms::ordinary(&unsafe { string(word) })
+}
+
+/// # Safety
+/// All strings are valid C strings.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn kite_fit(text: *const c_char, before: *const c_char, after: *const c_char) -> *mut c_char {
+    give(fit::fit(&unsafe { string(text) }, &unsafe { string(before) }, &unsafe { string(after) }))
+}
+
+/// # Safety
+/// All strings are valid C strings.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn kite_learn(typed: *const c_char, now: *const c_char) -> *mut c_char {
+    give(learn::learn(&unsafe { string(typed) }, &unsafe { string(now) }).join("\n"))
+}
+
+fn give(text: String) -> *mut c_char {
+    CString::new(text).unwrap_or_default().into_raw()
+}
+
+/// # Safety
+/// `text` came from here and is not used again.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn kite_text_free(text: *mut c_char) {
+    drop(unsafe { CString::from_raw(text) });
 }

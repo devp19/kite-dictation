@@ -8,6 +8,9 @@
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
+/// How far apart two sounds may be for `near`.
+const NEAR: f32 = 0.5;
+
 /// Everyday words, then less common ones, then rare ones, then names of people and places, with a blank line between.
 /// Made from SCOWL (see NOTICE) without the forms that `Lexicon::has` can work out.
 const WORDS: &str = include_str!("words.txt");
@@ -328,6 +331,44 @@ pub fn fix(spoken: &str, terms: &[&str], unsure: &[&str]) -> String {
     }
     out.push_str(&spoken[from..]);
     out
+}
+
+/// Something in the text that sounds a little like a term. Far too generous to be believed without another look.
+pub struct Near {
+    pub from: usize,
+    pub to: usize,
+    pub term: usize,
+    pub ending: &'static str,
+}
+
+/// The likeliest places for each term, the closest first.
+pub fn near(spoken: &str, terms: &[&str]) -> Vec<Near> {
+    let (words, terms) = (split(spoken, &[]), read_all(terms));
+    let mut found: Vec<(f32, Near)> = vec![];
+    for t in terms.iter().filter(|t| !t.ordinary) {
+        let mut best: Option<(f32, Near)> = None;
+        for at in 0..words.len() {
+            let (mut sounds, mut text) = (Vec::with_capacity(32), String::new());
+            for count in 1..=4.min(words.len() - at) {
+                let last = &words[at + count - 1];
+                if count > 1 && !words[at + count - 2].open {
+                    break;
+                }
+                sounds.extend(&last.sounds);
+                text.push_str(&last.plain);
+                let heard = Reading::new(sounds.clone());
+                for off in t.readings.iter().filter_map(|r| apart(&heard, r, NEAR)) {
+                    let score = off - 0.01 * sounds.len() as f32;
+                    if best.as_ref().is_none_or(|b| score < b.0) {
+                        best = Some((score, Near { from: words[at].start, to: last.end, term: t.index, ending: last.ending }));
+                    }
+                }
+            }
+        }
+        found.extend(best);
+    }
+    found.sort_by(|a, b| a.0.total_cmp(&b.0));
+    found.into_iter().map(|f| f.1).collect()
 }
 
 /// Is this an everyday English word, not a name? What is on screen and is not may be a term.

@@ -1,0 +1,253 @@
+diff --git a/src/arch/cohere_v2/cohere_v2.h b/src/arch/cohere_v2/cohere_v2.h
+index d171208..6367330 100644
+--- a/src/arch/cohere_v2/cohere_v2.h
++++ b/src/arch/cohere_v2/cohere_v2.h
+@@ -102,6 +102,11 @@ struct CohereV2Session final : public transcribe_session {
+     std::vector<float>                    mel_buf;
+     // Decoder caches, reused across runs / chunks (index = batch stream).
+     std::vector<std::unique_ptr<KvCache>> caches;
++    // What the last single run heard, for transcribe_again and transcribe_score.
++    std::vector<int32_t>                  heard_prompt;
++    std::vector<float>                    heard;
++    int                                   heard_frames = 0;
++    int                                   heard_cap    = 0;
+ 
+     CohereV2Session() = default;
+     ~CohereV2Session() override;
+diff --git a/src/arch/cohere_v2/model.cpp b/src/arch/cohere_v2/model.cpp
+index c4386b3..0f82159 100644
+--- a/src/arch/cohere_v2/model.cpp
++++ b/src/arch/cohere_v2/model.cpp
+@@ -6,6 +6,7 @@
+ // processing, cohere_asr feature extraction). See cohere_v2.h for the
+ // precision regime and docs/porting/families/cohere_v2.md for the family.
+ 
++#include "transcribe-phrase-boost.h"
+ #include "align.h"
+ #include "cohere_v2.h"
+ #include "decoder.h"
+@@ -821,7 +822,9 @@ struct StreamOut {
+ };
+ 
+ struct DecodeRequest {
+-    const std::vector<int32_t> * prompt    = nullptr;
++    const std::vector<int32_t> *    prompt = nullptr;
++    const transcribe::PhraseBoost * boost  = nullptr;  // single stream only
++    size_t                          most   = SIZE_MAX;  // tokens to generate
+     int                          cap       = 0;
+     ggml_type                    kv_type   = GGML_TYPE_F32;
+     DumpLevel                    dump      = DumpLevel::None;  // single stream only
+@@ -902,6 +905,23 @@ transcribe_status decode_streams(CohereV2Session *                    s,
+         return sgemm_split && n_tok < kSgemmMinRows && n_streams > 1;
+     };
+ 
++    // Terms: their bonus is added to a row of logits before its argmax. The
++    // model alone decides when it is done, or a term would keep it talking.
++    const bool         boosted = req.boost != nullptr && single;
++    int                state   = transcribe::PhraseBoost::root;
++    std::vector<float> row(boosted ? static_cast<size_t>(hp.vocab_size) : 0);
++    auto               pick = [&](ggml_tensor * logits, int r, int32_t plain) {
++        if (plain == eos) {
++            return plain;
++        }
++        ggml_backend_tensor_get(logits, row.data(), static_cast<size_t>(r) * row.size() * sizeof(float),
++                                row.size() * sizeof(float));
++        req.boost->apply(state, row.data(), hp.vocab_size, eos);
++        const auto t = static_cast<int32_t>(std::max_element(row.begin(), row.end()) - row.begin());
++        state        = req.boost->next(state, t);
++        return t;
++    };
++
+     // ---- prefill (step 0) ----
+     std::vector<int32_t> next(B, 0);
+     {
+@@ -934,6 +954,9 @@ transcribe_status decode_streams(CohereV2Session *                    s,
+             next[b]           = am[static_cast<size_t>(b) * P + (P - 1)];
+             streams[b].n_past = P;
+         }
++        if (boosted) {
++            next[0] = pick(dg.logits, P - 1, next[0]);
++        }
+     }
+ 
+     // ---- greedy steps ----
+@@ -1048,6 +1071,9 @@ transcribe_status decode_streams(CohereV2Session *                    s,
+         }
+         std::vector<int32_t> am(static_cast<size_t>(nb));
+         ggml_backend_tensor_get(dg.argmax, am.data(), 0, am.size() * sizeof(int32_t));
++        if (boosted) {
++            am[0] = pick(dg.logits, 0, am[0]);
++        }
+         std::vector<int> still;
+         for (int i = 0; i < nb; ++i) {
+             const int b = active[i];
+@@ -1058,7 +1084,7 @@ transcribe_status decode_streams(CohereV2Session *                    s,
+                 continue;
+             }
+             outs[b].generated.push_back(am[i]);
+-            if (cur_len >= req.cap) {
++            if (cur_len >= req.cap || outs[b].generated.size() >= req.most) {
+                 outs[b].truncated = true;
+                 continue;
+             }
+@@ -1307,6 +1333,12 @@ transcribe_status transcribe_one(CohereV2Session * s,
+         if (st == TRANSCRIBE_OK && rc.want_words()) {
+             align_piece(m, rc, enc, !long_form && dump >= DumpLevel::Light, pr);
+         }
++        if (!long_form) {
++            s->heard_prompt = rc.prompt;
++            s->heard_frames = enc.T_valid;
++            s->heard_cap    = rc.cap;
++            s->heard        = std::move(enc.enc_dec);
++        }
+         dec_us += ggml_time_us() - t_dec0;
+         if (long_form && dump != DumpLevel::None) {
+             transcribe::debug::pop_name_prefix();
+@@ -1368,6 +1400,7 @@ transcribe_status run(transcribe_session *          session,
+         return st;
+     }
+     s->clear_result();
++    s->heard.clear();
+     return transcribe_one(s, m, pcm, static_cast<size_t>(n_samples), rc, /*allow_dumps=*/true);
+ }
+ 
+@@ -1578,4 +1611,102 @@ extern const Arch arch = {
+     /* .accepts_ext_kind = */ nullptr,
+ };
+ 
++// ---------------------------------------------------------------------------
++// Second looks at what the last single run heard (at most one piece)
++// ---------------------------------------------------------------------------
++
++// Decodes it once more with `terms` favoured. The caller checks what changed.
++// `most` caps the tokens: with a strong bonus the decoder may repeat itself.
++transcribe_status again(CohereV2Session * s, const char * const * terms, int n, float first, float more, int most, std::string & out) {
++    auto * m = static_cast<CohereV2Model *>(s->model);
++    if (s->heard.empty()) {
++        return TRANSCRIBE_ERR_INVALID_ARG;
++    }
++    std::vector<std::vector<int32_t>> phrases;
++    for (int i = 0; i < n; ++i) {
++        phrases.push_back(m->text.encode(terms[i]));
++    }
++    transcribe::PhraseBoost boost;
++    boost.build(phrases, more, first);
++    Encoded enc;
++    enc.enc_dec = s->heard;
++    enc.T_valid = s->heard_frames;
++    std::vector<StreamOut> outs;
++    DecodeRequest          dr;
++    dr.prompt  = &s->heard_prompt;
++    dr.boost   = &boost;
++    dr.cap     = s->heard_cap;
++    dr.most    = static_cast<size_t>(most);
++    dr.kv_type = (s->kv_type == TRANSCRIBE_KV_TYPE_F16) ? GGML_TYPE_F16 : GGML_TYPE_F32;
++    const auto st = decode_streams(s, m, { &enc }, dr, outs);
++    if (st == TRANSCRIBE_OK) {
++        out = m->text.decode(outs[0].generated.data(), outs[0].generated.size());
++    }
++    return st;
++}
++
++// log P(text and its end | sound) of each text.
++transcribe_status score(CohereV2Session * s, const char * const * texts, int n, float * out) {
++    auto *          m  = static_cast<CohereV2Model *>(s->model);
++    const HParams & hp = m->hparams;
++    if (s->heard.empty() || s->caches.empty() || !s->caches[0]) {
++        return TRANSCRIBE_ERR_INVALID_ARG;
++    }
++    if (const auto st = ensure_sched(s, m); st != TRANSCRIBE_OK) {
++        return st;
++    }
++    const size_t V = static_cast<size_t>(hp.vocab_size);
++    const int    P = static_cast<int>(s->heard_prompt.size());
++    for (int i = 0; i < n; ++i) {
++        std::vector<int32_t> toks = s->heard_prompt;
++        const auto           ids  = m->text.encode(texts[i]);
++        toks.insert(toks.end(), ids.begin(), ids.end());
++        const int N = static_cast<int>(toks.size());
++        if (N >= s->caches[0]->n_ctx) {
++            return TRANSCRIBE_ERR_INVALID_ARG;
++        }
++        // Cache 0 still holds the sound (cross K/V) of that run.
++        std::vector<DecStream> streams(1);
++        streams[0].cache  = s->caches[0].get();
++        streams[0].n_past = 0;
++        DecodeOptions opt;
++        opt.n_tok = N;
++        if (const auto st = new_compute_ctx(s, 65536, 16384); st != TRANSCRIBE_OK) {
++            return st;
++        }
++        DecodeGraph dg = build_decode_graph(s->compute_ctx, m->weights, hp, streams, opt);
++        if (const auto st = alloc_and_compute(
++                s, dg.graph, [&]() { fill_decode_inputs(dg, hp, streams, N, toks); }, "score");
++            st != TRANSCRIBE_OK) {
++            return st;
++        }
++        std::vector<float> logits(V * static_cast<size_t>(N - P + 1));
++        ggml_backend_tensor_get(dg.logits, logits.data(), V * static_cast<size_t>(P - 1) * sizeof(float),
++                                logits.size() * sizeof(float));
++        double sum = 0;
++        for (int r = P - 1; r < N; ++r) {
++            const float * l   = logits.data() + static_cast<size_t>(r - P + 1) * V;
++            const float   top = *std::max_element(l, l + V);
++            double        all = 0;
++            for (size_t k = 0; k < V; ++k) {
++                all += std::exp(static_cast<double>(l[k] - top));
++            }
++            sum += l[r + 1 < N ? toks[r + 1] : hp.eos_id] - top - std::log(all);
++        }
++        out[i] = static_cast<float>(sum);
++    }
++    return TRANSCRIBE_OK;
++}
++
+ }  // namespace transcribe::cohere_v2
++
++// Not in transcribe.h. Only for sessions of a cohere_v2 model, right after transcribe_run.
++extern "C" char * transcribe_again(transcribe_session * s, const char * const * terms, int n, float first, float more, int most) {
++    std::string text;
++    auto *      me = static_cast<transcribe::cohere_v2::CohereV2Session *>(s);
++    return transcribe::cohere_v2::again(me, terms, n, first, more, most, text) == TRANSCRIBE_OK ? strdup(text.c_str()) : nullptr;
++}
++
++extern "C" bool transcribe_score(transcribe_session * s, const char * const * texts, int n, float * out) {
++    return transcribe::cohere_v2::score(static_cast<transcribe::cohere_v2::CohereV2Session *>(s), texts, n, out) == TRANSCRIBE_OK;
++}
+diff --git a/src/transcribe-phrase-boost.cpp b/src/transcribe-phrase-boost.cpp
+index c173365..2a47379 100644
+--- a/src/transcribe-phrase-boost.cpp
++++ b/src/transcribe-phrase-boost.cpp
+@@ -22,7 +22,7 @@ int PhraseBoost::child(int state, int32_t token) const {
+     return (it != c.end() && it->first == token) ? it->second : -1;
+ }
+ 
+-void PhraseBoost::build(const std::vector<std::vector<int32_t>> & phrases, float score) {
++void PhraseBoost::build(const std::vector<std::vector<int32_t>> & phrases, float score, float first) {
+     nodes_.assign(1, Node{});
+     edges_.clear();
+     score_ = score;
+@@ -39,7 +39,7 @@ void PhraseBoost::build(const std::vector<std::vector<int32_t>> & phrases, float
+             if (next < 0) {
+                 next = static_cast<int>(nodes_.size());
+                 Node node;
+-                node.earned = nodes_[static_cast<size_t>(state)].earned + (state == root ? 0.0f : score);
++                node.earned = nodes_[static_cast<size_t>(state)].earned + (state == root ? first : score);
+                 nodes_.push_back(node);
+                 end.push_back(false);
+                 auto & c = nodes_[static_cast<size_t>(state)].children;
+diff --git a/src/transcribe-phrase-boost.h b/src/transcribe-phrase-boost.h
+index 3759117..3d823d7 100644
+--- a/src/transcribe-phrase-boost.h
++++ b/src/transcribe-phrase-boost.h
+@@ -33,7 +33,9 @@ class PhraseBoost {
+     // a term's first one: the first piece is often a short, common word start,
+     // and a bonus there rewrites ordinary words. A term is completed once the
+     // model has begun it, and nothing is started for it.
+-    void build(const std::vector<std::vector<int32_t>> & phrases, float score);
++    // `first` is the bonus of a term's first token, for callers that check
++    // afterwards what the terms changed.
++    void build(const std::vector<std::vector<int32_t>> & phrases, float score, float first = 0.0f);
+ 
+     bool empty() const { return nodes_.size() <= 1; }
+ 

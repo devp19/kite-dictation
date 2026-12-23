@@ -12,7 +12,7 @@ import ServiceManagement
     private let shade = CALayer(), card = Flipped(), body = Flipped()
     private let back = Backdrop(frame: CGRect(x: 0, y: 0, width: width, height: 900)), cloud = Cloud(frame: CGRect(x: 0, y: 0, width: width, height: 170))
     private let title = Sky.label("", Sky.round(22, .bold), Sky.ink), text = Sky.label("", .systemFont(ofSize: 13.5), Sky.soft)
-    private var missing: [Permissions] = []
+    private var missing: [Permissions] = [], naming = false
     private var link: CADisplayLink?, last = 0.0, checked = 0.0
 
     init(_ menu: Menu) {
@@ -39,6 +39,7 @@ import ServiceManagement
         body.subviews.forEach { $0.removeFromSuperview() }
         missing = Permissions.allCases.filter { !Welcome.has($0) }
         greet()
+        if naming { return names() }
         var y: CGFloat = 188
         func add(_ view: NSView, _ height: CGFloat, gap: CGFloat = 14) {
             view.frame = CGRect(x: Self.side, y: y, width: Self.wide, height: height)
@@ -84,6 +85,10 @@ import ServiceManagement
         ]
         add(Plate(switches.map { Plate.Row(whole: $0) }), Plate.height(switches.count))
 
+        let known = Names.own, edit = Pill("Edit", .block, size: 12.5)
+        edit.setAccessibilityLabel("Edit the names I know")
+        edit.pressed = { [weak self] in self?.turn(true) }
+        var rows = [Plate.Row("Names I know", note: known.isEmpty ? "Teach me the hard ones" : known.prefix(8).joined(separator: ", "), edit)]
         if !owner.last.isEmpty {
             let copy = Pill("Copy", .block, size: 12.5), words = owner.last
             copy.setAccessibilityLabel("Copy last dictation")
@@ -93,8 +98,9 @@ import ServiceManagement
                 copy?.title = "Copied"
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) { copy?.title = "Copy" }
             }
-            add(Plate([Plate.Row(words.replacing("\n", with: " "), note: "Last dictation", copy)]), 56)
+            rows.append(Plate.Row(words.replacing("\n", with: " "), note: "Last dictation", copy))
         }
+        add(Plate(rows), CGFloat(rows.count) * 47 + 6)
 
         let quit = Pill("Quit", .block, size: 12.5)
         quit.pressed = { NSApp.terminate(nil) }
@@ -105,8 +111,27 @@ import ServiceManagement
         let foot = Sky.label("Kite \(version)\nEverything stays on this Mac", .systemFont(ofSize: 11), Sky.soft, centred: false)
         foot.frame = CGRect(x: Self.side, y: y + 2, width: 200, height: 30)
         body.addSubview(foot)
-        y += 32 + 20
+        size(y + 32 + 20)
+    }
 
+    /// The page with the names, in place of everything else.
+    private func names() {
+        let page = NamesPage(width: Self.width, side: Self.side)
+        page.setFrameOrigin(CGPoint(x: 0, y: 194))
+        page.onChange = { [weak self] in self?.build(); self?.cloud.cheer() }
+        page.onDone = { [weak self] in self?.turn(false) }
+        body.addSubview(page)
+        size(page.frame.maxY + 20)
+        page.focus()
+    }
+
+    private func turn(_ naming: Bool) {
+        self.naming = naming
+        build()
+        cloud.nudge()
+    }
+
+    private func size(_ y: CGFloat) {
         let size = CGSize(width: Self.width, height: y), box = CGRect(origin: CGPoint(x: Self.margin, y: Self.margin), size: size)
         card.frame = box
         body.frame = CGRect(origin: .zero, size: size)
@@ -123,8 +148,13 @@ import ServiceManagement
     /// Only the words under her, which change while the model is on its way.
     func greet() {
         let needed = missing.contains { $0 != .screen }
-        title.stringValue = needed ? "I need a hand" : owner.status == nil ? "Ready when you are" : "Almost there"
-        text.stringValue = needed ? "Allow this, and I’m all yours." : owner.status ?? "Hold \(Keys.key.title), talk, let go."
+        if naming {
+            title.stringValue = "Names I know"
+            text.stringValue = "I listen for these, and spell them like this."
+        } else {
+            title.stringValue = needed ? "I need a hand" : owner.status == nil ? "Ready when you are" : "Almost there"
+            text.stringValue = needed ? "Allow this, and I’m all yours." : owner.status ?? "Hold \(Keys.key.title), talk, let go."
+        }
         title.frame = CGRect(x: 12, y: 126, width: Self.width - 24, height: 28)
         text.frame = CGRect(x: Self.side, y: 154, width: Self.wide, height: 34)
     }
@@ -172,7 +202,7 @@ import ServiceManagement
 }
 
 /// A light sheet with rows on it.
-@MainActor private final class Plate: Flipped {
+@MainActor final class Plate: Flipped {
     @MainActor struct Row {
         var name = "", note: String?, control: Press
         init(_ name: String, note: String?, _ control: Pill) { (self.name, self.note, self.control) = (name, note, control) }

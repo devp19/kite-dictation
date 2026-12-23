@@ -6,6 +6,8 @@ final class Scribe: @unchecked Sendable {
 
     private var raw: OpaquePointer?
     @MainActor private var take: UInt64 = 0, onHeard: (@MainActor (String) -> Void)?
+    /// Names that may be said in this recording, the likeliest first. They may come before it starts, or while it runs.
+    @MainActor var names: [String] = [] { didSet { if names != oldValue { tell() } } }
     @MainActor private var end: AsyncStream<String?>.Continuation?, ending: AsyncStream<String?>?
 
     /// Fetches its model if it is not there yet, without a word.
@@ -22,8 +24,11 @@ final class Scribe: @unchecked Sendable {
         take += 1
         self.onHeard = onHeard
         (ending, end) = AsyncStream<String?>.makeStream()
-        return kite_scribe_start(raw, take, language) ? self : nil
+        let ready = kite_scribe_start(raw, take, language)
+        tell()
+        return ready ? self : nil
     }
+    @MainActor private func tell() { if !names.isEmpty { kite_scribe_names(raw, take, names.joined(separator: "\n")) } }
 
     func sound(_ buffer: AVAudioPCMBuffer) {
         guard let samples = buffer.floatChannelData?[0], buffer.frameLength > 0 else { return }

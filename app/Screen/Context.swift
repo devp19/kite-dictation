@@ -13,31 +13,69 @@ enum Context {
     ]
     private static let most = 300
 
-    /// Names, products, handles and rare words in the front window, those near the cursor first, after the user's own `words`.
+    /// Names, products, handles and rare words in the front window, those near the cursor first, after the ones they taught her.
     /// Accessibility gets `limit`. Only an app that says next to nothing there is read from its picture, which takes longer.
     static func terms(within limit: Duration = .milliseconds(150)) async -> [String] {
-        let own = UserDefaults.standard.stringArray(forKey: "words") ?? []
+        let own = Names.own
         guard let app = NSWorkspace.shared.frontmostApplication, app.processIdentifier != getpid(),
               !secret.contains(app.bundleIdentifier ?? ""), !IsSecureEventInputEnabled() else { return own }
         return await terms(in: app.processIdentifier, called: app.localizedName, own: own, within: limit)
     }
 
     static func terms(in pid: pid_t, called name: String?, own: [String] = [], within limit: Duration = .milliseconds(150), wake: Bool = true) async -> [String] {
-        let page = WindowText()
-        if AXIsProcessTrusted() {
-            let (done, signal) = AsyncStream<Void>.makeStream()
-            let end = ContinuousClock.now + limit
-            DispatchQueue.global(qos: .userInitiated).async { page.read(pid, until: end, wake: wake); signal.finish() }
-            let timer = Task { try await Task.sleep(until: end); signal.finish() }   // an app that hangs must not hold us up
-            for await _ in done {}
-            timer.cancel()
-        }
+        let page = await read(pid, within: limit, wake: wake)
         if page.isSecret { return own }
         var lines = page.lines
         if page.saysLittle { lines += await Eyes.read(windowOf: pid) }
         if let name { lines.append(name) }
         let known = Set(own.map { $0.lowercased() })
-        return own + pick(lines).filter { !known.contains($0.lowercased()) }.prefix(most)
+        // Only the first hundred are listened for: a long list of their own must not leave out what is on screen.
+        return Array(own.prefix(50)) + pick(lines).filter { !known.contains($0.lowercased()) }.prefix(most) + own.dropFirst(50)
+    }
+
+    /// The names in the other windows they can see now, those on top first: the page next to the letter they are writing.
+    /// Read through Accessibility alone, after the front window, while they talk.
+    static func beside(_ known: [String]) async -> [String] {
+        guard AXIsProcessTrusted(), let front = NSWorkspace.shared.frontmostApplication, !secret.contains(front.bundleIdentifier ?? ""), !IsSecureEventInputEnabled() else { return [] }
+        let all = (CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []).compactMap { w -> (pid_t, CGRect)? in
+            guard w[kCGWindowLayer as String] as? Int == 0, w[kCGWindowAlpha as String] as? Double ?? 1 > 0, let pid = w[kCGWindowOwnerPID as String] as? pid_t,
+                  let b = w[kCGWindowBounds as String] as? NSDictionary, let r = CGRect(dictionaryRepresentation: b) else { return nil }
+            return (pid, r)
+        }
+        var lines: [String] = []
+        for pid in visible(all).filter({ $0 != front.processIdentifier && $0 != getpid() && !secret.contains(NSRunningApplication(processIdentifier: $0)?.bundleIdentifier ?? "") }).prefix(3) {
+            let page = await read(pid, within: .milliseconds(150), wake: false)
+            if !page.isSecret { lines += page.lines }
+        }
+        let known = Set(known.map { $0.lowercased() })
+        return Array(pick(lines).filter { !known.contains($0.lowercased()) }.prefix(max(0, most - known.count)))
+    }
+
+    /// Whose windows can be seen, of `all` from the front to the back. One that only peeks out from under others does not count.
+    static func visible(_ all: [(pid: pid_t, frame: CGRect)]) -> [pid_t] {
+        var seen: [pid_t] = []
+        for (i, window) in all.enumerated() where !seen.contains(window.pid) && window.frame.width > 200 && window.frame.height > 150 {
+            let f = window.frame, parts: [CGFloat] = [1 / 6, 3 / 6, 5 / 6]
+            var free = 0
+            for x in parts { for y in parts {
+                let point = CGPoint(x: f.minX + f.width * x, y: f.minY + f.height * y)
+                if !all[..<i].contains(where: { $0.frame.contains(point) }) { free += 1 }
+            } }
+            if free > 2 { seen.append(window.pid) }
+        }
+        return seen
+    }
+
+    private static func read(_ pid: pid_t, within limit: Duration, wake: Bool) async -> WindowText {
+        let page = WindowText()
+        guard AXIsProcessTrusted() else { return page }
+        let (done, signal) = AsyncStream<Void>.makeStream()
+        let end = ContinuousClock.now + limit
+        DispatchQueue.global(qos: .userInitiated).async { page.read(pid, until: end, wake: wake); signal.finish() }
+        let timer = Task { try await Task.sleep(until: end); signal.finish() }   // an app that hangs must not hold us up
+        for await _ in done {}
+        timer.cancel()
+        return page
     }
 
     // MARK: Which words are names?

@@ -14,7 +14,8 @@ Then the tests of what you touched. None of them uses your microphone, speakers 
 |---|---|
 | Tidying, corrections, rewriting | `tests/writing/run.sh <model folder>` |
 | Spelling of names | `tests/spelling/run.sh all` |
-| Reading the screen | `tests/screen/run.sh` |
+| Names checked by ear | `cargo run --release --example names <speech model file> <list>`: writes down recordings with names on screen, see core/examples/names.rs |
+| Reading the screen and the cursor, learning | `tests/screen/run.sh` |
 | Listening, typing | `tests/platform/run.sh` |
 | Moving into Applications, updates | `tests/home/run.sh`, `tests/update/run.sh` |
 | The welcome | `tests/welcome/run.sh <folder for pictures>` |

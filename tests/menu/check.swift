@@ -59,6 +59,33 @@ import AppKit
         check(!Update.wanted, "so is looking for updates")
         check(button("Copy last dictation", menu) == nil, "nothing to copy yet")
         await save(menu, "\(look)-2-ready")
+
+        button("Edit the names I know", menu)?.performClick(nil)
+        await wait(0.4)
+        check(says("Names I know", menu) && says("Fix a name", menu), "a page of its own for the names")
+        await save(menu, "\(look)-5-no-names")
+        for name in ["  Siobhán ", "Joaquín\nMbeki", "Siobhán", "siobhán", "x"] {
+            all(NSTextField.self, menu.window?.contentView).first { $0.isEditable }?.stringValue = name
+            button("Add", menu)?.performClick(nil)
+            await wait(0.4)
+        }
+        check(Names.own == ["siobhán", "Joaquín Mbeki"], "adds names, each once: \(Names.own)")
+        for name in ["Supabase", "Grok Bot", "Wojciech Szczęsny", "Kubernetes", "Tadhg", "Nguyễn", "kubectl", "Saoirse", "Caoimhe"] { Names.add(name) }
+        button("Learn when I fix a name", menu)?.performClick(nil)
+        await wait(0.4)
+        check(!Names.learning, "she can be told not to learn")
+        button("Forget Joaquín Mbeki", menu)?.performClick(nil)
+        await wait(0.4)
+        check(!Names.own.contains("Joaquín Mbeki") && button("Forget Joaquín Mbeki", menu) == nil && button("Forget Tadhg", menu) != nil, "one press takes a name off")
+        await save(menu, "\(look)-6-names")
+        for i in 0..<60 { Names.add("Name number \(i)") }
+        button("Forget Tadhg", menu)?.performClick(nil)
+        await wait(0.4)
+        check(menu.window!.frame.height < 676 + 60, "many names scroll, \(Int(menu.window!.frame.height)) points")
+        await save(menu, "\(look)-7-many")
+        button("Done", menu)?.performClick(nil)
+        await wait(0.4)
+        check(says("Hold right ⌥", menu) && says("Name number 59", menu), "and back")
         menu.close()
         await wait(0.3)
         check(menu.window == nil, "closes")

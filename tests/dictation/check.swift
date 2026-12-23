@@ -5,13 +5,15 @@ import AppKit
 @MainActor enum Hands {
     static var selected = "", typed: [String] = []
     static func selectedText() async -> String? { selected.isEmpty ? nil : selected }
-    static func insert(_ text: String) async throws { typed.append(text) }
+    static func insert(_ text: String) async throws -> String { typed.append(text); return text }
+    static func corrections(of _: String, _: @MainActor ([String]) -> Void) async {}
 }
 
 /// Stands in for app/Screen/Context.swift: what is on the pretend screen.
 @MainActor enum Context {
     static var names: [String] = []
     static func terms() async -> [String] { names }
+    static func beside(_: [String]) async -> [String] { [] }
 }
 
 /// Plays a recording as if it were the microphone.
