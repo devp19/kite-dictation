@@ -1,11 +1,12 @@
 import AppKit
-import ServiceManagement
 
-/// The menu bar item: status, keys, permissions, quit.
-@MainActor final class Menu: NSObject, NSMenuDelegate {
-    var status = "Starting…", onHelp: ((Permissions) -> Void)?
+/// The cloud in the menu bar. A click brings out her panel: the key, the switches, the last dictation, quit.
+@MainActor final class Menu: NSObject, NSWindowDelegate {
+    /// What she is busy with before she can take dictation. Nil when she can.
+    var status: String? = "Starting…" { didSet { if (status == nil) != (oldValue == nil) { card?.build() } else { card?.greet() } } }
     /// The newer version there is, and what to do when they want it.
-    var update: String?, onUpdate: (() -> Void)?
+    var update: String? { didSet { if update != oldValue { card?.build() } } }
+    var onUpdate: (() -> Void)?, onHelp: ((Permissions) -> Void)?
     /// The last thing she typed, in case it went to the wrong place. Kept in memory only.
     var last = ""
     /// Whether to show what was heard while they talk.
@@ -13,13 +14,20 @@ import ServiceManagement
         get { UserDefaults.standard.object(forKey: "words") as? Bool ?? true }
         set { UserDefaults.standard.set(newValue, forKey: "words") }
     }
-    private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    /// The tests look at the panel where nobody sees it, and put nothing in the menu bar.
+    static var offScreen = false
+
+    private(set) var window: NSPanel?
+    private var card: MenuCard? { window?.contentView as? MenuCard }
+    private let item = offScreen ? nil : NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    private var clicks: Any?
 
     override init() {
         super.init()
-        item.button?.image = Self.glyph
-        item.menu = NSMenu()
-        item.menu?.delegate = self
+        guard let button = item?.button else { return }
+        button.image = Self.glyph
+        (button.target, button.action) = (self, #selector(clicked))
+        button.sendAction(on: [.leftMouseDown, .rightMouseDown])
     }
 
     /// Kite's silhouette, tinted by the menu bar.
@@ -38,40 +46,79 @@ import ServiceManagement
         return image
     }()
 
-    func menuNeedsUpdate(_ menu: NSMenu) {
-        menu.removeAllItems()
-        menu.addItem(withTitle: status, action: nil, keyEquivalent: "")
-        if let update { add("Update Kite to \(update)", to: menu) { [weak self] in self?.onUpdate?() } }
-        for permission in Permissions.allCases where !permission.granted {
-            add("Allow \(permission.title)…", to: menu) { [weak self] in self?.onHelp?(permission) }
-        }
-        menu.addItem(.separator())
-        for key in Keys.Key.allCases {
-            add("Hold \(key.title) to talk", to: menu) { UserDefaults.standard.set(key.rawValue, forKey: "dictateKey") }.state = Keys.key == key ? .on : .off
-        }
-        menu.addItem(.separator())
-        if !last.isEmpty {
-            add("Copy last dictation", to: menu) { [last] in
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(last, forType: .string)
+    // MARK: Coming and going
+
+    @objc private func clicked() {
+        guard window == nil else { Sound.shut.play(); return close() }
+        Sound.open.play()
+        open()
+    }
+
+    func open() {
+        guard window == nil else { return }
+        let panel = Sheet(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        (panel.isOpaque, panel.backgroundColor, panel.hasShadow, panel.isReleasedWhenClosed) = (false, .clear, false, false)
+        (panel.level, panel.collectionBehavior) = (.popUpMenu, [.canJoinAllSpaces, .fullScreenAuxiliary, .transient])
+        panel.title = "Kite"
+        panel.delegate = self
+        panel.contentView = MenuCard(self)
+        window = panel
+        card?.build()
+        panel.makeKeyAndOrderFront(nil)
+        card?.unfold(from: icon.midX - panel.frame.minX)
+        light(true)
+        clicks = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in MainActor.assumeIsolated { self?.left() } }
+    }
+
+    func close() {
+        guard let panel = window else { return }
+        window = nil
+        clicks.map(NSEvent.removeMonitor)
+        clicks = nil
+        light(false)
+        panel.delegate = nil
+        panel.orderOut(nil)    // at once: the keyboard goes back to the app below
+    }
+
+    /// A click on the icon itself is `clicked`; anything else elsewhere puts the panel away.
+    private func left() { if !Self.offScreen, !icon.contains(NSEvent.mouseLocation) { close() } }
+    func windowDidResignKey(_: Notification) { left() }
+
+    /// AppKit takes the light off again when the mouse button comes up.
+    private func light(_ on: Bool) { DispatchQueue.main.async { [weak self] in self?.item?.button?.highlight(on) } }
+
+    // MARK: Where
+
+    private var icon: CGRect {
+        if let frame = item?.button?.window?.frame, NSScreen.screens.contains(where: { $0.frame.intersects(frame) }) { return frame }
+        let screen = NSScreen.main?.frame ?? .zero    // no room for it beside the notch
+        return CGRect(x: screen.maxX - 200, y: screen.maxY - 24, width: 24, height: 24)
+    }
+
+    /// Hangs the panel under the icon, inside the screen.
+    func place(_ size: CGSize) {
+        guard let window else { return }
+        let icon = icon, screen = NSScreen.screens.first { $0.frame.intersects(icon) }, room = screen?.visibleFrame ?? .zero, edge = MenuCard.margin
+        let x = min(max(icon.midX - size.width / 2, room.minX - edge + 8), room.maxX + edge - 8 - size.width), top = min(icon.minY, room.maxY) - 6 + edge
+        window.setFrame(CGRect(x: Self.offScreen ? (NSScreen.screens.map(\.frame.minX).min() ?? 0) + 1 - size.width : x, y: top - size.height, width: size.width, height: size.height), display: true)
+    }
+
+    private final class Sheet: NSPanel {
+        override var canBecomeKey: Bool { true }
+        override func cancelOperation(_: Any?) { (delegate as? Menu)?.close() }
+        override func performKeyEquivalent(with event: NSEvent) -> Bool {
+            if super.performKeyEquivalent(with: event) { return true }
+            guard event.modifierFlags.intersection(.deviceIndependentFlagsMask).subtracting(.capsLock) == .command else { return false }
+            switch event.charactersIgnoringModifiers {
+            case "q": NSApp.terminate(nil)
+            case "w": cancelOperation(nil)
+            default: return false
             }
+            return true
         }
-        add("Show words while I talk", to: menu) { Self.words.toggle() }.state = Self.words ? .on : .off
-        let login = SMAppService.mainApp, on = login.status == .enabled
-        add("Open at login", to: menu) { try? on ? login.unregister() : login.register() }.state = on ? .on : .off
-        add("Look for updates", to: menu) { Update.wanted.toggle() }.state = Update.wanted ? .on : .off
-        menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit Kite", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        /// The shadow may hang over the edge of the screen.
+        override func constrainFrameRect(_ frame: NSRect, to _: NSScreen?) -> NSRect { frame }
     }
-
-    @discardableResult private func add(_ title: String, to menu: NSMenu, _ run: @escaping () -> Void) -> NSMenuItem {
-        let item = menu.addItem(withTitle: title, action: #selector(fire), keyEquivalent: "")
-        item.target = self
-        item.representedObject = run
-        return item
-    }
-
-    @objc private func fire(_ sender: NSMenuItem) { (sender.representedObject as? () -> Void)?() }
 }
 
 extension Permissions {

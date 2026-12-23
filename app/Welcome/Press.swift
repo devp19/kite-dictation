@@ -34,6 +34,10 @@ import AppKit
     func paint(_ r: CGRect, _ depth: CGFloat) {}
     var radius: CGFloat { 14 }
     var sparks: Bool { true }
+    var sounds: (down: Sound, up: Sound) { (.down, .up) }
+    var lag: Double { 0.09 }
+    /// What else moves; returns whether it still does.
+    func step(_ dt: Double) -> Bool { false }
 
     override var isFlipped: Bool { true }
     override func draw(_: NSRect) {
@@ -71,23 +75,23 @@ import AppKit
     }
 
     /// Late enough that the block is seen coming up.
-    private func act() { DispatchQueue.main.asyncAfter(deadline: .now() + 0.09) { [weak self] in self?.pressed?() } }
+    private func act() { DispatchQueue.main.asyncAfter(deadline: .now() + lag) { [weak self] in self?.pressed?() } }
 
     private func push() {
         (held, pushedAt, spark) = (true, CACurrentMediaTime(), 0)
-        if !silent { Sound.down.play() }
+        if !silent { sounds.down.play() }
         NSHapticFeedbackManager.defaultPerformer.perform(.levelChange, performanceTime: .now)
         move()
     }
 
     private func release() {
         held = false
-        if !silent { Sound.up.play() }
+        if !silent { sounds.up.play() }
         move()
     }
 
-    private func move() {
-        guard !Motion.reduced, window != nil else { (depth, spark) = (held ? 1 : 0, 1); needsDisplay = true; return }
+    func move() {
+        guard !Motion.reduced, window != nil else { _ = step(1); (depth, spark) = (held ? 1 : 0, 1); needsDisplay = true; return }
         guard link == nil else { return }
         last = CACurrentMediaTime()
         link = displayLink(target: self, selector: #selector(tick))
@@ -104,7 +108,8 @@ import AppKit
             depth += speed * dt / 4
         }
         spark = min(spark + dt / 0.32, 1)
-        if abs(depth - (down ? 1 : 0)) < 0.004, abs(speed) < 0.05, spark == 1 {
+        let going = step(dt)
+        if !going, abs(depth - (down ? 1 : 0)) < 0.004, abs(speed) < 0.05, spark == 1 {
             (depth, speed) = (down ? 1 : 0, 0)
             link?.invalidate()
             link = nil

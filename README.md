@@ -24,7 +24,7 @@ nothing you say leaves your Mac.
 - **Names come out right**: say "grock bot" with Grok Bot on screen and she writes Grok Bot.
 - **Rewrite**: select text, hold the key and say "make this friendlier", "turn this into a list", "translate this to French".
 - **Say the punctuation** if you like: "new line", "question mark", "scratch that".
-- **Esc** drops it. The key can be changed in the menu bar, and the words she shows while you talk can be switched off there.
+- **Esc** drops it. Click the cloud in the menu bar for everything else: another key, the live words on or off, your last dictation.
 
 ## Install
 
@@ -40,7 +40,7 @@ curl -fsSL https://github.com/devp19/kite-dictation/releases/latest/download/ins
 open her there. She is not signed with an Apple developer certificate, so macOS stops a copy from a browser the first time: press Done, then
 Open Anyway in System Settings, under Privacy & Security. [The site](https://heykite.vercel.app/#get) shows each click.
 
-When there is a newer version, Kite says so and updates herself from her menu. Your settings and permissions stay.
+When there is a newer version, Kite says so and updates herself from her panel in the menu bar. Your settings and permissions stay.
 
 On first launch she fetches her language model (1 GB, once) and asks for **Microphone** and **Accessibility**. **Screen Recording** is optional and
 only helps with names in apps that tell Accessibility nothing.
@@ -77,7 +77,7 @@ It has not been measured on an 8 GB Mac yet. If you have one, please [open an is
 ## What stays on your Mac
 
 Everything. Kite uses the network for two things: once to fetch the model from Hugging Face, and when she starts and once a day to ask GitHub
-which version is the newest. That sends nothing but the request itself, and "Look for updates" in the menu switches it off. macOS may fetch
+which version is the newest. That sends nothing but the request itself, and "Look for updates" in her panel switches it off. macOS may fetch
 its own speech files for your language.
 
 She keeps the model in `~/Library/Application Support/Kite` and your settings, and no recordings, no transcripts and no screen contents. She skips password fields and the well-known password managers (the list is in `app/Screen/Context.swift`).
@@ -89,7 +89,7 @@ To remove her: `rm -rf /Applications/Kite.app ~/Library/Application\ Support/Kit
 ## The code
 
     app/         the Mac app, Swift and AppKit, no packages
-      App/         start, menu, the key, the bridge to the backend
+      App/         start, the panel in the menu bar, the key, the bridge to the backend
       Speech/      microphone and speech recognition
       Screen/      names in the front window, typing at the cursor
       Overlay/     the cloud, the pill, the live words
