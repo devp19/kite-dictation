@@ -2,7 +2,7 @@ import AppKit
 import Carbon
 import CoreGraphics
 
-/// The key you hold to talk, watched with a listen-only event tap.
+/// The key you hold to talk, or tap twice to talk with your hands free, watched with a listen-only event tap.
 /// Key codes are compared and dropped: nothing typed is ever stored or logged.
 @MainActor final class Keys {
     /// The raw value is what UserDefaults holds under "dictateKey".
@@ -31,12 +31,26 @@ import CoreGraphics
     /// The hold turned out to be a shortcut such as right-Command+C. No onUp follows.
     var onCancel: (() -> Void)?
     var onEscape: (() -> Void)?
+    /// Tapped twice: it goes on without the key, until onUp after one more tap.
+    var onFree: (() -> Void)?
 
     private var tap: CFMachPort?
     private var held: Key?
+    private(set) var isFree = false
+    private var since = 0.0, deafUntil = 0.0             // when it went down, and until when it is not listened to
+    private var second = false, waiting: Timer?          // whether this press came right after a tap, or may still come
+    private static let short = 0.3, between = 0.4        // seconds: a tap, and the time to the next one
+    private var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
     private var watchdog: Timer?
 
     static var key: Key { UserDefaults.standard.string(forKey: "dictateKey").flatMap(Key.init) ?? .rightCommand }
+
+    /// Pressed alone, fn also opens emoji or switches the language, unless Settings, Keyboard says Do Nothing.
+    static var fnDoesMore: () -> Bool = {
+        let place = "com.apple.HIToolbox" as CFString
+        CFPreferencesAppSynchronize(place)
+        return CFPreferencesCopyAppValue("AppleFnUsageType" as CFString, place) as? Int != 0
+    }
 
     static var trusted: () -> Bool = { AXIsProcessTrusted() }    // the tests replace it
     /// Accessibility is on and the keys stay hidden all the same. The welcome window puts that right.
@@ -87,19 +101,21 @@ import CoreGraphics
         case .flagsChanged:
             if let held {
                 if code != held.code { cancel() }
-                else if flags.rawValue & held.bit == 0 { end(); onUp?() }
+                else if flags.rawValue & held.bit == 0 { released() }
             } else if code == Self.key.code {
                 let key = Self.key
                 let all: CGEventFlags = [.maskShift, .maskControl, .maskAlternate, .maskCommand, .maskSecondaryFn]
                 // With another modifier already down this is a shortcut, not us.
-                guard flags.rawValue & key.bit != 0, flags.intersection(all) == key.family else { return }
-                held = key
+                guard flags.rawValue & key.bit != 0, flags.intersection(all) == key.family, now > deafUntil else { return }
+                (held, since) = (key, now)
                 // Secure input can swallow the key-up; never leave the microphone open. Otherwise the key-up always comes, and
                 // asking macOS instead would cut a hold short: it may call a key up that is still down.
                 watchdog = .scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
                     if IsSecureEventInputEnabled() { MainActor.assumeIsolated { self?.releaseIfMissed() } }
                 }
-                onDown?()
+                second = waiting != nil
+                stopWaiting()
+                if !isFree, !second { onDown?() }
             }
         case .keyDown:
             cancel()
@@ -111,14 +127,46 @@ import CoreGraphics
     private func releaseIfMissed() {
         // Ask about the modifier, not the key: macOS reports the right-hand keys as up even while they are held.
         guard let held, !CGEventSource.flagsState(.combinedSessionState).contains(held.family) else { return }
-        end()
-        onUp?()
+        released()
     }
 
-    private func cancel() {
-        guard held != nil else { return }
+    private func released() {
+        let tapped = now - since < Self.short
         end()
-        onCancel?()
+        if isFree {
+            isFree = false
+            deafUntil = now + 0.6    // twice to end it, out of habit, must not start another one
+            onUp?()
+        } else if !tapped {
+            onUp?()
+        } else if second {
+            isFree = true
+            onFree?()
+        } else {
+            waiting = .scheduledTimer(withTimeInterval: Self.between, repeats: false) { [weak self] _ in
+                MainActor.assumeIsolated { self?.waiting = nil; self?.onUp?() }
+            }
+        }
+    }
+
+    /// Another key came with it, or right after a tap: a shortcut, or typing. With their hands free they may do both.
+    private func cancel() {
+        guard held != nil || waiting != nil else { return }
+        end()
+        stopWaiting()
+        if !isFree { onCancel?() }
+    }
+
+    /// Forgets what is under way, because it ended some other way.
+    func drop() {
+        isFree = false
+        end()
+        stopWaiting()
+    }
+
+    private func stopWaiting() {
+        waiting?.invalidate()
+        waiting = nil
     }
 
     private func end() {

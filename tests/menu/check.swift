@@ -1,7 +1,7 @@
 import AppKit
 
 @main @MainActor enum Check {
-    static var allowed = Set(Permissions.allCases), bad = 0
+    static var allowed = Set(Permissions.allCases), bad = 0, emoji = true
     static let folder = CommandLine.arguments[1], store = UserDefaults.standard
 
     static func main() {
@@ -11,6 +11,7 @@ import AppKit
         if ProcessInfo.processInfo.environment["REDUCE"] != nil { Motion.reduced = true }
         (Menu.offScreen, Sound.muted) = (true, true)
         Welcome.has = { allowed.contains($0) }
+        Keys.fnDoesMore = { emoji }
         Task {
             for dark in [false, true] {
                 app.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
@@ -45,6 +46,21 @@ import AppKit
         menu.status = nil
         check(says("Hold right ⌘", menu), "then how to talk")
 
+        button("globe", menu)?.performClick(nil)
+        await wait(0.6)
+        var asked = 0
+        menu.onKeyboard = { asked += 1 }
+        check(says("fn may open emoji", menu), "with fn she says what macOS does with it")
+        await save(menu, "\(look)-8-fn")
+        emoji = false
+        await wait(0.8)
+        check(!says("fn may open emoji", menu), "put right in Settings: gone")
+        emoji = true
+        await wait(0.8)
+        button("Open Keyboard settings", menu)?.performClick(nil)
+        await wait(0.4)
+        check(asked == 1 && menu.window == nil, "Fix leads there")
+        menu.open()
         button("right option", menu)?.performClick(nil)
         await wait(0.6)
         check(Keys.key == .rightOption && says("Hold right ⌥", menu), "a key is picked with one press")

@@ -66,10 +66,15 @@ final class Tape: @unchecked Sendable {
             UserDefaults.standard.register(defaults: ["words": !f[0].hasSuffix("list.aiff")])    // one of them with the words hidden
             (Hands.selected, Hands.typed, Context.names) = (f[1], [], f[2].split(separator: "|").map(String.init))
             app.began()
+            if f[0].hasSuffix("free.aiff") {
+                app.listenOn()
+                if app.stage.label?.contains("when you’re done") != true { good = false; print("  FAIL ", "doesn’t say how to end it") }
+            }
             try? await Task.sleep(for: .seconds(tape.seconds + 0.2))
             var shown = app.stage.presence.wantsCaption
             let up = ContinuousClock.now
             app.ended()
+            if app.stage.label != nil { good = false; print("  FAIL ", "still says how to end it") }
             while Hands.typed.isEmpty, ContinuousClock.now - up < .seconds(20) {
                 try? await Task.sleep(for: .milliseconds(5))
                 shown = shown || app.stage.presence.wantsCaption

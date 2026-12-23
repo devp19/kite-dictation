@@ -45,7 +45,8 @@ listened for: with 500 it finds fewer.
 
 ## Swift
 
-    Keys.swift      the key: onDown, onUp, onCancel (it was a shortcut), onEscape
+    Keys.swift      the key: onDown, onUp, onCancel (it was a shortcut), onFree (tapped twice: she listens on until one more tap), onEscape.
+                    A tap is under 0.3 s, and 0.4 s is left for the second one. Hands free, other keys and shortcuts change nothing
     Ears.swift      start(onText:, onHeard:, onLevel:), stop() -> String, unsure: words Apple may have misheard
     Scribe.swift    the second pair of ears: the bridge to scribe.rs
     Context.swift   terms(): the names in the front window, through Accessibility, at most 150 ms. beside(): those in the other windows they see

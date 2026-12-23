@@ -6,7 +6,7 @@ import AppKit
     var status: String? = "Starting…" { didSet { if (status == nil) != (oldValue == nil) { card?.build() } else { card?.greet() } } }
     /// The newer version there is, and what to do when they want it.
     var update: String? { didSet { if update != oldValue { card?.build() } } }
-    var onUpdate: (() -> Void)?, onHelp: ((Permissions) -> Void)?
+    var onUpdate: (() -> Void)?, onKeyboard: (() -> Void)?, onHelp: ((Permissions) -> Void)?
     /// The last thing she typed, in case it went to the wrong place. Kept in memory only.
     var last = ""
     /// Whether to show what was heard while they talk.
