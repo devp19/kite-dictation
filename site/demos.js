@@ -22,6 +22,20 @@ const make = (tag, text, name = "") => Object.assign(document.createElement(tag)
 for (const a of $$("[data-source]")) Object.assign(a, { href: source, hidden: false });
 $(".command code").textContent = install;
 
+/** GitHub counts every download. The disk image and the Terminal command are people getting her; Kite.zip is also her own updates. */
+async function tally() {
+  const releases = await fetch(`https://api.github.com/repos/${source.split(".com/")[1]}/releases?per_page=100`).then((r) => r.ok ? r.json() : []);
+  const count = releases.flatMap((r) => r.assets).filter((a) => a.name === "Kite.dmg" || a.name === "install.sh").reduce((sum, a) => sum + a.download_count, 0);
+  if (count) Object.assign($("#tally"), { textContent: `${count.toLocaleString("en")} ${count === 1 ? "download" : "downloads"} so far`, hidden: false });
+}
+new IntersectionObserver(([seen], watch) => { if (seen.isIntersecting) { watch.disconnect(); tally().catch(() => {}); } }, { rootMargin: "100%" }).observe($("#get"));
+
+const film = $("#film video"), play = $("#play");
+film.controls = play.hidden = false;
+play.addEventListener("click", () => { film.controls = true; film.play(); film.focus(); });
+film.addEventListener("play", () => { play.hidden = true; });
+film.addEventListener("ended", () => { play.hidden = false; play.firstChild.textContent = "Play it again"; });
+
 // MARK: One script at a time, and it can be stopped at any moment
 
 class Stopped extends Error {}

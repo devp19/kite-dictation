@@ -100,7 +100,7 @@ html:not(.js) :is(#sky, .carry, .lid, #sound) { display: none; }
 .bar { position: absolute; inset: 10px 0 auto; z-index: 13; display: flex; justify-content: space-between; align-items: flex-start; padding: 6px var(--side) 0; font-size: 15px; font-weight: 500; line-height: 40px; }
 .bar > div { display: flex; gap: 26px; } .bar a:not(.press) { text-decoration: none; }
 .bar .name { font: 700 20px/40px var(--round); letter-spacing: -.02em; }
-.bar .link:hover, footer .links a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.bar .mark { display: flex; align-items: center; gap: 7px; } .bar .mark:hover, .bar .link:hover, footer .links a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
 
 /* Every scene of the story fills the window and stays put while it plays. */
 .pinned { position: sticky; top: 0; height: 100svh; min-height: 540px; display: grid; justify-items: center; text-align: center; padding: 0 var(--side); }
@@ -205,6 +205,13 @@ html:not(.js) .perch { background: url(kite.webp) center / contain no-repeat; }
 .asks { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 10px; }
 #rewrite .slot { width: clamp(72px, 11.5svh, 108px); }
 
+/* The film */
+#film { max-width: 1240px; margin: 0 auto; padding: 12svh var(--side) 0; text-align: center; }
+#film h2 { font-size: clamp(40px, 6vw, 92px); } #film .perch { position: absolute; right: 7%; bottom: calc(100% - 1.4vw); width: clamp(76px, 12vw, 150px); }
+#film figure { position: relative; max-width: 122svh; margin: clamp(40px, 6svh, 64px) auto 22px; } #film video { display: block; width: 100%; height: auto; border-radius: clamp(16px, 2.4vw, 32px); background: #a9d7ff; box-shadow: 0 30px 80px #0a144638; }
+#play { position: absolute; right: 5%; bottom: 9%; white-space: nowrap; font: 700 clamp(17px, 1.7vw, 22px)/1.2 var(--round); --d: 11px; --r: 18px; } #play .cap { padding: 17px 28px 18px; } @media (max-width: 600px) { #play { --d: 7px; --r: 13px; font-size: 14px; } #play .cap { padding: 9px 14px 10px; } }
+#film .under { margin: 0 auto; }
+
 /* 5. Numbers you can play with */
 #facts { max-width: 1320px; margin: 0 auto; padding: clamp(90px, 13svh, 170px) var(--side) 0; }
 #facts > h2 { font-size: clamp(40px, 6vw, 92px); text-align: center; }
@@ -251,6 +258,7 @@ td a, .intro a, footer p a, .offer a { text-underline-offset: 3px; text-decorati
 #get .perch { width: clamp(96px, 13.5svh, 150px); } #get .says { min-height: 24px; }
 #get h2 { font-size: clamp(46px, min(7.4vw, 10.5svh), 108px); }
 .offer { margin-top: 18px; z-index: 1; } .offer > p { margin: 10px auto 0; max-width: 36em; font-size: 15px; line-height: 1.45; color: var(--soft); } .offer .press.small { margin: 4px 0 0 6px; vertical-align: middle; }
+.offer > .open { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; } .open a { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
 .board { position: absolute; top: 45svh; left: 50%; --wide: min(88vw, 136svh); width: var(--wide); aspect-ratio: var(--ratio, 1.73); margin-left: calc(var(--wide) * -.54); background: url(mac/keys-up.webp) center / 100% 100% no-repeat; cursor: pointer; touch-action: pan-y; }
 .board i { position: absolute; inset: 0; pointer-events: none; } .pressed { background: url(mac/keys-down.webp) center / 100% 100% no-repeat; }
 .pressed::after { content: ""; position: absolute; inset: 0; background: #6d9dff; mix-blend-mode: screen; opacity: .4; }
@@ -278,7 +286,8 @@ footer .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-right: 60p
   .stage [data-words=names] { place-self: start center; width: auto; text-align: center; padding: clamp(56px, 9svh, 96px) var(--side) 0; --ink: inherit; --soft: inherit; color: inherit; } [data-words=names] p { margin-inline: auto; } [data-words=names] .fine { display: none; } [data-on=names] .heard { color: var(--soft); }
   .fact, .fact:nth-of-type(2), #questions { grid-template-columns: minmax(0, 1fr); } .fact { min-height: 0; padding: 60px 0; gap: 44px; } .fact:nth-of-type(2) .toy { order: 0; } #questions .head { text-align: center; } #questions .perch { margin: 0 auto; } .ask-window { height: min(62svh, 560px); }
 }
-@media (max-width: 860px) { .bar .link { display: none; } }
+@media (max-width: 1080px) { .bar [href="#compare"] { display: none; } }
+@media (max-width: 860px) { .bar .link { display: none; } } @media (max-width: 600px) { .bar .mark { display: none; } }
 @media (max-width: 760px) {
   body { font-size: 17px; }
   .hero h1 { font-size: clamp(40px, 13vw, 96px); }

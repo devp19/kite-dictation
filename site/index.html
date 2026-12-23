@@ -58,6 +58,7 @@
   <symbol id="i-bubbles" viewBox="0 0 24 24"><path d="M4 5.500h10.500v8H9l-3 2.700v-2.700H4zM17.500 9.500H20v8h-2v2.700l-3-2.700h-4v-1.500"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 17c1.500-1.500 1.500-3 1.500-6a5.500 5.500 0 0 1 11 0c0 3 0 4.500 1.500 6zM10 20h4"/></symbol>
   <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.500"/><path d="M15.500 8.500V13c0 3 4.500 3 4.500-1a8 8 0 1 0-3.500 6.600"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1C5.9225 1 1 5.9225 1 12C1 16.8675 4.14875 20.9787 8.52125 22.4362C9.07125 22.5325 9.2775 22.2025 9.2775 21.9137C9.2775 21.6525 9.26375 20.7862 9.26375 19.865C6.5 20.3737 5.785 19.1912 5.565 18.5725C5.44125 18.2562 4.905 17.28 4.4375 17.0187C4.0525 16.8125 3.5025 16.3037 4.42375 16.29C5.29 16.2762 5.90875 17.0875 6.115 17.4175C7.105 19.0812 8.68625 18.6137 9.31875 18.325C9.415 17.61 9.70375 17.1287 10.02 16.8537C7.5725 16.5787 5.015 15.63 5.015 11.4225C5.015 10.2262 5.44125 9.23625 6.1425 8.46625C6.0325 8.19125 5.6475 7.06375 6.2525 5.55125C6.2525 5.55125 7.17375 5.2625 9.2775 6.67875C10.1575 6.43125 11.0925 6.3075 12.0275 6.3075C12.9625 6.3075 13.8975 6.43125 14.7775 6.67875C16.8813 5.24875 17.8025 5.55125 17.8025 5.55125C18.4075 7.06375 18.0225 8.19125 17.9125 8.46625C18.6138 9.23625 19.04 10.2125 19.04 11.4225C19.04 15.6437 16.4688 16.5787 14.0213 16.8537C14.42 17.1975 14.7638 17.8575 14.7638 18.8887C14.7638 20.36 14.75 21.5425 14.75 21.9137C14.75 22.2025 14.9563 22.5462 15.5063 22.4362C19.8513 20.9787 23 16.8537 23 12C23 5.9225 18.0775 1 12 1Z"/></symbol>
 </svg>
 
 <!-- Behind everything: one sky. In front of it: one Kite and one key, which travel from scene to scene. story.js moves them. -->
@@ -65,8 +66,8 @@
 <div class="lid" aria-hidden="true"><span class="notch"></span></div>
 
 <nav class="bar" aria-label="Main">
-  <div><a class="name" href="#top">Kite</a><a class="link" href="#story">Story</a><a class="link" href="#private">Privacy</a></div>
-  <div><a class="link" href="#compare">Compare</a><a class="link" href="#questions">Questions</a><a class="press small" href="#get"><span class="cap">Get Kite</span></a></div>
+  <div><a class="name" href="#top">Kite</a><a class="link" href="#story">Story</a><a class="link" href="#film">Film</a><a class="link" href="#private">Privacy</a></div>
+  <div><a class="link" href="#compare">Compare</a><a class="link" href="#questions">Questions</a><a class="mark" href="https://github.com/devp19/kite-dictation"><svg width="20" height="20" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a class="press small" href="#get"><span class="cap">Get Kite</span></a></div>
 </nav>
 
 <div class="carry" id="carry-kite"><button type="button" id="kite" aria-label="Poke Kite"><canvas class="kite"></canvas></button></div>
@@ -260,6 +261,16 @@
   </div>
 </section>
 
+<section id="film" data-scene="film" data-sky="clear">
+  <h2>The short film.</h2>
+  <figure>
+    <i class="perch" aria-hidden="true"></i>
+    <video src="film.mp4" poster="film.webp" width="1920" height="1080" preload="none" controls playsinline aria-label="Kite knocks the wrong words out of a spoken sentence, types into Mail and Slack, and pulls out the internet cable"></video>
+    <button type="button" class="press blue" id="play" data-sound="own" hidden><span class="cap">Play, 38 seconds</span></button>
+  </figure>
+  <p class="under">Made from this page’s own windows and the app’s own cloud. Music: <a href="https://archive.org/details/freepd">“Inventing Flight” by Bryan Teoh</a>, public domain.</p>
+</section>
+
 <section id="facts" data-scene="numbers" data-sky="noon">
   <h2>What to expect.</h2>
   <div class="fact">
@@ -306,7 +317,7 @@
     <div><dt>Does right ⌘ still work for shortcuts?</dt><dd>Yes. Press another key with it and she takes it as a shortcut. You can also give her a different key in the menu bar.</dd></div>
     <div><dt>Which languages?</dt><dd>She listens in your Mac’s language when Apple’s speech recognition supports it, and in English otherwise. We’ve only tested the tidying in English.</dd></div>
     <div><dt>Can I use her at work?</dt><dd>Usually. Kite’s own code is under the MIT licence, which allows it. The model that tidies your text comes from Liquid AI under its LFM licence, which doesn’t allow commercial use by organisations with 10 million US dollars or more in yearly revenue. If yours is one of those, ask Liquid AI first.</dd></div>
-    <div><dt>When does she go online?</dt><dd>To install her, and once for about 1 GB of model. macOS may also fetch its own speech files for your language. This page doesn’t track you either.</dd></div>
+    <div><dt>When does she go online?</dt><dd>To install her, and once for about 1 GB of model. macOS may also fetch its own speech files for your language. This page doesn’t track you either. It only asks GitHub how often she’s been downloaded.</dd></div>
     <div><dt>Will she send things for me?</dt><dd>No. She types where your cursor is. Pressing Send is up to you.</dd></div>
     <div><dt>Why does macOS stop her the first time?</dt><dd>Because Kite isn’t registered with Apple, which costs money every year. You allow her once in System Settings, under Privacy &amp; Security, with Open Anyway.</dd></div>
     <div><dt>Are the demos on this page real?</dt><dd>They’re scripted. The words are written in advance, the Mac is a picture with web pages for windows, and the page can’t hear you. The cloud is the real one, drawn by the same code as in the app.</dd></div>
@@ -375,11 +386,12 @@
     <p class="says"></p>
     <h2>Now you talk.</h2>
     <div class="offer">
-      <a class="press blue bar-key" id="soon" href="Kite.dmg" download><span class="cap">Download for Mac</span></a>
+      <a class="press blue bar-key" id="soon" href="https://github.com/devp19/kite-dictation/releases/latest/download/Kite.dmg"><span class="cap">Download for Mac</span></a>
       <p>macOS stops her once. I’ll show you each click. <button type="button" class="press small" id="steps"><span class="cap">Show the steps</span></button></p>
       <noscript><p>Drag Kite into Applications and open her. Press Done, then Open Anyway in System Settings, under Privacy &amp; Security.</p></noscript>
       <p>Or paste a command in Terminal, and it won’t. <button type="button" class="press small" id="copy"><span class="cap"><span>Copy the command</span></span></button></p>
       <p class="command"><code></code></p>
+      <p class="open"><a href="https://github.com/devp19/kite-dictation"><svg width="18" height="18" aria-hidden="true"><use href="#i-github"/></svg>Open source on GitHub</a><span id="tally" hidden></span></p>
     </div>
     <div class="board" role="img" aria-label="A MacBook keyboard. It follows the keys you press on yours. Right Command is lit."><i class="glow"></i></div>
   </div>
@@ -398,7 +410,7 @@
 <footer data-scene="end" data-sky="night">
   <i class="perch" aria-hidden="true"></i>
   <div><p><b>Kite</b></p><p>Code under the MIT licence. She listens with Apple’s speech recognition and tidies up with LFM3-VL by Liquid AI, which has <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/main/LICENSE">its own licence</a>. An independent project, not affiliated with either. Mac, MacBook, Messages and Xcode are trademarks of Apple Inc., and Slack is one of Slack Technologies.</p></div>
-  <p class="links"><a href="#story">Story</a><a href="#names">Names</a><a href="#private">Privacy</a><a href="#compare">Compare</a><a href="#questions">Questions</a><a href="#get">Get Kite</a><a data-source hidden>Source</a></p>
+  <p class="links"><a href="#story">Story</a><a href="#names">Names</a><a href="#private">Privacy</a><a href="#compare">Compare</a><a href="#questions">Questions</a><a href="#get">Get Kite</a><a data-source hidden>GitHub</a></p>
 </footer>
 <dialog id="install" aria-label="Getting Kite running">
   <div class="guide">
