@@ -163,7 +163,7 @@ import AppKit
         case .hello:
             Page("Hi, I’m Kite", "Hold a key, talk, let go.\nYour words land where your cursor is, neat and tidy.", action: "Let’s go")
         case .microphone:
-            Page("May I hear you?", "I listen only while you hold the key.\nWhat you say never leaves this Mac.", Figure(.voice), action: "Turn on the microphone")
+            Page("May I hear you?", "I listen only when you ask me to, with a key.\nWhat you say never leaves this Mac.", Figure(.voice), action: "Turn on the microphone")
         case .accessibility where clearing:
             Page("One thing in the way", "An older Kite left an entry in macOS that hides your key from me.\nI’ll clear it, restart and come right back.", Figure(.typing), action: "Clear it and restart")
         case .accessibility:
@@ -327,7 +327,7 @@ import AppKit
     private func celebrate(_ trial: Trial) {
         trial.landed = true
         page.title.stringValue = "You did it!"
-        page.text.stringValue = "This works wherever you can type. Hold \(keyName) and talk."
+        page.text.stringValue = "This works wherever you can type.\nFor longer thoughts, tap \(keyName) twice, and once when you’re done."
         page.primary.isHidden = false
         page.secondary.isHidden = true
         scene.cheer(big: true)

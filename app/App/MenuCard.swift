@@ -12,7 +12,7 @@ import ServiceManagement
     private let shade = CALayer(), card = Flipped(), body = Flipped()
     private let back = Backdrop(frame: CGRect(x: 0, y: 0, width: width, height: 900)), cloud = Cloud(frame: CGRect(x: 0, y: 0, width: width, height: 170))
     private let title = Sky.label("", Sky.round(22, .bold), Sky.ink), text = Sky.label("", .systemFont(ofSize: 13.5), Sky.soft)
-    private var missing: [Permissions] = [], naming = false
+    private var missing: [Permissions] = [], naming = false, emoji = false
     private var link: CADisplayLink?, last = 0.0, checked = 0.0
 
     init(_ menu: Menu) {
@@ -38,9 +38,10 @@ import ServiceManagement
     func build() {
         body.subviews.forEach { $0.removeFromSuperview() }
         missing = Permissions.allCases.filter { !Welcome.has($0) }
+        emoji = Self.opensEmoji
         greet()
         if naming { return names() }
-        var y: CGFloat = 188
+        var y: CGFloat = 198
         func add(_ view: NSView, _ height: CGFloat, gap: CGFloat = 14) {
             view.frame = CGRect(x: Self.side, y: y, width: Self.wide, height: height)
             body.addSubview(view)
@@ -54,16 +55,23 @@ import ServiceManagement
             body.addSubview(get)
             y += 46 + 16
         }
-        if !missing.isEmpty {
-            add(Plate(missing.map { p in
+        if !missing.isEmpty || emoji {
+            var rows = missing.map { p in
                 let allow = Pill("Allow", p == .screen ? .block : .primary, size: 12.5)
                 allow.setAccessibilityLabel("Allow \(p.title)")
                 allow.pressed = { [owner] in owner.onHelp?(p) }
                 return Plate.Row(p.title, note: p == .screen ? "Optional, for names" : nil, allow)
-            }), Plate.height(missing.count))
+            }
+            if emoji {
+                let fix = Pill("Fix", .primary, size: 12.5)
+                fix.setAccessibilityLabel("Open Keyboard settings")
+                fix.pressed = { [owner] in owner.close(); owner.onKeyboard?() }
+                rows.append(Plate.Row("fn may open emoji", note: "Set “Press 🌐 key” to Do Nothing", fix))
+            }
+            add(Plate(rows), Plate.height(rows.count))
         }
 
-        let heading = Sky.label("Hold to talk", Sky.round(13, .semibold), Sky.soft, centred: false)
+        let heading = Sky.label("Your key", Sky.round(13, .semibold), Sky.soft, centred: false)
         add(heading, 17, gap: 7)
         let keys = KeyRow(small: true) { _ in }
         keys.chosen = Keys.key
@@ -71,7 +79,7 @@ import ServiceManagement
             cap.pressed = { [weak self, weak keys] in
                 UserDefaults.standard.set(cap.key.rawValue, forKey: "dictateKey")
                 keys?.chosen = cap.key
-                self?.greet()
+                if self?.emoji == Self.opensEmoji { self?.greet() } else { self?.build() }
                 self?.cloud.nudge()
             }
         }
@@ -145,6 +153,8 @@ import ServiceManagement
         window?.recalculateKeyViewLoop()
     }
 
+    private static var opensEmoji: Bool { Keys.key == .fn && Keys.fnDoesMore() }
+
     /// Only the words under her, which change while the model is on its way.
     func greet() {
         let needed = missing.contains { $0 != .screen }
@@ -153,7 +163,7 @@ import ServiceManagement
             text.stringValue = "I listen for these, and spell them like this."
         } else {
             title.stringValue = needed ? "I need a hand" : owner.status == nil ? "Ready when you are" : "Almost there"
-            text.stringValue = needed ? "Allow this, and I’m all yours." : owner.status ?? "Hold \(Keys.key.title), talk, let go."
+            text.stringValue = needed ? "Allow this, and I’m all yours." : owner.status ?? "Hold \(Keys.key.title), talk, let go. Or tap it twice,\ntalk, and tap it once when you’re done."
         }
         title.frame = CGRect(x: 12, y: 126, width: Self.width - 24, height: 28)
         text.frame = CGRect(x: Self.side, y: 154, width: Self.wide, height: 34)
@@ -189,7 +199,7 @@ import ServiceManagement
         cloud.step(now, dt)
         guard now - checked > 0.5 else { return }
         checked = now
-        if missing != Permissions.allCases.filter({ !Welcome.has($0) }) { build(); cloud.cheer() }
+        if missing != Permissions.allCases.filter({ !Welcome.has($0) }) || emoji != Self.opensEmoji { build(); cloud.cheer() }
     }
 
     /// She likes to be poked.

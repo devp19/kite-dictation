@@ -1,6 +1,6 @@
 import AppKit
 
-/// Hold the key, talk, let go: what you meant is typed where your cursor is.
+/// Hold the key, talk, let go, or tap it twice, talk and tap once: what you meant is typed where your cursor is.
 @MainActor final class App: NSObject, NSApplicationDelegate {
     let stage = Stage()
     private let keys = Keys(), menu = Menu(), update = Update()
@@ -13,6 +13,8 @@ import AppKit
     private var reading = false
     private var terms: [String] = [] { didSet { ears.scribe?.names = terms } }    // the names on their screen
     private var learning: Task<Void, Never>?
+    private var spokeAt = ContinuousClock.now
+    private var awake: (any NSObjectProtocol)? { didSet { oldValue.map(ProcessInfo.processInfo.endActivity) } }
     private(set) var ready = false
     private var introduced = false
     private var welcome: Welcome?
@@ -25,13 +27,19 @@ import AppKit
         backend.onEvent = { [weak self] in self?.handle($0, $1) }
         keys.onDown = { [weak self] in self?.began() }
         keys.onUp = { [weak self] in self?.ended() }
+        keys.onFree = { [weak self] in self?.listenOn() }
         keys.onCancel = { [weak self] in self?.reset() }
         keys.onEscape = { [weak self] in self?.reset() }
-        stage.onStop = { [weak self] in self?.reset() }
+        // Minutes of talking are not thrown away by a click. Escape does that.
+        stage.onStop = { [weak self] in
+            guard let self else { return }
+            if keys.isFree { ended() } else { reset() }
+        }
     }
 
     func applicationDidFinishLaunching(_: Notification) {
         menu.onHelp = { [weak self] in self?.help($0) }
+        menu.onKeyboard = { NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.Keyboard-Settings.extension")!) }
         menu.onUpdate = { [weak self] in self?.renew() }
         update.onFound = { [weak self] in self?.found($0) }
         Task { await update.watch() }
@@ -40,7 +48,7 @@ import AppKit
             Task {
                 try? await Task.sleep(for: .seconds(2.2))
                 introduced = true
-                if stage.mode == .idle, hold == 0 { tell("Hold \(Keys.key.title) and talk") }
+                if stage.mode == .idle, hold == 0 { tell("Hold \(Keys.key.title) and talk, or tap it twice") }
             }
         }
         Task {
@@ -120,6 +128,7 @@ import AppKit
                 try await ears.start(
                     onText: { [weak self] in
                         guard let self, hold == mine else { return }
+                        spokeAt = .now
                         if Menu.words { stage.caption($0) }
                     },
                     onHeard: { [weak self] in
@@ -140,10 +149,28 @@ import AppKit
         }
     }
 
+    /// Tapped twice. She listens by herself until they tap once more, or have said nothing for five minutes.
+    func listenOn() {
+        guard stage.mode == .listening else { return keys.drop() }
+        let mine = hold
+        stage.label = "Tap \(Keys.key.title) when you’re done"
+        spokeAt = .now
+        // They walk about and touch nothing: the Mac must not fall asleep over it.
+        awake = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .idleDisplaySleepDisabled], reason: "Dictating")
+        Task {
+            while hold == mine, stage.mode == .listening {
+                if .now - spokeAt > .seconds(300) { return ended() }
+                try? await Task.sleep(for: .seconds(5))
+            }
+        }
+    }
+
     func ended() {
         guard stage.mode == .listening else { return }
         let mine = hold
-        stage.mode = .writing
+        keys.drop()
+        awake = nil
+        (stage.label, stage.mode) = (nil, .writing)
         Task {
             let spoken = await ears.stop(), selected = await selection?.value ?? ""
             for _ in 0..<20 where reading { try? await Task.sleep(for: .milliseconds(10)) }    // a slow screen must not hold the text up
@@ -223,6 +250,7 @@ import AppKit
     }
 
     private func reset() {
+        keys.drop()
         clear()
         Task { [ears] in _ = await ears.stop() }
     }
@@ -231,7 +259,7 @@ import AppKit
         hold += 1
         turn = 0
         backend.cancel()
-        (selection, reading, terms) = (nil, false, [])
+        (selection, reading, terms, awake) = (nil, false, [], nil)
         (stage.label, stage.mode) = (nil, .idle)
         stage.caption(nil)
     }

@@ -18,6 +18,7 @@ as you speak. When you let go she takes out the ums and the restarts and types t
 nothing you say leaves your Mac.
 
 - **Dictate**: hold right ⌘ and talk, for as long as you like.
+- **Hands free**: tap the key twice, walk around and think out loud, and tap it once when you are done. You can type and switch apps meanwhile. The text goes where your cursor is at the end.
 - **Change your mind**: "Let's meet Thursday, no wait, Friday" becomes "Let's meet Friday."
 - **Lists**: "number one, fix the login, number two, write the docs" becomes a numbered list. So do "first, second, third" and "bullet point".
 - **Words that sound the same**: she reads the whole sentence, so it is "Hi, Maya" and not "High, Maya".
@@ -26,7 +27,7 @@ nothing you say leaves your Mac.
 - **It fits in**: in the middle of a sentence there is no stray capital or full stop, and the spaces are right.
 - **Rewrite**: select text, hold the key and say "make this friendlier", "turn this into a list", "translate this to French".
 - **Say the punctuation** if you like: "new line", "question mark", "quote … unquote", "scratch that".
-- **Esc** drops it. Click the cloud in the menu bar for everything else: another key, the live words on or off, your last dictation.
+- **Esc** drops what you said. Click the cloud in the menu bar for everything else: another key, the live words on or off, your last dictation.
 
 ## Install
 
@@ -89,6 +90,8 @@ its own speech files for your language.
 
 She keeps the models in `~/Library/Application Support/Kite`, your settings and the names you taught her, and no recordings, no transcripts and no screen contents.
 What is on screen is used for that one dictation. To learn a name she looks at the field she typed into for half a minute; "Learn when I fix a name" in her panel switches that off. She skips password fields and the well-known password managers (the list is in `app/Screen/Context.swift`).
+
+She listens only while you hold the key, or between the two taps and the last one. Hands free, she stops by herself after five minutes without a word.
 
 If something goes wrong, `defaults write io.github.devp19.kite log -bool true` and reopen her: `~/Library/Logs/Kite.log` then says what she heard and typed.
 

@@ -88,16 +88,36 @@ import AppKit
         keys.onUp = { log.append("up") }
         keys.onCancel = { log.append("cancel") }
         keys.onEscape = { log.append("escape") }
-        let key = Keys.key, none = CGEventFlags()
-        let held = CGEventFlags(rawValue: key.family.rawValue | key.bit)
-        keys.handle(.flagsChanged, key.code, held, false)
-        keys.handle(.flagsChanged, key.code, none, false)
-        keys.handle(.flagsChanged, key.code, held, false)
-        keys.handle(.keyDown, 14, held, false)
-        keys.handle(.flagsChanged, key.code, none, false)
-        keys.handle(.flagsChanged, key.code, held.union(.maskShift), false)
-        keys.handle(.keyDown, 53, none, false)
-        expect(log == ["down", "up", "down", "cancel", "escape"], log.joined(separator: ", "))
+        keys.onFree = { log.append("free") }
+        let key = Keys.key, none = CGEventFlags(), held = CGEventFlags(rawValue: key.family.rawValue | key.bit)
+        func wait(_ s: Double) { RunLoop.main.run(until: .now + s) }
+        func press(_ s: Double) { keys.handle(.flagsChanged, key.code, held, false); wait(s); keys.handle(.flagsChanged, key.code, none, false) }
+        func type(_ code: CGKeyCode, _ flags: CGEventFlags = []) { keys.handle(.keyDown, code, flags, false) }
+        /// Runs it, waits until nothing more can come, and compares.
+        func check(_ what: String, _ wanted: [String], _ body: () -> Void) {
+            log = []
+            body()
+            wait(0.7)
+            expect(log == wanted, "\(what): \(log.joined(separator: ", "))")
+            keys.drop()
+        }
+        check("a hold", ["down", "up"]) { press(0.5) }
+        check("a shortcut", ["down", "cancel"]) { keys.handle(.flagsChanged, key.code, held, false); type(8, held); keys.handle(.flagsChanged, key.code, none, false) }
+        check("with shift it is a shortcut too", []) { keys.handle(.flagsChanged, key.code, held.union(.maskShift), false) }
+        check("Escape", ["escape"]) { type(53) }
+        check("one tap ends by itself", ["down", "up"]) { press(0.08) }
+        check("a tap, then typing", ["down", "cancel"]) { press(0.08); type(0) }
+        check("a tap, then a hold", ["down", "up"]) { press(0.08); wait(0.1); press(0.5) }
+        check("a tap, then a shortcut", ["down", "cancel"]) { press(0.08); wait(0.1); keys.handle(.flagsChanged, key.code, held, false); type(8, held); keys.handle(.flagsChanged, key.code, none, false) }
+        check("two taps and she listens on", ["down", "free"]) { press(0.08); wait(0.12); press(0.08) }
+        func free() { press(0.08); wait(0.12); press(0.08); wait(0.3) }
+        check("one more ends it", ["down", "free", "up"]) { free(); press(0.08) }
+        check("two more end it once", ["down", "free", "up"]) { free(); press(0.08); wait(0.12); press(0.08) }
+        check("typing and shortcuts do not", ["down", "free", "up"]) {
+            free(); type(0); keys.handle(.flagsChanged, key.code, held, false); type(8, held); keys.handle(.flagsChanged, key.code, none, false); wait(0.1); press(0.08)
+        }
+        check("Escape does, without a word", ["down", "free", "escape"]) { free(); type(53) }
+        check("after that a press is a new one", ["down", "free", "up", "down", "up"]) { free(); press(0.08); wait(0.8); press(0.5) }
         // macOS may call the key up while it is held. Only its own event ends the hold.
         for key in Keys.Key.allCases {
             log = []
