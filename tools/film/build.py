@@ -1,4 +1,4 @@
-"""Puts the film together from the site: same windows, same Kite. Usage: build.py <hyperframes project>"""
+"""Puts the film together from the site: same windows, same Kite. Usage: build.py <hyperframes project>, after page.mjs"""
 import pathlib, re, shutil, sys
 
 here = pathlib.Path(__file__).parent
@@ -24,7 +24,7 @@ train = block('<div data-window="train" hidden>').replace(" hidden", "")
 parts = {
     "macos.css": re.sub(r"transition:[^;}]*;?|animation:[^;}]*;?", "", (site / "macos.css").read_text()).replace("system-ui", '"Mac UI", system-ui'), "film.css": (here / "film.css").read_text(), "film.js": (here / "film.js").read_text(),
     "symbols": block('<svg class="defs"'), "mail": block('<div class="window compose front">'), "slack": block('<div class="window slack front">'),
-    "train": train, "menubar": block('<div class="menubar"').replace("<b>Mail</b>", "<b>Notes</b>").replace("8:40", "22:10"), "dock": block('<div class="dock"'),
+    "chat": block('<div class="window messages front">'), "code": block('<div class="window xcode front">'), "train": train, "menubar": block('<div class="menubar"').replace("<b>Mail</b>", "<b>Notes</b>").replace("8:40", "22:10"), "dock": block('<div class="dock"'),
     "vertex": kite.split("const vertex = `")[1].split("`;")[0], "fragment": kite.split("const fragment = `")[1].split("`;")[0],
 }
 html = re.sub(r"\{\{heard: (.+?)\}\}", heard, (here / "film.html").read_text())

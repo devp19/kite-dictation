@@ -11,7 +11,7 @@
 </p>
 </div>
 
-https://github.com/user-attachments/assets/dd308318-bc37-413c-89ac-5ec6e4e8761c
+https://github.com/user-attachments/assets/74f7b0f0-142b-44c7-b6ca-7cff10ef0891
 
 Kite is a small cloud that lives in your notch. When you hold the key she drops out, shows which app you are in and writes along
 as you speak. When you let go she takes out the ums and the restarts and types the rest. Free, open source, no account, and
