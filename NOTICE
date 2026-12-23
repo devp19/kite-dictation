@@ -5,12 +5,18 @@ LFM3-VL-2B by Liquid AI, https://huggingface.co/LiquidAI/LFM3-VL-2B
 LFM Open License 1.0, see licences/LFM-1.0.txt.
 It does not allow commercial use by organisations with 10 million US dollars or more in annual revenue. Kite downloads it on first launch.
 
+Cohere Transcribe 2.0 nano by Cohere Labs, https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano, Apache License 2.0, in the form
+https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf. Kite downloads it after the first model.
+
+transcribe.cpp by its authors, https://github.com/handy-computer/transcribe.cpp, MIT, with ggml, miniz and Silero VAD in it, all MIT,
+see licences/transcribe.cpp.txt.
+
 llama.cpp by Georgi Gerganov and contributors, https://github.com/ggml-org/llama.cpp, MIT, through
 llama-cpp-rs by utilityai, https://github.com/utilityai/llama-cpp-rs, MIT or Apache License 2.0.
 
 The list of everyday English words (core/src/words.txt) comes from SCOWL by Kevin Atkinson and others, http://wordlist.aspell.net, see licences/SCOWL.txt.
 
-Kite is not affiliated with or endorsed by Liquid AI.
+Kite is not affiliated with or endorsed by Liquid AI or Cohere.
 
 site/icons holds the icons of macOS apps and of Slack, shown on the home page to say where Kite types. They belong to Apple Inc.
 and Slack Technologies, and Kite's licence doesn't cover them. The pictures of the laptop are ours, made by tools/mac.

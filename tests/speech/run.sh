@@ -1,6 +1,7 @@
 #!/bin/sh
 # Plays recordings of people into Ears, never the microphone, and prints the word error rate per set.
 # tests/speech/run.sh <recordings dir> [speed, 20 by default; 1 for honest timing] [set,set] [clips per set]
+# With MODELS=<model folder>: as Kite types it. Without: what macOS hears, which is what shows while you talk.
 #
 # Needs uv, Xcode 26 command line tools and 1.5 GB of recordings, which are not part of Kite. In <recordings dir>:
 #   ls-clean/, ls-other/   test-clean.tar.gz and test-other.tar.gz from https://www.openslr.org/12, unpacked (CC BY 4.0)
@@ -15,6 +16,8 @@ python="uv run --quiet --no-project --python 3.12 --with pyarrow,soundfile,soxr,
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 [ -f "$from/sets/sets.jsonl" ] || $python tests/speech/make-sets.py "$from" "$from/sets"
-swiftc -O -swift-version 6 -parse-as-library -o "$out/play" tests/speech/play.swift app/Speech/Ears.swift app/Welcome/Permissions.swift
+cargo build --release -q -p kite-core --lib
+swiftc -O -swift-version 6 -parse-as-library -target arm64-apple-macos26.0 -import-objc-header app/kite.h -o "$out/play" tests/speech/play.swift app/Speech/*.swift app/Welcome/Permissions.swift \
+  target/release/libkite.a -lc++ -framework Accelerate -framework Metal -framework MetalKit -Xlinker -dead_strip
 "$out/play" "$from/sets/sets.jsonl" "${2:-20}" ${3:+"$3"} ${4:+"$4"} > "$out/ears.jsonl"
 $python tests/speech/score.py "$from/sets/sets.jsonl" "$out/ears.jsonl"

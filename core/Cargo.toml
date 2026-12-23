@@ -2,6 +2,7 @@
 name = "kite-core"
 version = "0.1.0"
 edition = "2024"
+build = "build.rs"
 license = "MIT"
 description = "Kite's backend: on-device model that turns speech into writing."
 

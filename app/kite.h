@@ -35,5 +35,25 @@ uint64_t kite_write(Kite *, const char *spoken, const char *selected, const char
 // Drop what is under way. No more events for earlier turns.
 void kite_cancel(Kite *);
 
+// Hears better than macOS, which only shows the words while they talk. Works by itself, next to a Kite.
+typedef struct KiteScribe KiteScribe;
+
+// Everything said so far, whenever there was a pause, and at the `end` all of it. NULL when it could not be written down.
+// Called on the scribe's thread; `text` is UTF-8, not NUL-terminated, valid only during the call.
+typedef void (*KiteHeard)(void *ctx, uint64_t take, const char *text, size_t len, bool end);
+
+// Fetches its model in the background if it has to.
+KiteScribe *kite_scribe_new(const char *model_dir, KiteHeard cb, void *ctx);
+void kite_scribe_free(KiteScribe *);
+
+// Key went down. `take` comes back with the text. `language` such as "en". False when it cannot help: no model yet, or a language it does not know.
+bool kite_scribe_start(KiteScribe *, uint64_t take, const char *language);
+
+// 16 kHz mono, as it comes in. Callable from any thread.
+void kite_scribe_sound(KiteScribe *, const float *sound, size_t count);
+
+// Key went up, and all sound is in. Answers with `end`.
+void kite_scribe_finish(KiteScribe *);
+
 // Is it an everyday English word? Callable from any thread.
 bool kite_ordinary(const char *word);

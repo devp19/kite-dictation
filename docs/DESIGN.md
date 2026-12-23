@@ -17,10 +17,22 @@ Nothing blocks the main thread for more than 2 ms.
     talking      words appear as they are recognised; every finished sentence is cleaned up already    <- while you are still talking
     key up       only the last sentence is left
 
+## Two pairs of ears
+
+Apple's recogniser shows words while they are being said, and gets one in nine wrong. Cohere Transcribe gets one in fifteen wrong on the
+same 770 recordings, and is slower to show anything. So both listen: Apple's words are what you see, Cohere's are what is typed. Kite writes
+ahead at every pause, so letting go leaves a fraction of a second of work. Apple's words are typed when the speech model is not there yet,
+fails, takes over 6 s, or doesn't know the language (it knows 14). When Apple heard nothing, nothing is typed: out of silence the speech
+model makes up a sentence.
+
+Its library brings its own copy of ggml, llama.cpp another. core/build.rs builds it as one object that shows only `speech_*`, so the two never meet.
+Both models give their memory back after 10 minutes without use, on Macs with 8 GB after 2.
+
 ## Swift
 
     Keys.swift      the key: onDown, onUp, onCancel (it was a shortcut), onEscape
-    Ears.swift      start(onText:, onLevel:), stop() -> String, unsure: words it may have misheard
+    Ears.swift      start(onText:, onHeard:, onLevel:), stop() -> String, unsure: words Apple may have misheard
+    Scribe.swift    the second pair of ears: the bridge to scribe.rs
     Context.swift   terms(): the names in the front window, through Accessibility, at most 150 ms
     Eyes.swift      reads a window's picture, only when Accessibility says next to nothing
     Hands.swift     selectedText(), insert(text): pastes, and puts the clipboard back
@@ -40,6 +52,8 @@ Nothing blocks the main thread for more than 2 ms.
                     to be about 50 times likelier. On 767 recordings of real speech it changed 2 words, and neither for the worse
     list.rs         "number one, …, number two, …" becomes a numbered list. Plain code
     text.rs         edit: is this about the selected text? Changes that need no model
+    scribe.rs       turns sound into text: writes ahead at pauses, settles long talk piece by piece. speech.c is all it uses of transcribe.cpp
+    model.rs        fetches both models once and checks them
     session.rs      one thread owns the model. Hear reads finished sentences ahead of time, Write does the rest
     engine.rs       llama.cpp. Each prompt is read once and snapshotted; every request starts from there
 

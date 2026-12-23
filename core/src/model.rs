@@ -1,5 +1,6 @@
 //! Finds the model, downloading and verifying it on first run.
 
+use std::ffi::{c_char, c_int, c_void};
 use std::fs::{self, OpenOptions};
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -18,6 +19,29 @@ struct File {
 }
 
 const WEIGHTS: File = File { from: MODEL, name: "LFM3-VL-2B-QAD-Q4_0.gguf", bytes: 1_049_615_648, sha256: "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6" };
+
+/// For scribe.rs. Four bits a weight: on 770 recordings as good as eight, at two thirds of the size.
+const SPEECH: File = File {
+    from: "https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf/resolve/e964315c3683c5c767418452ccce0819f455ac11",
+    name: "cohere-transcribe-2.0-nano-Q4_K_M.gguf",
+    bytes: 334_728_224,
+    sha256: "96685bb54510d43e6cd7c729d02931a232466721cc4de3cec5d5d4f3438bcf81",
+};
+
+/// Give the memory back after this long without use. Reloading takes well under a second, and small Macs need the room.
+pub fn idle() -> Duration {
+    unsafe extern "C" {
+        fn sysctlbyname(name: *const c_char, old: *mut c_void, size: *mut usize, new: *mut c_void, length: usize) -> c_int;
+    }
+    let (mut bytes, mut size) = (0u64, size_of::<u64>());
+    unsafe { sysctlbyname(c"hw.memsize".as_ptr(), (&raw mut bytes).cast(), &mut size, std::ptr::null_mut(), 0) };
+    Duration::from_secs(60 * if bytes <= 8 << 30 { 2 } else { 10 })
+}
+
+pub fn speech(dir: &Path, stop: impl Fn() -> bool) -> Result<PathBuf> {
+    fetch_one(dir, &SPEECH, |_| (), stop)?;
+    Ok(dir.join(SPEECH.name))
+}
 
 /// `stop` is asked a few times a second: quitting must not wait for a gigabyte.
 pub fn fetch(dir: &Path, progress: impl Fn(f64), stop: impl Fn() -> bool) -> Result<PathBuf> {

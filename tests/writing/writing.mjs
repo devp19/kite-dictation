@@ -432,6 +432,7 @@ export const spoken = [
   ["check", "scratch", "The hotel was fine. The food was awful. Scratch that last sentence. The staff were lovely.", "The hotel was fine. The staff were lovely."],
   ["check", "scratch", "I'd like to order a scratch that. Do you have any gift cards?", "Do you have any gift cards?"],
   ["check", "list", "On the menu, we have tomato soup, grilled fish, roasted peppers, and chocolate cake.", "On the menu we have tomato soup, grilled fish, roasted peppers, and chocolate cake."],
+  ["check", "list", "Bullet point milk bullet point tea bullet point bread", "Milk¶tea¶bread."],
   ["check", "list", "Bullet point, water the plants, bullet point, feed the cat, bullet point, lock the back door.", "Water the plants¶feed the cat¶lock the back door."],
   ["check", "list", "There are two reasons. First, it's too expensive. Second, nobody asked for it."],
   ["check", "numbers", "The parcel weighs 3.5 kilos and is 60 centimetres long."],

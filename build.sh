@@ -14,7 +14,7 @@ app=build/Kite.app/Contents
 rm -rf build/Kite.app
 mkdir -p "$app/MacOS" "$app/Resources"
 cp app/Resources/Info.plist "$app/Info.plist"
-cp NOTICE licences/LFM-1.0.txt licences/SCOWL.txt "$app/Resources/"
+cp NOTICE licences/LFM-1.0.txt licences/SCOWL.txt licences/transcribe.cpp.txt "$app/Resources/"
 swiftc -O -wmo -swift-version 6 -target "$(uname -m)-apple-macos26.0" \
   -import-objc-header app/kite.h app/*/*.swift \
   target/release/libkite.a -lc++ -framework Accelerate -framework Metal -framework MetalKit \

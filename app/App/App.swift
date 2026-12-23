@@ -3,7 +3,8 @@ import AppKit
 /// Hold the key, talk, let go: what you meant is typed where your cursor is.
 @MainActor final class App: NSObject, NSApplicationDelegate {
     let stage = Stage()
-    private let keys = Keys(), ears = Ears(source: App.source), menu = Menu(), update = Update()
+    private let keys = Keys(), menu = Menu(), update = Update()
+    let ears = Ears(source: App.source)
     private lazy var backend = Backend(models: Self.models)
 
     private var hold = 0                 // increments on every key press; stale async work checks it
@@ -96,7 +97,10 @@ import AppKit
         return false
     }
 
-    func applicationWillTerminate(_: Notification) { backend.close() }
+    func applicationWillTerminate(_: Notification) {
+        ears.scribe?.close()
+        backend.close()
+    }
 
     // MARK: Holding the key
 
@@ -114,6 +118,9 @@ import AppKit
                     onText: { [weak self] in
                         guard let self, hold == mine else { return }
                         if Menu.words { stage.caption($0) }
+                    },
+                    onHeard: { [weak self] in
+                        guard let self, hold == mine else { return }
                         backend.hear($0, terms: terms, unsure: ears.unsure)
                     },
                     onLevel: { [weak self] in if self?.hold == mine { self?.stage.level = $0; self?.welcome?.level = $0 } })
@@ -155,6 +162,7 @@ import AppKit
             }
         case .ready:
             ready = true
+            if ears.scribe == nil { ears.scribe = Scribe(models: Self.models) }    // its model comes after the first one
             menu.status = nil
             welcome?.ready = true
             stage.label = nil

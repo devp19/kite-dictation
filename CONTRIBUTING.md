@@ -20,7 +20,7 @@ Then the tests of what you touched. None of them uses your microphone, speakers 
 | The welcome | `tests/welcome/run.sh <folder for pictures>` |
 | The panel in the menu bar | `tests/menu/run.sh <folder for pictures>` |
 | Anything between key and text | `tests/dictation/run.sh <model folder>` |
-| Speech recognition | `tests/speech/run.sh <recordings>` |
+| Speech recognition | `MODELS=<model folder> tests/speech/run.sh <recordings>`; without `MODELS` it scores Apple's |
 | How she looks and moves | `tests/overlay/run.sh` |
 | The key | `tests/keys/run.sh`. It presses the real key: quit Kite and leave the mouse alone |
 
