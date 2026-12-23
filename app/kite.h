@@ -49,6 +49,9 @@ void kite_scribe_free(KiteScribe *);
 // Key went down. `take` comes back with the text. `language` such as "en". False when it cannot help: no model yet, or a language it does not know.
 bool kite_scribe_start(KiteScribe *, uint64_t take, const char *language);
 
+// Names that may be said, one a line, the likeliest first: those that sound like what was said are written that way. May come at any time before `finish`.
+void kite_scribe_names(KiteScribe *, uint64_t take, const char *names);
+
 // 16 kHz mono, as it comes in. Callable from any thread.
 void kite_scribe_sound(KiteScribe *, const float *sound, size_t count);
 
@@ -57,3 +60,13 @@ void kite_scribe_finish(KiteScribe *);
 
 // Is it an everyday English word? Callable from any thread.
 bool kite_ordinary(const char *word);
+
+// These are callable from any thread. What comes back is freed with `kite_text_free`.
+
+// `text` as it has to be typed between `before` and `after`, what is around the cursor: spaces, capital, full stop.
+char *kite_fit(const char *text, const char *before, const char *after);
+
+// The names they corrected by hand, one a line. `typed`: what was typed, `now`: what the field holds a little later.
+char *kite_learn(const char *typed, const char *now);
+
+void kite_text_free(char *text);

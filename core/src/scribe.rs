@@ -9,7 +9,7 @@ use std::sync::atomic::{AtomicBool, Ordering::SeqCst};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 
 use crate::engine::Result;
-use crate::model;
+use crate::{model, names};
 
 const RATE: usize = 16_000;
 /// Loudness is looked at in steps of 20 ms.
@@ -28,25 +28,73 @@ const LANGUAGES: [&str; 14] = ["en", "fr", "de", "it", "es", "pt", "el", "nl", "
 unsafe extern "C" {
     fn speech_open(path: *const c_char) -> *mut c_void;
     fn speech_text(s: *mut c_void, sound: *const f32, count: c_int, language: *const c_char) -> *const c_char;
+    fn speech_again(s: *mut c_void, terms: *const *const c_char, count: c_int, first: f32, more: f32, most: c_int) -> *mut c_char;
+    fn speech_score(s: *mut c_void, texts: *const *const c_char, count: c_int, out: *mut f32) -> bool;
     fn speech_close(s: *mut c_void);
+    fn free(p: *mut c_void);
 }
 
-struct Engine(*mut c_void);
+pub struct Engine(*mut c_void);
 
 impl Engine {
-    fn open(path: &Path) -> Result<Self> {
+    pub fn open(path: &Path) -> Result<Self> {
         let s = unsafe { speech_open(CString::new(path.to_string_lossy().as_bytes())?.as_ptr()) };
         if s.is_null() { Err("The speech model doesn’t open.".into()) } else { Ok(Self(s)) }
     }
 
-    fn text(&mut self, sound: &[f32], language: &CStr) -> Option<String> {
+    /// `terms`: names that may have been said.
+    pub fn text(&mut self, sound: &[f32], language: &CStr, terms: &[String]) -> Option<String> {
         // Out of perfect silence it makes up a sentence.
         if sound.len() < RATE / 10 || steps(sound).iter().all(|&l| l < 1e-4) {
             return Some(String::new());
         }
         let text = unsafe { speech_text(self.0, sound.as_ptr(), sound.len() as c_int, language.as_ptr()) };
-        if text.is_null() { None } else { Some(unsafe { CStr::from_ptr(text) }.to_string_lossy().trim().to_owned()) }
+        if text.is_null() {
+            return None;
+        }
+        let text = unsafe { CStr::from_ptr(text) }.to_string_lossy().trim().to_owned();
+        Some(self.named(&text, terms).unwrap_or(text))
     }
+
+    /// `text`, what was just heard, with the names in it that sound right. None if there are none.
+    fn named(&mut self, text: &str, terms: &[String]) -> Option<String> {
+        if text.is_empty() || terms.is_empty() {
+            return None;
+        }
+        let terms: Vec<&str> = terms.iter().map(String::as_str).take(names::MOST).collect();
+        let (_own, list) = strings(&terms);
+        let most = text.len() / 2 + 20; // it may repeat itself
+        let again = unsafe { speech_again(self.0, list.as_ptr(), list.len() as c_int, names::LEAN.0, names::LEAN.1, most as c_int) };
+        if again.is_null() {
+            return None;
+        }
+        let leaning = unsafe { CStr::from_ptr(again) }.to_string_lossy().into_owned();
+        unsafe { free(again.cast()) };
+        let mut changes = names::find(text, &leaning, &terms);
+        for c in names::alike(text, &terms).into_iter().take(16) {
+            if !changes.contains(&c) {
+                changes.push(c);
+            }
+        }
+        if changes.is_empty() {
+            return None;
+        }
+        let texts: Vec<String> = std::iter::once(text.to_owned()).chain(changes.iter().map(|c| names::put(text, &[c]))).collect();
+        let (_own, list) = strings(&texts);
+        let mut fits = vec![0f32; texts.len()];
+        if !unsafe { speech_score(self.0, list.as_ptr(), list.len() as c_int, fits.as_mut_ptr()) } {
+            return None;
+        }
+        let fits: Vec<f32> = fits[1..].iter().map(|f| f - fits[0]).collect();
+        Some(names::put(text, &names::choose(&changes, &fits)))
+    }
+}
+
+/// The list points into the strings, which must live as long.
+fn strings(from: &[impl AsRef<str>]) -> (Vec<CString>, Vec<*const c_char>) {
+    let own: Vec<CString> = from.iter().map(|s| CString::new(s.as_ref().replace('\0', "")).unwrap_or_default()).collect();
+    let list = own.iter().map(|s| s.as_ptr()).collect();
+    (own, list)
 }
 
 impl Drop for Engine {
@@ -146,6 +194,7 @@ fn quietest(sound: &[f32]) -> usize {
 
 enum Message {
     Start(u64, CString),
+    Names(u64, Vec<String>),
     Sound(Vec<f32>),
     Finish,
     Quit,
@@ -177,6 +226,11 @@ impl Scribe {
         let known = LANGUAGES.contains(&language);
         // Sent even when it is not ready: that makes it try the download again.
         known && self.messages.send(Message::Start(take, CString::new(language).unwrap_or_default())).is_ok() && ready
+    }
+
+    /// The names on their screen, those near the cursor first. They may come while the sound already does.
+    pub fn names(&self, take: u64, names: Vec<String>) {
+        let _ = self.messages.send(Message::Names(take, names));
     }
 
     /// 16 kHz mono.
@@ -214,7 +268,7 @@ fn work_on(dir: &Path, inbox: &Receiver<Message>, emit: &Emit, ready: &AtomicBoo
         }
     };
     ready.store(true, SeqCst);
-    let (mut id, mut take, mut language) = (0, Take::default(), CString::from(c"en"));
+    let (mut id, mut take, mut language, mut names) = (0, Take::default(), CString::from(c"en"), vec![]);
     loop {
         let mut next = match inbox.recv_timeout(model::idle()) {
             Ok(m) => Some(m),
@@ -237,7 +291,7 @@ fn work_on(dir: &Path, inbox: &Receiver<Message>, emit: &Emit, ready: &AtomicBoo
             if engine.is_none() {
                 engine = Engine::open(&path).ok();
             }
-            engine.as_mut()?.text(s, &language)
+            engine.as_mut()?.text(s, &language, &names)
         };
         if !sound.is_empty() {
             if let Some(Message::Finish) = next {
@@ -248,11 +302,16 @@ fn work_on(dir: &Path, inbox: &Receiver<Message>, emit: &Emit, ready: &AtomicBoo
         }
         match next {
             Some(Message::Start(i, l)) => {
-                (id, take, language) = (i, Take::default(), l);
+                (id, take, language, names) = (i, Take::default(), l, vec![]);
                 if engine.is_none() {
                     engine = Engine::open(&path).ok();
                 }
             }
+            Some(Message::Names(i, n)) if i == id => {
+                names = n;
+                take.ahead = None; // written without them
+            }
+            Some(Message::Names(..)) => {}
             Some(Message::Finish) => {
                 let text = take.finish(write);
                 emit(id, text.as_deref(), true);

@@ -21,7 +21,9 @@ nothing you say leaves your Mac.
 - **Change your mind**: "Let's meet Thursday, no wait, Friday" becomes "Let's meet Friday."
 - **Lists**: "number one, fix the login, number two, write the docs" becomes a numbered list. So do "first, second, third" and "bullet point".
 - **Words that sound the same**: she reads the whole sentence, so it is "Hi, Maya" and not "High, Maya".
-- **Names come out right**: say "grock bot" with Grok Bot on screen and she writes Grok Bot.
+- **Names come out right**: she knows the names in the windows you can see, listens for them and spells them as they are there. Files and code too: "session manager dot swift" is SessionManager.swift.
+- **She learns**: fix a name she typed and she remembers it. The list is in her panel, where you can add your own and take them off.
+- **It fits in**: in the middle of a sentence there is no stray capital or full stop, and the spaces are right.
 - **Rewrite**: select text, hold the key and say "make this friendlier", "turn this into a list", "translate this to French".
 - **Say the punctuation** if you like: "new line", "question mark", "quote … unquote", "scratch that".
 - **Esc** drops it. Click the cloud in the menu bar for everything else: another key, the live words on or off, your last dictation.
@@ -58,10 +60,12 @@ open build/Kite.app
 
 1. **Listen.** Apple's on-device speech recognition shows the words while you talk. A second one, Cohere Transcribe 2.0 nano, listens along and
    writes what is typed. It gets about 40% fewer words wrong. It knows 14 languages; in others, and until it is downloaded, Apple's words are used.
-2. **Spell.** Words that no dictionary knows, or that Apple was unsure of, are compared by sound with the names in the front window.
+2. **Spell.** She reads the names in the windows you can see, those near the cursor first. The speech model listens to the recording once more
+   with these in mind, and a name is only taken if it fits the sound about as well as what was written without it. What is still odd is compared
+   with the names by how it is spoken.
 3. **Tidy.** Plain code takes out ums, repeats and spoken punctuation, and finds every place where you seem to correct yourself. A small
    language model, LFM3-VL-2B, then picks between the readings the code wrote. It cannot answer you, translate, or make anything up.
-4. **Type.** The text is pasted at your cursor, and your clipboard is put back.
+4. **Type.** The text is made to fit what is around your cursor and pasted there, and your clipboard is put back.
 
 Rewriting selected text is the one thing the model writes itself.
 
@@ -72,6 +76,8 @@ Rewriting selected text is the one thing the model writes itself.
 | Clean-up cases right (`tests/writing`) | 524 of 539 |
 | Rewrites right (`tests/writing`) | 149 of 169 |
 | Words heard right, real recordings (`tests/speech`) | 93% (Apple's alone: 89%) |
+| Names on screen spelled right, recorded business calls | 283 of 344 (without listening for them: 246) |
+| Recordings without a name in them, spoilt by 100 names on screen | 3 of 570 |
 
 It has not been measured on an 8 GB Mac yet. If you have one, please [open an issue](https://github.com/devp19/kite-dictation/issues) with what you see.
 
@@ -81,7 +87,8 @@ Everything. Kite uses the network for two things: once to fetch the models from 
 which version is the newest. That sends nothing but the request itself, and "Look for updates" in her panel switches it off. macOS may fetch
 its own speech files for your language.
 
-She keeps the models in `~/Library/Application Support/Kite` and your settings, and no recordings, no transcripts and no screen contents. She skips password fields and the well-known password managers (the list is in `app/Screen/Context.swift`).
+She keeps the models in `~/Library/Application Support/Kite`, your settings and the names you taught her, and no recordings, no transcripts and no screen contents.
+What is on screen is used for that one dictation. To learn a name she looks at the field she typed into for half a minute; "Learn when I fix a name" in her panel switches that off. She skips password fields and the well-known password managers (the list is in `app/Screen/Context.swift`).
 
 If something goes wrong, `defaults write io.github.devp19.kite log -bool true` and reopen her: `~/Library/Logs/Kite.log` then says what she heard and typed.
 
@@ -92,7 +99,7 @@ To remove her: `rm -rf /Applications/Kite.app ~/Library/Application\ Support/Kit
     app/         the Mac app, Swift and AppKit, no packages
       App/         start, the panel in the menu bar, the key, the bridge to the backend
       Speech/      microphone and speech recognition
-      Screen/      names in the front window, typing at the cursor
+      Screen/      names in the windows you see, names you taught her, typing at the cursor
       Overlay/     the cloud, the pill, the live words
       Welcome/     the first launch, permissions, pressable keys and their sounds
       kite.h       everything between Swift and Rust

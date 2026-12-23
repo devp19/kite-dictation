@@ -1,4 +1,5 @@
 //! Builds transcribe.cpp, the engine that listens, into one object that shows nothing but the functions of speech.c.
+//! speech.patch adds what names.rs needs: hearing the same sound again with names in mind, and how well a text fits it.
 //! It brings its own ggml, of another version than llama.cpp's; two of them side by side would mix up their functions.
 
 use std::path::{Path, PathBuf};
@@ -15,6 +16,7 @@ fn run(c: &mut Command) {
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=speech.c");
+    println!("cargo:rerun-if-changed=speech.patch");
     let out = PathBuf::from(std::env::var("OUT_DIR").unwrap());
     let (src, made, lib) = (out.join("transcribe"), out.join("made"), out.join("lib"));
     if !src.join("CMakeLists.txt").exists() {
@@ -28,6 +30,9 @@ fn main() {
         run(git().args(["fetch", "-q", "--depth", "1", FROM, REV]));
         run(git().args(["checkout", "-q", "FETCH_HEAD"]));
     }
+    let patch = std::path::absolute("speech.patch").unwrap();
+    run(Command::new("git").arg("-C").arg(&src).args(["reset", "-q", "--hard"]));
+    run(Command::new("git").arg("-C").arg(&src).arg("apply").arg(patch));
     let on = ["TRANSCRIBE_INSTALL", "TRANSCRIBE_METAL", "GGML_METAL_EMBED_LIBRARY"];
     let off = ["TRANSCRIBE_BUILD_TESTS", "TRANSCRIBE_BUILD_EXAMPLES", "TRANSCRIBE_BUILD_TOOLS", "TRANSCRIBE_BUILD_SHARED", "GGML_NATIVE"];
     run(Command::new("cmake")

@@ -8,5 +8,5 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$1"
 swiftc -O -swift-version 6 -parse-as-library -target "$(uname -m)-apple-macos26.0" -o "$out/kite-menu-$$" \
-  app/Welcome/*.swift app/App/Keys.swift app/App/Menu*.swift app/App/Update.swift app/App/Home.swift app/Overlay/*.swift tests/menu/check.swift
+  app/Welcome/*.swift app/App/Keys.swift app/App/Menu*.swift app/App/NamesPage.swift app/Screen/Names.swift app/App/Update.swift app/App/Home.swift app/Overlay/*.swift tests/menu/check.swift
 "$out/kite-menu-$$" "$1"

@@ -112,6 +112,11 @@ import AppKit
             switch event.charactersIgnoringModifiers {
             case "q": NSApp.terminate(nil)
             case "w": cancelOperation(nil)
+            // There is no menu with these to do it.
+            case "v": return NSApp.sendAction(#selector(NSText.paste), to: nil, from: self)
+            case "c": return NSApp.sendAction(#selector(NSText.copy), to: nil, from: self)
+            case "x": return NSApp.sendAction(#selector(NSText.cut), to: nil, from: self)
+            case "a": return NSApp.sendAction(#selector(NSText.selectAll), to: nil, from: self)
             default: return false
             }
             return true

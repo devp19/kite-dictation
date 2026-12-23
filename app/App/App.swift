@@ -10,7 +10,9 @@ import AppKit
     private var hold = 0                 // increments on every key press; stale async work checks it
     private var turn: UInt64 = 0         // the text we are waiting for
     private var selection: Task<String?, Never>?
-    private var reading = false, terms: [String] = []    // the names on their screen
+    private var reading = false
+    private var terms: [String] = [] { didSet { ears.scribe?.names = terms } }    // the names on their screen
+    private var learning: Task<Void, Never>?
     private(set) var ready = false
     private var introduced = false
     private var welcome: Welcome?
@@ -106,6 +108,7 @@ import AppKit
 
     func began() {
         menu.close()    // what they say goes to the app below
+        learning?.cancel()
         clear() // starting the microphone ends any earlier recording by itself
         let mine = hold
         backend.warm()
@@ -132,6 +135,8 @@ import AppKit
             let found = await Context.terms()
             guard hold == mine else { return }
             (terms, reading) = (found, false)
+            let more = await Context.beside(found)
+            if hold == mine, stage.mode == .listening, !more.isEmpty { terms += more }
         }
     }
 
@@ -180,9 +185,11 @@ import AppKit
             Diary.note("typed", "\(Int(ms)) ms  \(text)")
             Task {
                 do {
-                    try await Hands.insert(text)
+                    let typed = try await Hands.insert(text)
                     welcome?.heard(text)
                     if hold == mine { reset() }
+                    learning?.cancel()
+                    if Names.learning { learning = Task { await Hands.corrections(of: typed) { [weak self] in self?.learn($0) } } }
                 } catch { if hold == mine { fail("I can’t type here. Click the cloud in the menu bar to copy it.") } }
             }
         case .done: break
@@ -199,6 +206,14 @@ import AppKit
             try? await Task.sleep(for: .seconds(2 + Double(sentence.count) / 25))
             if hold == mine { stage.caption(nil) }
         }
+    }
+
+    /// They put a name right by hand.
+    private func learn(_ names: [String]) {
+        let new = names.filter { Names.add($0) }
+        guard !new.isEmpty else { return }
+        Diary.note("learned", new.joined(separator: ", "))
+        if stage.mode == .idle { tell("I’ll remember \(new.formatted(.list(type: .and))).") }
     }
 
     private func fail(_ message: String) {

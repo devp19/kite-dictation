@@ -28,23 +28,42 @@ model makes up a sentence.
 Its library brings its own copy of ggml, llama.cpp another. core/build.rs builds it as one object that shows only `speech_*`, so the two never meet.
 Both models give their memory back after 10 minutes without use, on Macs with 8 GB after 2.
 
+## Names
+
+A speech model has never met the people you know, but their names are usually on screen. Three things that did not work: handing the names to
+Apple's recogniser changed 0 of 240 transcripts. Putting them in Cohere's prompt made it write next to nothing. Making them likelier while it
+writes helps, but on its own also puts names where nobody said one.
+
+So a name is proposed first and then checked by ear. The recording is written down as always. The model then writes it a second time from what it already
+heard, leaning towards the names (core/speech.patch adds that to transcribe.cpp); where the two differ, and where a word sounds like a name, there is
+a proposal. Each one is put into the text, and the model says how likely the sound is with it. It is taken unless that is clearly worse. This costs
+about 30 ms for a sentence. 299 of 398 names became 339 with computer voices, 246 of 344 became 283 on real calls, and on 570 recordings without
+a name, 100 names on screen spoil 3, as before.
+
+The names they taught her come first, then the front window from the cursor outwards, then the other windows that can be seen. At most 100 are
+listened for: with 500 it finds fewer.
+
 ## Swift
 
     Keys.swift      the key: onDown, onUp, onCancel (it was a shortcut), onEscape
     Ears.swift      start(onText:, onHeard:, onLevel:), stop() -> String, unsure: words Apple may have misheard
     Scribe.swift    the second pair of ears: the bridge to scribe.rs
-    Context.swift   terms(): the names in the front window, through Accessibility, at most 150 ms
+    Context.swift   terms(): the names in the front window, through Accessibility, at most 150 ms. beside(): those in the other windows they see
+    Names.swift     the names they taught her
     Eyes.swift      reads a window's picture, only when Accessibility says next to nothing
-    Hands.swift     selectedText(), insert(text): pastes, and puts the clipboard back
+    Hands.swift     selectedText(), insert(text): fits it to the cursor, pastes, and puts the clipboard back. corrections(): names they put right
     Stage.swift     mode (idle, listening, writing), level, label, icon, caption(text). Never takes focus
     Presence.swift  the cloud, the pill, the caption. Sprite.swift draws the cloud, Words.swift the live words
     Welcome*.swift  the first launch: a try-out, the permissions one at a time, the key
-    Menu.swift      the cloud in the menu bar and where her panel hangs. MenuCard.swift is what is on it
+    Menu.swift      the cloud in the menu bar and where her panel hangs. MenuCard.swift is what is on it, NamesPage.swift its second page
     App.swift       puts them together
 
 ## Rust
 
     terms.rs        fix: spells a misheard word like the name on screen that sounds the same. words.txt says which words are ordinary
+    names.rs        which names may have been said and where, and which of them to take
+    fit.rs          spaces, capital and full stop as the text around the cursor needs them. Where that is not clear, nothing changes but the space
+    learn.rs        a name they put right by hand. Only if it sounds like what stood there: rewording teaches nothing
     tidy.rs         ums, repeats, spoken punctuation, addresses, "scratch that", one value corrected to another. Needs clear evidence
     mend.rs         finds where they may have started again or corrected themselves and writes out every reading. The model picks one;
                     unless it is sure, the words stay as they were said
