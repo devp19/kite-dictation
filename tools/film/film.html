@@ -9,50 +9,55 @@
 <style>{{film.css}}</style>
 </head>
 <body>
-<div id="main" data-composition-id="main" data-start="0" data-duration="38.2" data-width="1920" data-height="1080">
+<div id="main" data-composition-id="main" data-start="0" data-duration="47.4" data-width="1920" data-height="1080" data-motion-blur="on" data-motion-blur-events="on">
 {{symbols}}
-<div class="fill sky" id="noon"></div><div class="fill sky" id="morning"></div><div class="fill sky" id="dusk"></div>
+<div class="fill sky" id="morning"></div><div class="fill sky" id="noon"></div><div class="fill sky" id="dusk"></div>
 <div class="fill sky" id="night"><canvas id="stars" width="1920" height="1080"></canvas></div><div class="fill sky" id="dawn"></div>
-<div id="far" class="fill"></div>
+<div id="far" class="fill"></div><div id="rush" class="fill" data-layout-allow-overflow></div>
 
-<section class="scene clip" id="mess" data-start="0" data-duration="10.036" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
-  <p class="words" id="messy"><s>Um,</s> <span>let’s</span> <s>uh, let’s</s><br><span>meet</span> <s>Thursday, no wait,</s><br><span>Friday</span> <span>at</span> <span>10</span></p>
-  <p class="words" id="clean"><span>Let’s</span> <span>meet</span> <span>Friday</span> <span>at</span> <span>10.</span></p>
-  <p class="sub" id="promise">Kite types what you meant.</p>
+<div id="shake" class="fill">
+<section class="scene" id="all" data-layout-allow-overflow data-layout-allow-overlap>
+  <h2 id="talked"><span>You talked.</span><br><span>Kite typed.</span></h2>
 </section>
 
-<section class="scene clip" id="how" data-start="10.036" data-duration="8.276" data-track-index="1" data-layout-allow-overlap>
-  <h2 class="step">Hold a key.</h2><h2 class="step">Talk.</h2><h2 class="step">Let go.</h2>
-  <div id="key"><div class="foot"></div><div class="cap"><b>⌘</b><small>right</small></div></div>
-  <div class="screen free" id="mail">{{mail}}</div>
-  <p class="heard" id="heard-mail" style="left:800px;bottom:668px;width:max-content;max-width:1000px">{{heard: hey priya |~um~| saturday at |~ten no wait~| 11 works |for me and |~uh~| i’ll bring the cake}}</p>
+<section class="scene" id="talk" data-layout-allow-overflow data-layout-allow-overlap>
+  <div class="screen free mail" id="mail">{{mail}}</div>
 </section>
 
-<section class="scene clip" id="names" data-start="18.312" data-duration="6.62" data-track-index="1" data-layout-allow-overlap>
-  <h2 style="left:120px;top:110px">She gets the names right.</h2>
-  <div class="screen free" id="slack">{{slack}}</div>
-  <p class="heard" id="heard-names" style="left:120px;top:800px;width:400px">{{heard: ask |~ren bought~| about |the |~plum base~| thing}}</p>
+<section class="scene" id="row" data-layout-allow-overflow data-layout-allow-overlap>
+  <div class="panel" style="left:0"><div class="screen free chat">{{chat}}</div></div>
+  <div class="panel" style="left:1920px"><div class="screen free code">{{code}}</div></div>
+  <div class="panel" style="left:3840px" id="names"><div class="screen free slack" id="slack">{{slack}}</div></div>
 </section>
 
-<section class="scene clip" id="still" data-start="24.932" data-duration="4.966" data-track-index="1" data-layout-allow-overlap>
-  <h2 style="left:120px;top:110px;font-size:92px;line-height:1.04">Nothing<br>you say leaves<br>your Mac.</h2>
-  <p class="sub" id="offline" style="left:120px;top:420px">No internet? Still typing.</p>
+<section class="scene" id="still" data-layout-allow-overflow data-layout-allow-overlap>
   <div id="wall">Internet</div><div id="socket"><i></i><b id="lamp"></b><b id="dead"></b></div>
   <div id="laptop"><img src="assets/front.webp" alt=""><div class="screen"><span class="notch"></span>{{menubar}}<div class="windows">{{train}}</div>{{dock}}</div></div>
   <svg id="cable" viewBox="0 0 1920 1080"><path/><path/></svg>
   <div id="plug"><i></i><u></u><u></u></div>
 </section>
+<div id="dark" class="fill"></div>
 
-<section class="scene clip" id="end" data-start="29.898" data-duration="8.302" data-track-index="1" data-layout-allow-overlap>
-  <h2 id="mark"><span>K</span><span>i</span><span>t</span><span>e</span></h2>
-  <p class="sub" id="line">Talk. Kite types.</p>
-  <p class="sub" id="free">Free and open source, for Mac</p>
-  <div id="link"><div class="foot"></div><div class="cap">heykite.vercel.app</div></div>
-</section>
+<div id="browser" data-layout-allow-overflow><div id="toolbar"><i></i><i></i><i></i><p>heykite.vercel.app</p></div><canvas id="glass" width="1920" height="1080"></canvas></div>
 
-<canvas id="bank" width="3520" height="1080" data-layout-allow-overflow></canvas>
-<canvas id="kite" width="640" height="640" data-layout-allow-overflow data-layout-allow-overlap></canvas>
-<audio id="sound" src="assets/sound.m4a" data-start="0" data-duration="38.2" data-track-index="8" data-volume="1"></audio>
+<h2 class="title" id="t-say">Say it however it comes out.</h2>
+<h2 class="title" id="t-meant">Kite types what you meant.</h2>
+<h2 class="title" id="t-where">It lands wherever you type.</h2>
+<h2 class="title" id="t-names">She gets the names right.</h2>
+<h2 class="title" id="t-mac"><span>Nothing</span><br><span>you say leaves</span><br><span>your Mac.</span></h2>
+<p class="sub" id="offline">No internet? Still typing.</p>
+<p class="heard" id="heard-names">{{heard: ask |~ren bought~| about |the |~plum base~| thing}}</p>
+<div id="key" class="key"><div class="foot"></div><div class="cap"><b>⌘</b><small>right</small></div></div>
+<p class="sub" id="free">Free and open source, for Mac</p>
+<div id="link"><div class="foot"></div><div class="cap">heykite.vercel.app</div></div>
+
+<div id="storm" class="fill" data-layout-allow-overflow data-layout-allow-overlap></div>
+<canvas id="kite" width="1080" height="1080" data-layout-allow-overflow data-layout-allow-overlap></canvas>
+<div id="front" class="fill" data-layout-allow-overflow data-layout-allow-overlap></div>
+<svg id="pointer" viewBox="0 0 60 88" data-layout-allow-overflow data-layout-allow-overlap><path d="M4 3v66l15.500-14.500L29.500 79l12-5L31.500 50.500H53z" fill="#0b0d18" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+</div>
+<div id="wash" class="fill"></div>
+<audio id="sound" src="assets/sound.m4a" data-start="0" data-duration="47.4" data-track-index="8" data-volume="1"></audio>
 </div>
 <script>
 const vertex = `{{vertex}}`;
