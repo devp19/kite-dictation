@@ -6,6 +6,8 @@ use crate::tidy::{PAUSE, bare, begins, upper};
 
 /// How much likelier another word has to be, as a natural logarithm.
 const SURE: f32 = 4.0;
+/// The same for "they're": nobody says it that way by mistake.
+const SURE_SHORT: f32 = 6.0;
 
 const ALIKE: &str = "hi high|their there they're|your you're|its it's|too to two|here hear|by buy bye|right write|know no|knew new|weather whether|then than|\
 week weak|meet meat|male mail|sale sail|piece peace|break brake|wait weight|whole hole|our hour|passed past|lose loose|affect effect|accept except|quite quiet|\
@@ -30,7 +32,8 @@ pub fn alike(line: &str, mut weigh: impl FnMut(&[String]) -> Result<(usize, f32)
         let mut ways = vec![w[from..end].join(" ")];
         ways.extend(others.iter().map(|o| [&w[from..at], o, &w[to..end]].concat().join(" ")));
         let (best, sure) = weigh(&ways)?;
-        let new = if best > 0 && sure > SURE { others[best - 1].clone() } else { w[at..to].to_vec() };
+        let short = best > 0 && others[best - 1].iter().any(|w| w.contains('\''));
+        let new = if best > 0 && sure > if short { SURE_SHORT } else { SURE } { others[best - 1].clone() } else { w[at..to].to_vec() };
         let next = at + new.len();
         w.splice(at..to, new);
         at = next;

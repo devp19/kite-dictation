@@ -165,10 +165,10 @@ impl Worker {
         })?;
         let weights = engine::load(&backend, &weights)?;
         let mut engine = Engine::new(&backend, &weights)?;
-        let mut mender = engine.thread(0, MEND, &MENDED)?;
-        let mut editor = engine.thread(1, EDIT, &EDITED)?;
-        let mut reader = engine.thread(2, READ, &[])?;
-        engine.reply(&mut mender, 1, || false)?; // compile the GPU pipelines now, not on the first sentence
+        let mender = engine.thread(0, MEND, &MENDED)?;
+        let editor = engine.thread(1, EDIT, &EDITED)?;
+        let reader = engine.thread(2, READ, &[])?;
+        engine.reply(&mender, "", 1, || false)?; // compile the GPU pipelines now, not on the first sentence
         (self.emit)(0, Event::Ready);
 
         let mut done = Picks::new(); // for the sentences of what they are saying now
@@ -181,18 +181,14 @@ impl Worker {
                 Ok(Request::Hear { id, spoken }) => {
                     // Whole sentences only: they are still in the middle of the last one.
                     let end = spoken.rfind(['.', '?', '!']).map_or(0, |i| i + 1);
-                    meant(&mut engine, &mut mender, &mut reader, &mut done, &spoken[..end], || self.heard.load(SeqCst) != id)?;
+                    meant(&mut engine, &mender, &reader, &mut done, &spoken[..end], || self.heard.load(SeqCst) != id)?;
                 }
                 Ok(Request::Write { turn, spoken, selected, at }) => {
                     let stale = || self.current.load(SeqCst) != turn;
                     let edit = text::edit(&spoken).filter(|_| !selected.is_empty());
                     let mut out = String::new();
                     if let Some(edit) = edit {
-                        let mut rewrite = |change: &str| {
-                            engine.restart(&mut editor)?;
-                            engine.read(&mut editor, &format!("Request: {change}\n\nText:\n{selected}"))?;
-                            engine.reply(&mut editor, usize::MAX, stale)
-                        };
+                        let mut rewrite = |change: &str| engine.reply(&editor, &format!("Request: {change}\n\nText:\n{selected}"), usize::MAX, stale);
                         let mut done = match text::by_hand(edit, &selected) {
                             None => rewrite(edit)?,
                             some => some,
@@ -208,7 +204,7 @@ impl Worker {
                             None => return Err("That’s too much text to rewrite at once.".into()),
                         }
                     } else {
-                        out = meant(&mut engine, &mut mender, &mut reader, &mut done, &spoken, stale)?;
+                        out = meant(&mut engine, &mender, &reader, &mut done, &spoken, stale)?;
                     }
                     if !stale() {
                         (self.emit)(turn, Event::Done { text: out.trim(), ms: at.elapsed().as_secs_f64() * 1000.0 });
@@ -216,7 +212,7 @@ impl Worker {
                     done.clear();
                 }
             }
-            next = self.inbox.recv_timeout(model::idle());
+            next = self.inbox.recv_timeout(model::IDLE);
         }
     }
 }
@@ -225,7 +221,7 @@ impl Worker {
 type Picks = HashMap<String, (usize, f32)>;
 
 /// What they said, as they meant it. Picks are kept, so what was read while they talked costs nothing at the end.
-fn meant(engine: &mut Engine, mender: &mut Thread, reader: &mut Thread, done: &mut Picks, spoken: &str, stop: impl Fn() -> bool) -> Result<String> {
+fn meant(engine: &mut Engine, mender: &Thread, reader: &Thread, done: &mut Picks, spoken: &str, stop: impl Fn() -> bool) -> Result<String> {
     let mut lines = vec![];
     for line in tidy::tidy(spoken).split('\n') {
         let line = mend::mend(line, |said, ways| -> Result<_> {
@@ -236,7 +232,6 @@ fn meant(engine: &mut Engine, mender: &mut Thread, reader: &mut Thread, done: &m
             if stop() {
                 return Ok((0, 1.0));
             }
-            engine.restart(mender)?;
             let pick = engine.choose(mender, &format!("Type this: \"{said}\""), ways)?;
             done.insert(key, pick);
             Ok(pick)

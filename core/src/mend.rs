@@ -103,7 +103,7 @@ fn stop(w: &[String], from: usize, at: usize) -> Stop {
         "to" | "of" | "with" | "for" | "by" | "at" | "from" => maybe(comma || !matches!(bare(&w[from]).as_str(), "what" | "who" | "where" | "which" | "how")),
         "that" | "really" | "any" => maybe(comma),
         "be" | "just" | "probably" | "maybe" => Stop::Maybe,
-        _ if comma && last.split_once('\'').is_some_and(|(who, _)| small(who)) => Stop::Lost, // "Tell her I'm,"
+        _ if comma && !last.ends_with("n't") && last.split_once('\'').is_some_and(|(who, _)| small(who)) => Stop::Lost, // "Tell her I'm,"
         _ => Stop::Whole,
     }
 }
@@ -400,6 +400,8 @@ mod tests {
     #[test]
     fn clean_words_need_no_one() {
         for said in [
+            "I can't, my car is broken.",
+            "No, I can't, the train leaves at six.",
             "No, wait for me at the station.",
             "Write a poem about the sea.",
             "The red one, the blue one, and the green one.",

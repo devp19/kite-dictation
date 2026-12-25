@@ -270,7 +270,7 @@ fn work_on(dir: &Path, inbox: &Receiver<Message>, emit: &Emit, ready: &AtomicBoo
     ready.store(true, SeqCst);
     let (mut id, mut take, mut language, mut names) = (0, Take::default(), CString::from(c"en"), vec![]);
     loop {
-        let mut next = match inbox.recv_timeout(model::idle()) {
+        let mut next = match inbox.recv_timeout(model::IDLE) {
             Ok(m) => Some(m),
             Err(RecvTimeoutError::Timeout) => {
                 engine = None;
