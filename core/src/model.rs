@@ -1,6 +1,5 @@
 //! Finds the model, downloading and verifying it on first run.
 
-use std::ffi::{c_char, c_int, c_void};
 use std::fs::{self, OpenOptions};
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -28,15 +27,8 @@ const SPEECH: File = File {
     sha256: "96685bb54510d43e6cd7c729d02931a232466721cc4de3cec5d5d4f3438bcf81",
 };
 
-/// Give the memory back after this long without use. Reloading takes well under a second, and small Macs need the room.
-pub fn idle() -> Duration {
-    unsafe extern "C" {
-        fn sysctlbyname(name: *const c_char, old: *mut c_void, size: *mut usize, new: *mut c_void, length: usize) -> c_int;
-    }
-    let (mut bytes, mut size) = (0u64, size_of::<u64>());
-    unsafe { sysctlbyname(c"hw.memsize".as_ptr(), (&raw mut bytes).cast(), &mut size, std::ptr::null_mut(), 0) };
-    Duration::from_secs(60 * if bytes <= 8 << 30 { 2 } else { 10 })
-}
+/// Give the memory back after this long without use. Loading it again takes a third of a second, and starts when the key goes down.
+pub const IDLE: Duration = Duration::from_secs(120);
 
 pub fn speech(dir: &Path, stop: impl Fn() -> bool) -> Result<PathBuf> {
     fetch_one(dir, &SPEECH, |_| (), stop)?;

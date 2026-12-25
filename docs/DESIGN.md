@@ -26,7 +26,9 @@ fails, takes over 6 s, or doesn't know the language (it knows 14). When Apple he
 model makes up a sentence.
 
 Its library brings its own copy of ggml, llama.cpp another. core/build.rs builds it as one object that shows only `speech_*`, so the two never meet.
-Both models give their memory back after 10 minutes without use, on Macs with 8 GB after 2.
+Both models give their memory back after 2 minutes without use. They are back in a third of a second, while the first words are said.
+What it wrote at the last pause is the draft for the next look at the same recording: the model checks it in one step and only writes what is new.
+On 810 recordings that changed no text, and 14 seconds of speech take half as long at the end, with names on screen a third.
 
 ## Names
 
@@ -75,7 +77,7 @@ listened for: with 500 it finds fewer.
     scribe.rs       turns sound into text: writes ahead at pauses, settles long talk piece by piece. speech.c is all it uses of transcribe.cpp
     model.rs        fetches both models once and checks them
     session.rs      one thread owns the model. Hear reads finished sentences ahead of time, Write does the rest
-    engine.rs       llama.cpp. Each prompt is read once and snapshotted; every request starts from there
+    engine.rs       llama.cpp. Each prompt is read once and stays in the cache; every request goes on from a copy that shares it
 
 Why the model picks and does not write: asked to write, a 2B model answered questions, dropped half of a long dictation and made up words.
 Picking, it can do none of that, and takes a tenth of the time.

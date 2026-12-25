@@ -1,8 +1,8 @@
 diff --git a/src/arch/cohere_v2/cohere_v2.h b/src/arch/cohere_v2/cohere_v2.h
-index d171208..6367330 100644
+index d171208..e475633 100644
 --- a/src/arch/cohere_v2/cohere_v2.h
 +++ b/src/arch/cohere_v2/cohere_v2.h
-@@ -102,6 +102,11 @@ struct CohereV2Session final : public transcribe_session {
+@@ -102,6 +102,12 @@ struct CohereV2Session final : public transcribe_session {
      std::vector<float>                    mel_buf;
      // Decoder caches, reused across runs / chunks (index = batch stream).
      std::vector<std::unique_ptr<KvCache>> caches;
@@ -11,11 +11,12 @@ index d171208..6367330 100644
 +    std::vector<float>                    heard;
 +    int                                   heard_frames = 0;
 +    int                                   heard_cap    = 0;
++    std::vector<int32_t>                  draft;
  
      CohereV2Session() = default;
      ~CohereV2Session() override;
 diff --git a/src/arch/cohere_v2/model.cpp b/src/arch/cohere_v2/model.cpp
-index c4386b3..0f82159 100644
+index c4386b3..f1353de 100644
 --- a/src/arch/cohere_v2/model.cpp
 +++ b/src/arch/cohere_v2/model.cpp
 @@ -6,6 +6,7 @@
@@ -37,7 +38,7 @@ index c4386b3..0f82159 100644
      int                          cap       = 0;
      ggml_type                    kv_type   = GGML_TYPE_F32;
      DumpLevel                    dump      = DumpLevel::None;  // single stream only
-@@ -902,6 +905,23 @@ transcribe_status decode_streams(CohereV2Session *                    s,
+@@ -902,12 +905,39 @@ transcribe_status decode_streams(CohereV2Session *                    s,
          return sgemm_split && n_tok < kSgemmMinRows && n_streams > 1;
      };
  
@@ -58,20 +59,79 @@ index c4386b3..0f82159 100644
 +        return t;
 +    };
 +
++    // What the last run wrote is likely how this one begins: the same recording,
++    // a moment longer. The prefill reads it along, and keeps as much of it as
++    // the model would have written itself.
++    std::vector<int32_t> draft;
++    if (single && !primary_is_cpu(m) && !req.long_form && req.dump == DumpLevel::None) {
++        const int fits = std::max(0, std::min(req.cap - P - 2, static_cast<int>(s->draft.size())));
++        draft.assign(s->draft.begin(), s->draft.begin() + fits);
++    }
++    const int F = P + static_cast<int>(draft.size());
++
      // ---- prefill (step 0) ----
      std::vector<int32_t> next(B, 0);
      {
-@@ -934,6 +954,9 @@ transcribe_status decode_streams(CohereV2Session *                    s,
-             next[b]           = am[static_cast<size_t>(b) * P + (P - 1)];
+         DecodeOptions opt;
+-        opt.n_tok         = P;
+-        opt.force_vec_dot = force_for(P, B);
++        opt.n_tok         = F;
++        opt.force_vec_dot = force_for(F, B);
+         opt.dumps_decoder = single && !req.long_form && req.dump >= DumpLevel::Decoder;
+         opt.dumps_full    = single && !req.long_form && req.dump >= DumpLevel::Full;
+         if (const auto st = new_compute_ctx(s, 65536, 16384); st != TRANSCRIBE_OK) {
+@@ -915,12 +945,13 @@ transcribe_status decode_streams(CohereV2Session *                    s,
+         }
+         DecodeGraph          dg = build_decode_graph(s->compute_ctx, m->weights, hp, streams, opt);
+         std::vector<int32_t> toks;
+-        toks.reserve(static_cast<size_t>(P) * B);
++        toks.reserve(static_cast<size_t>(F) * B);
+         for (int b = 0; b < B; ++b) {
+             toks.insert(toks.end(), prompt.begin(), prompt.end());
+         }
++        toks.insert(toks.end(), draft.begin(), draft.end());
+         if (const auto st = alloc_and_compute(
+-                s, dg.graph, [&]() { fill_decode_inputs(dg, hp, streams, P, toks); }, "prefill");
++                s, dg.graph, [&]() { fill_decode_inputs(dg, hp, streams, F, toks); }, "prefill");
+             st != TRANSCRIBE_OK) {
+             return st;
+         }
+@@ -928,12 +959,23 @@ transcribe_status decode_streams(CohereV2Session *                    s,
+         if (single && req.long_form && req.dump != DumpLevel::None) {
+             transcribe::debug::dump_tensor("dec.logits_raw", dg.logits, kTag);
+         }
+-        std::vector<int32_t> am(static_cast<size_t>(P) * B);
++        std::vector<int32_t> am(static_cast<size_t>(F) * B);
+         ggml_backend_tensor_get(dg.argmax, am.data(), 0, am.size() * sizeof(int32_t));
+         for (int b = 0; b < B; ++b) {
+-            next[b]           = am[static_cast<size_t>(b) * P + (P - 1)];
++            next[b]           = am[static_cast<size_t>(b) * F + (P - 1)];
              streams[b].n_past = P;
          }
 +        if (boosted) {
 +            next[0] = pick(dg.logits, P - 1, next[0]);
 +        }
++        for (const int32_t t : draft) {
++            if (next[0] != t || outs[0].generated.size() + 1 >= req.most) {
++                break;
++            }
++            outs[0].generated.push_back(t);
++            const int at = streams[0].n_past++;
++            next[0]      = boosted ? pick(dg.logits, at, am[at]) : am[at];
++        }
      }
  
      // ---- greedy steps ----
-@@ -1048,6 +1071,9 @@ transcribe_status decode_streams(CohereV2Session *                    s,
+@@ -943,7 +985,7 @@ transcribe_status decode_streams(CohereV2Session *                    s,
+             outs[b].eos = true;
+         } else {
+             outs[b].generated.push_back(next[b]);
+-            if (P + 1 >= req.cap) {
++            if (streams[b].n_past + 1 >= req.cap) {
+                 outs[b].truncated = true;  // the sequence is full without eos
+             } else {
+                 active.push_back(b);
+@@ -1048,6 +1090,9 @@ transcribe_status decode_streams(CohereV2Session *                    s,
          }
          std::vector<int32_t> am(static_cast<size_t>(nb));
          ggml_backend_tensor_get(dg.argmax, am.data(), 0, am.size() * sizeof(int32_t));
@@ -81,7 +141,7 @@ index c4386b3..0f82159 100644
          std::vector<int> still;
          for (int i = 0; i < nb; ++i) {
              const int b = active[i];
-@@ -1058,7 +1084,7 @@ transcribe_status decode_streams(CohereV2Session *                    s,
+@@ -1058,7 +1103,7 @@ transcribe_status decode_streams(CohereV2Session *                    s,
                  continue;
              }
              outs[b].generated.push_back(am[i]);
@@ -90,7 +150,7 @@ index c4386b3..0f82159 100644
                  outs[b].truncated = true;
                  continue;
              }
-@@ -1307,6 +1333,12 @@ transcribe_status transcribe_one(CohereV2Session * s,
+@@ -1307,6 +1352,13 @@ transcribe_status transcribe_one(CohereV2Session * s,
          if (st == TRANSCRIBE_OK && rc.want_words()) {
              align_piece(m, rc, enc, !long_form && dump >= DumpLevel::Light, pr);
          }
@@ -99,11 +159,12 @@ index c4386b3..0f82159 100644
 +            s->heard_frames = enc.T_valid;
 +            s->heard_cap    = rc.cap;
 +            s->heard        = std::move(enc.enc_dec);
++            s->draft        = outs[0].generated;
 +        }
          dec_us += ggml_time_us() - t_dec0;
          if (long_form && dump != DumpLevel::None) {
              transcribe::debug::pop_name_prefix();
-@@ -1368,6 +1400,7 @@ transcribe_status run(transcribe_session *          session,
+@@ -1368,6 +1420,7 @@ transcribe_status run(transcribe_session *          session,
          return st;
      }
      s->clear_result();
@@ -111,7 +172,7 @@ index c4386b3..0f82159 100644
      return transcribe_one(s, m, pcm, static_cast<size_t>(n_samples), rc, /*allow_dumps=*/true);
  }
  
-@@ -1578,4 +1611,102 @@ extern const Arch arch = {
+@@ -1578,4 +1631,102 @@ extern const Arch arch = {
      /* .accepts_ext_kind = */ nullptr,
  };
  
