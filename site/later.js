@@ -93,9 +93,9 @@ once(heap, () => { if (!fallen) shake(false); });
 
 const idle = $("#idle"), memory = $("#memory");
 function rest() {
-  const minutes = +idle.value, gone = minutes >= 10;
+  const minutes = +idle.value, gone = minutes >= 2;
   memory.classList.toggle("free", gone);
-  $("output", memory).textContent = minutes === 0 ? "Working: 1.5 GB" : gone ? "Ten idle minutes: the model is out of memory" : `Idle for ${minutes} ${minutes === 1 ? "minute" : "minutes"}: still 1.5 GB, ready to go`;
+  $("output", memory).textContent = minutes === 0 ? "Working: 1.5 GB" : gone ? "Two idle minutes: the model is out of memory" : `Idle for ${minutes} ${minutes === 1 ? "minute" : "minutes"}: still 1.5 GB, ready to go`;
   if (kite.asleep !== gone && acts.numbers.on) { kite.poke(gone ? -0.2 : 0.3); sound.play(gone ? "off" : "on"); kite.asleep = gone; }
 }
 idle.addEventListener("input", () => { sound.play("tap"); rest(); });
