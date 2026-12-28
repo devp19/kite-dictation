@@ -45,6 +45,20 @@ a name, 100 names on screen spoil 3, as before.
 The names they taught her come first, then the front window from the cursor outwards, then the other windows that can be seen. At most 100 are
 listened for: with 500 it finds fewer.
 
+## Measurements
+
+On an M5 Pro, with recorded speech. Not measured on a Mac with 8 GB of memory yet.
+
+| | |
+|---|---|
+| From letting go of the key to the text, one sentence | 0.03 to 0.25 s |
+| 51 seconds of speech, 188 words | 0.07 s |
+| Clean-up cases right (`tests/writing`) | 524 of 539 |
+| Rewrites right (`tests/writing`) | 149 of 169 |
+| Words heard right, real recordings (`tests/speech`) | 93% (Apple's alone: 89%) |
+| Names on screen spelled right, recorded business calls | 283 of 344 (without listening for them: 246) |
+| Recordings without a name in them, spoilt by 100 names on screen | 3 of 570 |
+
 ## Swift
 
     Keys.swift      the key: onDown, onUp, onCancel (it was a shortcut), onFree (tapped twice: she listens on until one more tap), onEscape.
