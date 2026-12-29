@@ -7,6 +7,7 @@ pub const PAUSE: [char; 6] = ['.', '!', '?', ',', ';', ':'];
 
 pub fn tidy(spoken: &str) -> String {
     let mut w: Vec<String> = spoken.split_whitespace().map(String::from).collect();
+    broken_off(&mut w);
     hesitations(&mut w);
     repeats(&mut w);
     marks(&mut w);
@@ -55,6 +56,16 @@ pub fn cut(w: &mut Vec<String>, from: usize, to: usize) {
     w.drain(from..to);
     if let Some(w) = w.get_mut(from).filter(|_| first) {
         upper(w);
+    }
+}
+
+/// "It will stim- stimulate trading", but "a two- or three-year plan".
+fn broken_off(w: &mut Vec<String>) {
+    for i in (0..w.len().saturating_sub(1)).rev() {
+        let piece = w[i].trim_end_matches(',').strip_suffix('-').is_some_and(|p| p.ends_with(char::is_alphabetic));
+        if piece && !matches!(bare(&w[i + 1]).as_str(), "and" | "or" | "to") {
+            cut(w, i, i + 1);
+        }
     }
 }
 
@@ -561,6 +572,7 @@ mod tests {
         for (heard, meant) in [
             ("um hey jordan so the launch, the launch should move to to thursday", "hey jordan so the launch should move to thursday"),
             ("The build is green and. Uh, we can ship.", "The build is green and we can ship."),
+            ("Sty- styling tools stim- stimulate a two- or three-year plan.", "Styling tools stimulate a two- or three-year plan."),
             ("Um, um, can we, uh, talk about the, the budget?", "Can we talk about the budget?"),
             ("Um, so let's, uh, let's meet Friday at 10.", "So let's meet Friday at 10."),
             ("Um. So is this, uh, Is this thing on?", "So is this thing on?"),

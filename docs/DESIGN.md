@@ -86,6 +86,10 @@ On an M5 Pro, with recorded speech. Not measured on a Mac with 8 GB of memory ye
                     unless it is sure, the words stay as they were said
     alike.rs        words that sound the same ("High, Maya"). The model says how likely the sentence is with each of them, and another one has
                     to be about 50 times likelier. On 767 recordings of real speech it changed 2 words, and neither for the worse
+    rivals.rs       a word broken off for another one: "I wanna go outs- inside" is heard as "outside, inside". Finds such pairs; the first goes
+                    only if judge.rs is sure and the sentence reads far better with either alone
+    judge.rs        a network of 140 KB that reads what the model holds of the words around a pair in its middle layers. Asked in words, or by
+                    how likely the sentence is, the model could not tell these from lists and names
     list.rs         "number one, …, number two, …" becomes a numbered list. Plain code
     text.rs         edit: is this about the selected text? Changes that need no model
     scribe.rs       turns sound into text: writes ahead at pauses, settles long talk piece by piece. speech.c is all it uses of transcribe.cpp

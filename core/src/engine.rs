@@ -23,6 +23,10 @@ const PROMPTS: usize = 1024;
 const THREADS: i32 = 3;
 const BATCH: usize = 512;
 
+/// The layer that `states` reads, and how much it holds of a word.
+const LAYER: u32 = 16;
+pub const STATE: usize = 2048;
+
 /// How many tokens after a word help to judge it.
 const AFTER: usize = 12;
 
@@ -68,7 +72,9 @@ impl<'m> Engine<'m> {
             .with_kv_unified(true)
             .with_type_k(KvCacheType::Q8_0)
             .with_type_v(KvCacheType::Q8_0);
-        Ok(Self { model, ctx: model.new_context(backend, params)?, batch: LlamaBatch::new(BATCH, 1), pos: 0 })
+        let mut ctx = model.new_context(backend, params)?;
+        ctx.set_embeddings_layer_inp(LAYER, true);
+        Ok(Self { model, ctx, batch: LlamaBatch::new(BATCH, 1), pos: 0 })
     }
 
     /// `examples` are turns the model believes already happened. Read once, they cost a question nothing.
@@ -192,6 +198,25 @@ impl<'m> Engine<'m> {
             sums.push(sum);
         }
         Ok(sums.iter().map(|s| s - sums[0]).collect())
+    }
+
+    /// What the model holds of a sentence in its middle layers: a row before the first word, after each word, and at the end.
+    /// Nothing when it is too long.
+    pub fn states(&mut self, t: &Thread, words: &[String]) -> Result<Vec<&[f32]>> {
+        let vocab = self.model.vocab();
+        let mut all = vocab.tokenize(b"Text:", false, false);
+        let mut ends = vec![all.len() - 1];
+        for w in words.iter().map(|w| format!(" {w}")).chain(["\n".into()]) {
+            all.extend(vocab.tokenize(w.as_bytes(), false, false));
+            ends.push(all.len() - 1);
+        }
+        if all.len() > BATCH {
+            return Ok(vec![]);
+        }
+        self.restart(t)?;
+        self.decode(&all)?;
+        let rows = self.ctx.embeddings_layer_inp(LAYER);
+        Ok(ends.iter().map(|e| &rows[e * STATE..(e + 1) * STATE]).collect())
     }
 
     /// What comes after the token at `at` in the last batch.

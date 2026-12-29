@@ -543,6 +543,20 @@ export const spoken = [
   ["tune", "alike", "I called him on my cell."],
   ["check", "alike", "I know they're going to their house over there."],
   ["tune", "alike", "High quality photos only, please."],
+  ["tune", "rival", "I wanna go outside, inside.", "I wanna go inside."],
+  ["check", "rival", "I want to go outside. Inside.", "I want to go inside."],
+  ["tune", "rival", "She's flying to Denver, Dallas on Monday.", "She's flying to Dallas on Monday."],
+  ["check", "rival", "My brother, sister is visiting this weekend.", "My sister is visiting this weekend."],
+  ["tune", "rival", "I'm at the gym, at the store right now.", "I'm at the store right now."],
+  ["check", "rival", "It will stim- stimulate the market.", "It will stimulate the market."],
+  ["tune", "rival", "I packed socks, shirts, pants."],
+  ["check", "rival", "I went outside, inside was too hot."],
+  ["tune", "rival", "Good morning, Kevin. Listen, Karen is here."],
+  ["check", "rival", "Paris, France is lovely in spring."],
+  ["tune", "rival", "Honestly, people don't care."],
+  ["check", "rival", "The front door key is missing."],
+  ["tune", "rival", "My sister, Anna, lives in Rome."],
+  ["check", "rival", "I need a coffee table book."],
 ];
 
 // Rewriting: [set, kind, what was asked, the selected text, what must hold].

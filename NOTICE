@@ -16,6 +16,9 @@ llama-cpp-rs by utilityai, https://github.com/utilityai/llama-cpp-rs, MIT or Apa
 
 The list of everyday English words (core/src/words.txt) comes from SCOWL by Kevin Atkinson and others, http://wordlist.aspell.net, see licences/SCOWL.txt.
 
+The small network that notices words given up halfway (core/src/judge.bin) learned from sentences of https://tatoeba.org, CC BY 2.0 FR,
+and of Wikipedia through WikiText, CC BY-SA 3.0. None of them are in it.
+
 Kite is not affiliated with or endorsed by Liquid AI or Cohere.
 
 site/icons holds the icons of macOS apps and of Slack, shown on the home page to say where Kite types. They belong to Apple Inc.

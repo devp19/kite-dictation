@@ -1,5 +1,6 @@
 //! The backend thread: turns what was said into what was meant, a passage at a time.
 
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -10,7 +11,8 @@ use std::time::Instant;
 use llama_cpp_2::llama_backend::LlamaBackend;
 
 use crate::engine::{self, Engine, Result, Thread};
-use crate::{alike, list, mend, model, terms, text, tidy};
+use crate::judge::{self, Gist};
+use crate::{alike, list, mend, model, rivals, terms, text, tidy};
 
 /// A model this small follows examples far better than rules, and one kind of example per conversation.
 const MEND: &str = "The user dictated some text. If they corrected themselves or started over, write only the version they settled on. \
@@ -171,7 +173,7 @@ impl Worker {
         engine.reply(&mender, "", 1, || false)?; // compile the GPU pipelines now, not on the first sentence
         (self.emit)(0, Event::Ready);
 
-        let mut done = Picks::new(); // for the sentences of what they are saying now
+        let mut done = Done::default(); // for the sentences of what they are saying now
         let mut next = Ok(first);
         loop {
             match next {
@@ -209,7 +211,7 @@ impl Worker {
                     if !stale() {
                         (self.emit)(turn, Event::Done { text: out.trim(), ms: at.elapsed().as_secs_f64() * 1000.0 });
                     }
-                    done.clear();
+                    done = Done::default();
                 }
             }
             next = self.inbox.recv_timeout(model::IDLE);
@@ -217,38 +219,69 @@ impl Worker {
     }
 }
 
-/// What was picked before: which, and how sure it was.
-type Picks = HashMap<String, (usize, f32)>;
+/// What was worked out before, by what was asked. Kept, so what was read while they talked costs nothing at the end.
+#[derive(Default)]
+struct Done {
+    picks: HashMap<String, (usize, f32)>, // which, and how sure it was
+    gists: HashMap<String, Vec<Gist>>,
+    fits: HashMap<String, Vec<f32>>,
+}
 
-/// What they said, as they meant it. Picks are kept, so what was read while they talked costs nothing at the end.
-fn meant(engine: &mut Engine, mender: &Thread, reader: &Thread, done: &mut Picks, spoken: &str, stop: impl Fn() -> bool) -> Result<String> {
+/// What they said, as they meant it. Once `stop` says so, nothing more is asked and the words stay.
+fn meant(engine: &mut Engine, mender: &Thread, reader: &Thread, done: &mut Done, spoken: &str, stop: impl Fn() -> bool) -> Result<String> {
     let mut lines = vec![];
+    let engine = RefCell::new(engine);
     for line in tidy::tidy(spoken).split('\n') {
         let line = mend::mend(line, |said, ways| -> Result<_> {
             let key = ways.join("\n");
-            if let Some(&pick) = done.get(&key) {
+            if let Some(&pick) = done.picks.get(&key) {
                 return Ok(pick);
             }
             if stop() {
                 return Ok((0, 1.0));
             }
-            let pick = engine.choose(mender, &format!("Type this: \"{said}\""), ways)?;
-            done.insert(key, pick);
+            let pick = engine.borrow_mut().choose(mender, &format!("Type this: \"{said}\""), ways)?;
+            done.picks.insert(key, pick);
             Ok(pick)
         })?;
-        lines.push(alike::alike(&line, |ways| {
+        let line = alike::alike(&line, |ways| {
             let key = ways.join("\n");
-            if let Some(&pick) = done.get(&key) {
+            if let Some(&pick) = done.picks.get(&key) {
                 return Ok(pick);
             }
             if stop() {
                 return Ok((0, 0.0));
             }
-            let sums = engine.weigh(reader, ways)?;
+            let sums = engine.borrow_mut().weigh(reader, ways)?;
             let best = (0..sums.len()).max_by(|&a, &b| sums[a].total_cmp(&sums[b])).unwrap_or(0);
-            done.insert(key, (best, sums[best]));
+            done.picks.insert(key, (best, sums[best]));
             Ok((best, sums[best]))
-        })?);
+        })?;
+        let judge = |words: &[String], n, at, gap| {
+            let key = words.join(" ");
+            if !done.gists.contains_key(&key) {
+                if stop() {
+                    return Ok(f32::MIN);
+                }
+                let gists = engine.borrow_mut().states(reader, words)?.iter().map(|s| judge::gist(s)).collect();
+                done.gists.insert(key.clone(), gists);
+            }
+            let gists = &done.gists[&key];
+            Ok(if gists.is_empty() { f32::MIN } else { judge::given_up(gists, n, at, gap) })
+        };
+        let weigh = |ways: &[String]| {
+            let key = ways.join("\n");
+            if let Some(fits) = done.fits.get(&key) {
+                return Ok(fits.clone());
+            }
+            if stop() {
+                return Ok(vec![0.0; ways.len()]);
+            }
+            let fits = engine.borrow_mut().weigh(reader, ways)?;
+            done.fits.insert(key, fits.clone());
+            Ok(fits)
+        };
+        lines.push(rivals::rivals(&line, judge, weigh)?);
     }
     Ok(list::list(&lines.join("\n")))
 }

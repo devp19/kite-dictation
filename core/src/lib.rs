@@ -3,11 +3,13 @@
 mod alike;
 mod engine;
 mod fit;
+mod judge;
 mod learn;
 mod list;
 mod mend;
 mod model;
 mod names;
+mod rivals;
 pub mod scribe;
 pub mod session;
 pub mod terms;
