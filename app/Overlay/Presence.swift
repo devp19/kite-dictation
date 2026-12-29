@@ -165,7 +165,7 @@ import AppKit
         if captioned == 0, !words.isEmpty { words.clear(); for quote in quotes { quote.opacity = 0 } }
 
         let visible = present || out.value > 0.01 || captioned > 0
-        if visible != panel.isVisible { if visible { panel.orderFrontRegardless() } else { panel.orderOut(nil) } }
+        if visible != panel.isVisible { if visible { panel.show() } else { panel.orderOut(nil) } }
         guard visible else { return false }
         layout(dt)
         if let sprite, let glass, out.value > 0.01 { sprite.draw(look, on: glass) }

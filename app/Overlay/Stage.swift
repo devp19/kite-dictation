@@ -1,4 +1,5 @@
 import AppKit
+import os
 
 /// Everything Kite puts on screen. Main thread only; never takes focus.
 @MainActor final class Stage: NSObject {
@@ -32,6 +33,7 @@ import AppKit
             self, selector: #selector(screensChanged), name: NSApplication.didChangeScreenParametersNotification, object: nil)
         NSWorkspace.shared.notificationCenter.addObserver(
             self, selector: #selector(motionChanged), name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil)
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(desktopChanged), name: NSWorkspace.activeSpaceDidChangeNotification, object: nil)
     }
 
     /// Plays the startup animation. Anything the user does cuts it short.
@@ -74,6 +76,9 @@ import AppKit
         move(to: NSScreen.screens.first { $0 == screen } ?? Self.pointerScreen)
         wake()
     }
+
+    /// She comes along when they go to another desktop while they talk.
+    @objc private func desktopChanged() { if presence.panel.isVisible { presence.panel.show() } }
 
     @objc private func motionChanged() { Motion.reduced = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
 
@@ -159,6 +164,24 @@ import AppKit
         setFrame(frame, display: false)
         Motion.still { content.frame = CGRect(origin: .zero, size: frame.size) }
     }
+
+    /// Brings it up on the desktop in front. While Kite runs, macOS can lose track of a window that belongs on every desktop: it then
+    /// comes up on another one, where nobody looks, until it is told again. It only listens if the two changes are a moment apart.
+    func show() {
+        orderFrontRegardless()
+        guard !isOnActiveSpace, !mending else { return }
+        log.notice("not on the desktop in front, put back")
+        let all = collectionBehavior
+        mending = true
+        collectionBehavior = []
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.02) { [self] in
+            collectionBehavior = all
+            mending = false
+            if isVisible { orderFrontRegardless() }
+        }
+    }
+    private(set) var mending = false
+    private let log = Logger(subsystem: "io.github.devp19.kite", category: "overlay")
 
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }
